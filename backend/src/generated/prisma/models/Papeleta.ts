@@ -620,10 +620,6 @@ export type EnumEstadoPapeletaFieldUpdateOperationsInput = {
   set?: $Enums.EstadoPapeleta
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type PapeletaCreateWithoutTrabajadorInput = {
   tarea: string
   destino: string

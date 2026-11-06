@@ -2,8 +2,13 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
+  Param,
+  ParseIntPipe,
+  Patch,
   Post,
+  Query,
   Req,
   UploadedFile,
   UseGuards,
@@ -21,7 +26,28 @@ import { EventosService } from './eventos.service';
 
 @Controller('eventos-epp')
 export class EventosController {
-  constructor(private eventos: EventosService) {}
+  constructor(private eventos: EventosService) { }
+
+  @Get()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('SUPERADMIN', 'SUPERVISOR')
+  listar(
+    @Req() req: { user: UsuarioAuth },
+    @Query('resultado') resultado?: string,
+  ) {
+    return this.eventos.listar(req.user, resultado);
+  }
+
+  @Patch(':id/estado')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('SUPERADMIN', 'SUPERVISOR')
+  cambiarEstado(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: { estado?: string; comentario?: string },
+    @Req() req: { user: UsuarioAuth },
+  ) {
+    return this.eventos.cambiarEstado(id, body, req.user);
+  }
 
   @Post()
   @UseGuards(ApiKeyGuard)
@@ -53,10 +79,11 @@ export class EventosController {
     return { fotoUrl: `/uploads/eventos/${foto.filename}` };
   }
 
-  @Get()
+  // --- NUEVO: Ruta para eliminar eventos ---
+  @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('SUPERADMIN', 'SUPERVISOR')
-  listar(@Req() req: { user: UsuarioAuth }) {
-    return this.eventos.listar(req.user);
+  eliminar(@Param('id', ParseIntPipe) id: number) {
+    return this.eventos.eliminar(id);
   }
-}
+} 

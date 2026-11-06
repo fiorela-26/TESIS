@@ -35,3 +35,30 @@ export const ResultadoEpp = {
 } as const
 
 export type ResultadoEpp = (typeof ResultadoEpp)[keyof typeof ResultadoEpp]
+
+
+export const EstadoAlerta = {
+  PENDIENTE: 'PENDIENTE',
+  ATENDIDA: 'ATENDIDA',
+  FALSO_POSITIVO: 'FALSO_POSITIVO'
+} as const
+
+export type EstadoAlerta = (typeof EstadoAlerta)[keyof typeof EstadoAlerta]
+
+
+export const EstadoCamara = {
+  CONECTADA: 'CONECTADA',
+  DESCONECTADA: 'DESCONECTADA',
+  DESCONOCIDA: 'DESCONOCIDA'
+} as const
+
+export type EstadoCamara = (typeof EstadoCamara)[keyof typeof EstadoCamara]
+
+
+export const EstadoDetector = {
+  DISPONIBLE: 'DISPONIBLE',
+  NO_DISPONIBLE: 'NO_DISPONIBLE',
+  DESCONOCIDO: 'DESCONOCIDO'
+} as const
+
+export type EstadoDetector = (typeof EstadoDetector)[keyof typeof EstadoDetector]

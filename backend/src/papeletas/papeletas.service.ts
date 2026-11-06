@@ -8,7 +8,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioAuth } from '../usuarios/usuarios.service';
 
 const INCLUDE = {
-  trabajador: { select: { id: true, nombre: true, obraId: true } },
+  trabajador: { select: { id: true, nombre: true, email: true, obraId: true } },
+  aprobador: { select: { nombre: true } },
 };
 
 @Injectable()
@@ -32,6 +33,7 @@ export class PapeletasService {
         destino: data.destino,
         horaEstimadaRetorno: hora,
       },
+      include: INCLUDE,
     });
   }
 
@@ -70,6 +72,7 @@ export class PapeletasService {
     return this.prisma.papeleta.update({
       where: { id },
       data: { estado: 'APROBADA', aprobadorId: actor.sub },
+      include: INCLUDE,
     });
   }
 
@@ -85,11 +88,15 @@ export class PapeletasService {
         aprobadorId: actor.sub,
         motivoRechazo: motivo,
       },
+      include: INCLUDE,
     });
   }
 
   private async buscarPropia(actor: UsuarioAuth, id: number) {
-    const p = await this.prisma.papeleta.findUnique({ where: { id } });
+    const p = await this.prisma.papeleta.findUnique({
+      where: { id },
+      include: INCLUDE,
+    });
     if (!p || p.trabajadorId !== actor.sub) {
       throw new NotFoundException('Papeleta no encontrada');
     }
@@ -104,6 +111,7 @@ export class PapeletasService {
     return this.prisma.papeleta.update({
       where: { id },
       data: { estado: 'EN_CAMPO', fechaSalida: new Date() },
+      include: INCLUDE,
     });
   }
 
@@ -123,6 +131,7 @@ export class PapeletasService {
         fechaRetorno: ahora,
         minutosEnCampo: minutos,
       },
+      include: INCLUDE,
     });
   }
 }

@@ -55,7 +55,9 @@ export const ModelName = {
   PuntoControl: 'PuntoControl',
   Usuario: 'Usuario',
   EventoEpp: 'EventoEpp',
-  Papeleta: 'Papeleta'
+  Papeleta: 'Papeleta',
+  Actividad: 'Actividad',
+  RequisitoEPP: 'RequisitoEPP'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,10 +90,18 @@ export type ObraScalarFieldEnum = (typeof ObraScalarFieldEnum)[keyof typeof Obra
 export const PuntoControlScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
+  ubicacion: 'ubicacion',
+  latitud: 'latitud',
+  longitud: 'longitud',
+  activo: 'activo',
   camaraUrl: 'camaraUrl',
   topicMqtt: 'topicMqtt',
+  estadoCamara: 'estadoCamara',
+  estadoDetector: 'estadoDetector',
+  ultimoLatido: 'ultimoLatido',
   obraId: 'obraId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  actividadId: 'actividadId'
 } as const
 
 export type PuntoControlScalarFieldEnum = (typeof PuntoControlScalarFieldEnum)[keyof typeof PuntoControlScalarFieldEnum]
@@ -104,6 +114,7 @@ export const UsuarioScalarFieldEnum = {
   passwordHash: 'passwordHash',
   rol: 'rol',
   activo: 'activo',
+  fotoUrl: 'fotoUrl',
   obraId: 'obraId',
   createdAt: 'createdAt'
 } as const
@@ -117,7 +128,11 @@ export const EventoEppScalarFieldEnum = {
   resultado: 'resultado',
   eppFaltantes: 'eppFaltantes',
   fotoUrl: 'fotoUrl',
-  fechaHora: 'fechaHora'
+  fechaHora: 'fechaHora',
+  estado: 'estado',
+  atendidoPorId: 'atendidoPorId',
+  atendidoEn: 'atendidoEn',
+  comentario: 'comentario'
 } as const
 
 export type EventoEppScalarFieldEnum = (typeof EventoEppScalarFieldEnum)[keyof typeof EventoEppScalarFieldEnum]
@@ -139,6 +154,28 @@ export const PapeletaScalarFieldEnum = {
 } as const
 
 export type PapeletaScalarFieldEnum = (typeof PapeletaScalarFieldEnum)[keyof typeof PapeletaScalarFieldEnum]
+
+
+export const ActividadScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  descripcion: 'descripcion',
+  puntoControlId: 'puntoControlId',
+  trabajadorId: 'trabajadorId'
+} as const
+
+export type ActividadScalarFieldEnum = (typeof ActividadScalarFieldEnum)[keyof typeof ActividadScalarFieldEnum]
+
+
+export const RequisitoEPPScalarFieldEnum = {
+  id: 'id',
+  actividadId: 'actividadId',
+  nombreEpp: 'nombreEpp',
+  esRequerido: 'esRequerido',
+  esDetectableIA: 'esDetectableIA'
+} as const
+
+export type RequisitoEPPScalarFieldEnum = (typeof RequisitoEPPScalarFieldEnum)[keyof typeof RequisitoEPPScalarFieldEnum]
 
 
 export const SortOrder = {

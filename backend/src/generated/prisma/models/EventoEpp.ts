@@ -29,11 +29,13 @@ export type AggregateEventoEpp = {
 export type EventoEppAvgAggregateOutputType = {
   id: number | null
   puntoControlId: number | null
+  atendidoPorId: number | null
 }
 
 export type EventoEppSumAggregateOutputType = {
   id: number | null
   puntoControlId: number | null
+  atendidoPorId: number | null
 }
 
 export type EventoEppMinAggregateOutputType = {
@@ -42,6 +44,10 @@ export type EventoEppMinAggregateOutputType = {
   resultado: $Enums.ResultadoEpp | null
   fotoUrl: string | null
   fechaHora: Date | null
+  estado: $Enums.EstadoAlerta | null
+  atendidoPorId: number | null
+  atendidoEn: Date | null
+  comentario: string | null
 }
 
 export type EventoEppMaxAggregateOutputType = {
@@ -50,6 +56,10 @@ export type EventoEppMaxAggregateOutputType = {
   resultado: $Enums.ResultadoEpp | null
   fotoUrl: string | null
   fechaHora: Date | null
+  estado: $Enums.EstadoAlerta | null
+  atendidoPorId: number | null
+  atendidoEn: Date | null
+  comentario: string | null
 }
 
 export type EventoEppCountAggregateOutputType = {
@@ -59,6 +69,10 @@ export type EventoEppCountAggregateOutputType = {
   eppFaltantes: number
   fotoUrl: number
   fechaHora: number
+  estado: number
+  atendidoPorId: number
+  atendidoEn: number
+  comentario: number
   _all: number
 }
 
@@ -66,11 +80,13 @@ export type EventoEppCountAggregateOutputType = {
 export type EventoEppAvgAggregateInputType = {
   id?: true
   puntoControlId?: true
+  atendidoPorId?: true
 }
 
 export type EventoEppSumAggregateInputType = {
   id?: true
   puntoControlId?: true
+  atendidoPorId?: true
 }
 
 export type EventoEppMinAggregateInputType = {
@@ -79,6 +95,10 @@ export type EventoEppMinAggregateInputType = {
   resultado?: true
   fotoUrl?: true
   fechaHora?: true
+  estado?: true
+  atendidoPorId?: true
+  atendidoEn?: true
+  comentario?: true
 }
 
 export type EventoEppMaxAggregateInputType = {
@@ -87,6 +107,10 @@ export type EventoEppMaxAggregateInputType = {
   resultado?: true
   fotoUrl?: true
   fechaHora?: true
+  estado?: true
+  atendidoPorId?: true
+  atendidoEn?: true
+  comentario?: true
 }
 
 export type EventoEppCountAggregateInputType = {
@@ -96,6 +120,10 @@ export type EventoEppCountAggregateInputType = {
   eppFaltantes?: true
   fotoUrl?: true
   fechaHora?: true
+  estado?: true
+  atendidoPorId?: true
+  atendidoEn?: true
+  comentario?: true
   _all?: true
 }
 
@@ -192,6 +220,10 @@ export type EventoEppGroupByOutputType = {
   eppFaltantes: string[]
   fotoUrl: string | null
   fechaHora: Date
+  estado: $Enums.EstadoAlerta
+  atendidoPorId: number | null
+  atendidoEn: Date | null
+  comentario: string | null
   _count: EventoEppCountAggregateOutputType | null
   _avg: EventoEppAvgAggregateOutputType | null
   _sum: EventoEppSumAggregateOutputType | null
@@ -224,7 +256,12 @@ export type EventoEppWhereInput = {
   eppFaltantes?: Prisma.StringNullableListFilter<"EventoEpp">
   fotoUrl?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
   fechaHora?: Prisma.DateTimeFilter<"EventoEpp"> | Date | string
+  estado?: Prisma.EnumEstadoAlertaFilter<"EventoEpp"> | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.IntNullableFilter<"EventoEpp"> | number | null
+  atendidoEn?: Prisma.DateTimeNullableFilter<"EventoEpp"> | Date | string | null
+  comentario?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
   puntoControl?: Prisma.XOR<Prisma.PuntoControlScalarRelationFilter, Prisma.PuntoControlWhereInput>
+  atendidoPor?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }
 
 export type EventoEppOrderByWithRelationInput = {
@@ -234,7 +271,12 @@ export type EventoEppOrderByWithRelationInput = {
   eppFaltantes?: Prisma.SortOrder
   fotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   fechaHora?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  atendidoEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  comentario?: Prisma.SortOrderInput | Prisma.SortOrder
   puntoControl?: Prisma.PuntoControlOrderByWithRelationInput
+  atendidoPor?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type EventoEppWhereUniqueInput = Prisma.AtLeast<{
@@ -247,7 +289,12 @@ export type EventoEppWhereUniqueInput = Prisma.AtLeast<{
   eppFaltantes?: Prisma.StringNullableListFilter<"EventoEpp">
   fotoUrl?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
   fechaHora?: Prisma.DateTimeFilter<"EventoEpp"> | Date | string
+  estado?: Prisma.EnumEstadoAlertaFilter<"EventoEpp"> | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.IntNullableFilter<"EventoEpp"> | number | null
+  atendidoEn?: Prisma.DateTimeNullableFilter<"EventoEpp"> | Date | string | null
+  comentario?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
   puntoControl?: Prisma.XOR<Prisma.PuntoControlScalarRelationFilter, Prisma.PuntoControlWhereInput>
+  atendidoPor?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }, "id">
 
 export type EventoEppOrderByWithAggregationInput = {
@@ -257,6 +304,10 @@ export type EventoEppOrderByWithAggregationInput = {
   eppFaltantes?: Prisma.SortOrder
   fotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   fechaHora?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  atendidoEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  comentario?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.EventoEppCountOrderByAggregateInput
   _avg?: Prisma.EventoEppAvgOrderByAggregateInput
   _max?: Prisma.EventoEppMaxOrderByAggregateInput
@@ -274,6 +325,10 @@ export type EventoEppScalarWhereWithAggregatesInput = {
   eppFaltantes?: Prisma.StringNullableListFilter<"EventoEpp">
   fotoUrl?: Prisma.StringNullableWithAggregatesFilter<"EventoEpp"> | string | null
   fechaHora?: Prisma.DateTimeWithAggregatesFilter<"EventoEpp"> | Date | string
+  estado?: Prisma.EnumEstadoAlertaWithAggregatesFilter<"EventoEpp"> | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.IntNullableWithAggregatesFilter<"EventoEpp"> | number | null
+  atendidoEn?: Prisma.DateTimeNullableWithAggregatesFilter<"EventoEpp"> | Date | string | null
+  comentario?: Prisma.StringNullableWithAggregatesFilter<"EventoEpp"> | string | null
 }
 
 export type EventoEppCreateInput = {
@@ -281,7 +336,11 @@ export type EventoEppCreateInput = {
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoEn?: Date | string | null
+  comentario?: string | null
   puntoControl: Prisma.PuntoControlCreateNestedOneWithoutEventosInput
+  atendidoPor?: Prisma.UsuarioCreateNestedOneWithoutEventosAtendidosInput
 }
 
 export type EventoEppUncheckedCreateInput = {
@@ -291,6 +350,10 @@ export type EventoEppUncheckedCreateInput = {
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoPorId?: number | null
+  atendidoEn?: Date | string | null
+  comentario?: string | null
 }
 
 export type EventoEppUpdateInput = {
@@ -298,7 +361,11 @@ export type EventoEppUpdateInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   puntoControl?: Prisma.PuntoControlUpdateOneRequiredWithoutEventosNestedInput
+  atendidoPor?: Prisma.UsuarioUpdateOneWithoutEventosAtendidosNestedInput
 }
 
 export type EventoEppUncheckedUpdateInput = {
@@ -308,6 +375,10 @@ export type EventoEppUncheckedUpdateInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EventoEppCreateManyInput = {
@@ -317,6 +388,10 @@ export type EventoEppCreateManyInput = {
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoPorId?: number | null
+  atendidoEn?: Date | string | null
+  comentario?: string | null
 }
 
 export type EventoEppUpdateManyMutationInput = {
@@ -324,6 +399,9 @@ export type EventoEppUpdateManyMutationInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EventoEppUncheckedUpdateManyInput = {
@@ -333,6 +411,10 @@ export type EventoEppUncheckedUpdateManyInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EventoEppListRelationFilter = {
@@ -360,11 +442,16 @@ export type EventoEppCountOrderByAggregateInput = {
   eppFaltantes?: Prisma.SortOrder
   fotoUrl?: Prisma.SortOrder
   fechaHora?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrder
+  atendidoEn?: Prisma.SortOrder
+  comentario?: Prisma.SortOrder
 }
 
 export type EventoEppAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   puntoControlId?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrder
 }
 
 export type EventoEppMaxOrderByAggregateInput = {
@@ -373,6 +460,10 @@ export type EventoEppMaxOrderByAggregateInput = {
   resultado?: Prisma.SortOrder
   fotoUrl?: Prisma.SortOrder
   fechaHora?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrder
+  atendidoEn?: Prisma.SortOrder
+  comentario?: Prisma.SortOrder
 }
 
 export type EventoEppMinOrderByAggregateInput = {
@@ -381,11 +472,16 @@ export type EventoEppMinOrderByAggregateInput = {
   resultado?: Prisma.SortOrder
   fotoUrl?: Prisma.SortOrder
   fechaHora?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrder
+  atendidoEn?: Prisma.SortOrder
+  comentario?: Prisma.SortOrder
 }
 
 export type EventoEppSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   puntoControlId?: Prisma.SortOrder
+  atendidoPorId?: Prisma.SortOrder
 }
 
 export type EventoEppCreateNestedManyWithoutPuntoControlInput = {
@@ -430,6 +526,48 @@ export type EventoEppUncheckedUpdateManyWithoutPuntoControlNestedInput = {
   deleteMany?: Prisma.EventoEppScalarWhereInput | Prisma.EventoEppScalarWhereInput[]
 }
 
+export type EventoEppCreateNestedManyWithoutAtendidoPorInput = {
+  create?: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput> | Prisma.EventoEppCreateWithoutAtendidoPorInput[] | Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput[]
+  connectOrCreate?: Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput | Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput[]
+  createMany?: Prisma.EventoEppCreateManyAtendidoPorInputEnvelope
+  connect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+}
+
+export type EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput = {
+  create?: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput> | Prisma.EventoEppCreateWithoutAtendidoPorInput[] | Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput[]
+  connectOrCreate?: Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput | Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput[]
+  createMany?: Prisma.EventoEppCreateManyAtendidoPorInputEnvelope
+  connect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+}
+
+export type EventoEppUpdateManyWithoutAtendidoPorNestedInput = {
+  create?: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput> | Prisma.EventoEppCreateWithoutAtendidoPorInput[] | Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput[]
+  connectOrCreate?: Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput | Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput[]
+  upsert?: Prisma.EventoEppUpsertWithWhereUniqueWithoutAtendidoPorInput | Prisma.EventoEppUpsertWithWhereUniqueWithoutAtendidoPorInput[]
+  createMany?: Prisma.EventoEppCreateManyAtendidoPorInputEnvelope
+  set?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  disconnect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  delete?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  connect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  update?: Prisma.EventoEppUpdateWithWhereUniqueWithoutAtendidoPorInput | Prisma.EventoEppUpdateWithWhereUniqueWithoutAtendidoPorInput[]
+  updateMany?: Prisma.EventoEppUpdateManyWithWhereWithoutAtendidoPorInput | Prisma.EventoEppUpdateManyWithWhereWithoutAtendidoPorInput[]
+  deleteMany?: Prisma.EventoEppScalarWhereInput | Prisma.EventoEppScalarWhereInput[]
+}
+
+export type EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput = {
+  create?: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput> | Prisma.EventoEppCreateWithoutAtendidoPorInput[] | Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput[]
+  connectOrCreate?: Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput | Prisma.EventoEppCreateOrConnectWithoutAtendidoPorInput[]
+  upsert?: Prisma.EventoEppUpsertWithWhereUniqueWithoutAtendidoPorInput | Prisma.EventoEppUpsertWithWhereUniqueWithoutAtendidoPorInput[]
+  createMany?: Prisma.EventoEppCreateManyAtendidoPorInputEnvelope
+  set?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  disconnect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  delete?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  connect?: Prisma.EventoEppWhereUniqueInput | Prisma.EventoEppWhereUniqueInput[]
+  update?: Prisma.EventoEppUpdateWithWhereUniqueWithoutAtendidoPorInput | Prisma.EventoEppUpdateWithWhereUniqueWithoutAtendidoPorInput[]
+  updateMany?: Prisma.EventoEppUpdateManyWithWhereWithoutAtendidoPorInput | Prisma.EventoEppUpdateManyWithWhereWithoutAtendidoPorInput[]
+  deleteMany?: Prisma.EventoEppScalarWhereInput | Prisma.EventoEppScalarWhereInput[]
+}
+
 export type EventoEppCreateeppFaltantesInput = {
   set: string[]
 }
@@ -443,11 +581,19 @@ export type EventoEppUpdateeppFaltantesInput = {
   push?: string | string[]
 }
 
+export type EnumEstadoAlertaFieldUpdateOperationsInput = {
+  set?: $Enums.EstadoAlerta
+}
+
 export type EventoEppCreateWithoutPuntoControlInput = {
   resultado: $Enums.ResultadoEpp
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoEn?: Date | string | null
+  comentario?: string | null
+  atendidoPor?: Prisma.UsuarioCreateNestedOneWithoutEventosAtendidosInput
 }
 
 export type EventoEppUncheckedCreateWithoutPuntoControlInput = {
@@ -456,6 +602,10 @@ export type EventoEppUncheckedCreateWithoutPuntoControlInput = {
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoPorId?: number | null
+  atendidoEn?: Date | string | null
+  comentario?: string | null
 }
 
 export type EventoEppCreateOrConnectWithoutPuntoControlInput = {
@@ -494,6 +644,59 @@ export type EventoEppScalarWhereInput = {
   eppFaltantes?: Prisma.StringNullableListFilter<"EventoEpp">
   fotoUrl?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
   fechaHora?: Prisma.DateTimeFilter<"EventoEpp"> | Date | string
+  estado?: Prisma.EnumEstadoAlertaFilter<"EventoEpp"> | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.IntNullableFilter<"EventoEpp"> | number | null
+  atendidoEn?: Prisma.DateTimeNullableFilter<"EventoEpp"> | Date | string | null
+  comentario?: Prisma.StringNullableFilter<"EventoEpp"> | string | null
+}
+
+export type EventoEppCreateWithoutAtendidoPorInput = {
+  resultado: $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
+  fotoUrl?: string | null
+  fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoEn?: Date | string | null
+  comentario?: string | null
+  puntoControl: Prisma.PuntoControlCreateNestedOneWithoutEventosInput
+}
+
+export type EventoEppUncheckedCreateWithoutAtendidoPorInput = {
+  id?: number
+  puntoControlId: number
+  resultado: $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
+  fotoUrl?: string | null
+  fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoEn?: Date | string | null
+  comentario?: string | null
+}
+
+export type EventoEppCreateOrConnectWithoutAtendidoPorInput = {
+  where: Prisma.EventoEppWhereUniqueInput
+  create: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput>
+}
+
+export type EventoEppCreateManyAtendidoPorInputEnvelope = {
+  data: Prisma.EventoEppCreateManyAtendidoPorInput | Prisma.EventoEppCreateManyAtendidoPorInput[]
+  skipDuplicates?: boolean
+}
+
+export type EventoEppUpsertWithWhereUniqueWithoutAtendidoPorInput = {
+  where: Prisma.EventoEppWhereUniqueInput
+  update: Prisma.XOR<Prisma.EventoEppUpdateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedUpdateWithoutAtendidoPorInput>
+  create: Prisma.XOR<Prisma.EventoEppCreateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedCreateWithoutAtendidoPorInput>
+}
+
+export type EventoEppUpdateWithWhereUniqueWithoutAtendidoPorInput = {
+  where: Prisma.EventoEppWhereUniqueInput
+  data: Prisma.XOR<Prisma.EventoEppUpdateWithoutAtendidoPorInput, Prisma.EventoEppUncheckedUpdateWithoutAtendidoPorInput>
+}
+
+export type EventoEppUpdateManyWithWhereWithoutAtendidoPorInput = {
+  where: Prisma.EventoEppScalarWhereInput
+  data: Prisma.XOR<Prisma.EventoEppUpdateManyMutationInput, Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorInput>
 }
 
 export type EventoEppCreateManyPuntoControlInput = {
@@ -502,6 +705,10 @@ export type EventoEppCreateManyPuntoControlInput = {
   eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
   fotoUrl?: string | null
   fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoPorId?: number | null
+  atendidoEn?: Date | string | null
+  comentario?: string | null
 }
 
 export type EventoEppUpdateWithoutPuntoControlInput = {
@@ -509,6 +716,10 @@ export type EventoEppUpdateWithoutPuntoControlInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  atendidoPor?: Prisma.UsuarioUpdateOneWithoutEventosAtendidosNestedInput
 }
 
 export type EventoEppUncheckedUpdateWithoutPuntoControlInput = {
@@ -517,6 +728,10 @@ export type EventoEppUncheckedUpdateWithoutPuntoControlInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EventoEppUncheckedUpdateManyWithoutPuntoControlInput = {
@@ -525,6 +740,57 @@ export type EventoEppUncheckedUpdateManyWithoutPuntoControlInput = {
   eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
   fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type EventoEppCreateManyAtendidoPorInput = {
+  id?: number
+  puntoControlId: number
+  resultado: $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppCreateeppFaltantesInput | string[]
+  fotoUrl?: string | null
+  fechaHora?: Date | string
+  estado?: $Enums.EstadoAlerta
+  atendidoEn?: Date | string | null
+  comentario?: string | null
+}
+
+export type EventoEppUpdateWithoutAtendidoPorInput = {
+  resultado?: Prisma.EnumResultadoEppFieldUpdateOperationsInput | $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  puntoControl?: Prisma.PuntoControlUpdateOneRequiredWithoutEventosNestedInput
+}
+
+export type EventoEppUncheckedUpdateWithoutAtendidoPorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  puntoControlId?: Prisma.IntFieldUpdateOperationsInput | number
+  resultado?: Prisma.EnumResultadoEppFieldUpdateOperationsInput | $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type EventoEppUncheckedUpdateManyWithoutAtendidoPorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  puntoControlId?: Prisma.IntFieldUpdateOperationsInput | number
+  resultado?: Prisma.EnumResultadoEppFieldUpdateOperationsInput | $Enums.ResultadoEpp
+  eppFaltantes?: Prisma.EventoEppUpdateeppFaltantesInput | string[]
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaHora?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoAlertaFieldUpdateOperationsInput | $Enums.EstadoAlerta
+  atendidoEn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  comentario?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -536,7 +802,12 @@ export type EventoEppSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   eppFaltantes?: boolean
   fotoUrl?: boolean
   fechaHora?: boolean
+  estado?: boolean
+  atendidoPorId?: boolean
+  atendidoEn?: boolean
+  comentario?: boolean
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }, ExtArgs["result"]["eventoEpp"]>
 
 export type EventoEppSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -546,7 +817,12 @@ export type EventoEppSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   eppFaltantes?: boolean
   fotoUrl?: boolean
   fechaHora?: boolean
+  estado?: boolean
+  atendidoPorId?: boolean
+  atendidoEn?: boolean
+  comentario?: boolean
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }, ExtArgs["result"]["eventoEpp"]>
 
 export type EventoEppSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -556,7 +832,12 @@ export type EventoEppSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   eppFaltantes?: boolean
   fotoUrl?: boolean
   fechaHora?: boolean
+  estado?: boolean
+  atendidoPorId?: boolean
+  atendidoEn?: boolean
+  comentario?: boolean
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }, ExtArgs["result"]["eventoEpp"]>
 
 export type EventoEppSelectScalar = {
@@ -566,23 +847,31 @@ export type EventoEppSelectScalar = {
   eppFaltantes?: boolean
   fotoUrl?: boolean
   fechaHora?: boolean
+  estado?: boolean
+  atendidoPorId?: boolean
+  atendidoEn?: boolean
+  comentario?: boolean
 }
 
-export type EventoEppOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "puntoControlId" | "resultado" | "eppFaltantes" | "fotoUrl" | "fechaHora", ExtArgs["result"]["eventoEpp"]>
+export type EventoEppOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "puntoControlId" | "resultado" | "eppFaltantes" | "fotoUrl" | "fechaHora" | "estado" | "atendidoPorId" | "atendidoEn" | "comentario", ExtArgs["result"]["eventoEpp"]>
 export type EventoEppInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }
 export type EventoEppIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }
 export type EventoEppIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   puntoControl?: boolean | Prisma.PuntoControlDefaultArgs<ExtArgs>
+  atendidoPor?: boolean | Prisma.EventoEpp$atendidoPorArgs<ExtArgs>
 }
 
 export type $EventoEppPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EventoEpp"
   objects: {
     puntoControl: Prisma.$PuntoControlPayload<ExtArgs>
+    atendidoPor: Prisma.$UsuarioPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -591,6 +880,10 @@ export type $EventoEppPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     eppFaltantes: string[]
     fotoUrl: string | null
     fechaHora: Date
+    estado: $Enums.EstadoAlerta
+    atendidoPorId: number | null
+    atendidoEn: Date | null
+    comentario: string | null
   }, ExtArgs["result"]["eventoEpp"]>
   composites: {}
 }
@@ -986,6 +1279,7 @@ readonly fields: EventoEppFieldRefs;
 export interface Prisma__EventoEppClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   puntoControl<T extends Prisma.PuntoControlDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PuntoControlDefaultArgs<ExtArgs>>): Prisma.Prisma__PuntoControlClient<runtime.Types.Result.GetResult<Prisma.$PuntoControlPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  atendidoPor<T extends Prisma.EventoEpp$atendidoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventoEpp$atendidoPorArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1021,6 +1315,10 @@ export interface EventoEppFieldRefs {
   readonly eppFaltantes: Prisma.FieldRef<"EventoEpp", 'String[]'>
   readonly fotoUrl: Prisma.FieldRef<"EventoEpp", 'String'>
   readonly fechaHora: Prisma.FieldRef<"EventoEpp", 'DateTime'>
+  readonly estado: Prisma.FieldRef<"EventoEpp", 'EstadoAlerta'>
+  readonly atendidoPorId: Prisma.FieldRef<"EventoEpp", 'Int'>
+  readonly atendidoEn: Prisma.FieldRef<"EventoEpp", 'DateTime'>
+  readonly comentario: Prisma.FieldRef<"EventoEpp", 'String'>
 }
     
 
@@ -1419,6 +1717,25 @@ export type EventoEppDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many EventoEpps to delete.
    */
   limit?: number
+}
+
+/**
+ * EventoEpp.atendidoPor
+ */
+export type EventoEpp$atendidoPorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Usuario
+   */
+  select?: Prisma.UsuarioSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Usuario
+   */
+  omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  where?: Prisma.UsuarioWhereInput
 }
 
 /**

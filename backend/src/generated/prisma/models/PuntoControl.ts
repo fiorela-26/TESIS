@@ -28,78 +28,138 @@ export type AggregatePuntoControl = {
 
 export type PuntoControlAvgAggregateOutputType = {
   id: number | null
+  latitud: number | null
+  longitud: number | null
   obraId: number | null
+  actividadId: number | null
 }
 
 export type PuntoControlSumAggregateOutputType = {
   id: number | null
+  latitud: number | null
+  longitud: number | null
   obraId: number | null
+  actividadId: number | null
 }
 
 export type PuntoControlMinAggregateOutputType = {
   id: number | null
   nombre: string | null
+  ubicacion: string | null
+  latitud: number | null
+  longitud: number | null
+  activo: boolean | null
   camaraUrl: string | null
   topicMqtt: string | null
+  estadoCamara: $Enums.EstadoCamara | null
+  estadoDetector: $Enums.EstadoDetector | null
+  ultimoLatido: Date | null
   obraId: number | null
   createdAt: Date | null
+  actividadId: number | null
 }
 
 export type PuntoControlMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
+  ubicacion: string | null
+  latitud: number | null
+  longitud: number | null
+  activo: boolean | null
   camaraUrl: string | null
   topicMqtt: string | null
+  estadoCamara: $Enums.EstadoCamara | null
+  estadoDetector: $Enums.EstadoDetector | null
+  ultimoLatido: Date | null
   obraId: number | null
   createdAt: Date | null
+  actividadId: number | null
 }
 
 export type PuntoControlCountAggregateOutputType = {
   id: number
   nombre: number
+  ubicacion: number
+  latitud: number
+  longitud: number
+  activo: number
   camaraUrl: number
   topicMqtt: number
+  estadoCamara: number
+  estadoDetector: number
+  ultimoLatido: number
   obraId: number
   createdAt: number
+  actividadId: number
   _all: number
 }
 
 
 export type PuntoControlAvgAggregateInputType = {
   id?: true
+  latitud?: true
+  longitud?: true
   obraId?: true
+  actividadId?: true
 }
 
 export type PuntoControlSumAggregateInputType = {
   id?: true
+  latitud?: true
+  longitud?: true
   obraId?: true
+  actividadId?: true
 }
 
 export type PuntoControlMinAggregateInputType = {
   id?: true
   nombre?: true
+  ubicacion?: true
+  latitud?: true
+  longitud?: true
+  activo?: true
   camaraUrl?: true
   topicMqtt?: true
+  estadoCamara?: true
+  estadoDetector?: true
+  ultimoLatido?: true
   obraId?: true
   createdAt?: true
+  actividadId?: true
 }
 
 export type PuntoControlMaxAggregateInputType = {
   id?: true
   nombre?: true
+  ubicacion?: true
+  latitud?: true
+  longitud?: true
+  activo?: true
   camaraUrl?: true
   topicMqtt?: true
+  estadoCamara?: true
+  estadoDetector?: true
+  ultimoLatido?: true
   obraId?: true
   createdAt?: true
+  actividadId?: true
 }
 
 export type PuntoControlCountAggregateInputType = {
   id?: true
   nombre?: true
+  ubicacion?: true
+  latitud?: true
+  longitud?: true
+  activo?: true
   camaraUrl?: true
   topicMqtt?: true
+  estadoCamara?: true
+  estadoDetector?: true
+  ultimoLatido?: true
   obraId?: true
   createdAt?: true
+  actividadId?: true
   _all?: true
 }
 
@@ -192,10 +252,18 @@ export type PuntoControlGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type PuntoControlGroupByOutputType = {
   id: number
   nombre: string
+  ubicacion: string | null
+  latitud: number | null
+  longitud: number | null
+  activo: boolean
   camaraUrl: string | null
   topicMqtt: string | null
+  estadoCamara: $Enums.EstadoCamara
+  estadoDetector: $Enums.EstadoDetector
+  ultimoLatido: Date | null
   obraId: number
   createdAt: Date
+  actividadId: number | null
   _count: PuntoControlCountAggregateOutputType | null
   _avg: PuntoControlAvgAggregateOutputType | null
   _sum: PuntoControlSumAggregateOutputType | null
@@ -224,23 +292,41 @@ export type PuntoControlWhereInput = {
   NOT?: Prisma.PuntoControlWhereInput | Prisma.PuntoControlWhereInput[]
   id?: Prisma.IntFilter<"PuntoControl"> | number
   nombre?: Prisma.StringFilter<"PuntoControl"> | string
+  ubicacion?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  latitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  activo?: Prisma.BoolFilter<"PuntoControl"> | boolean
   camaraUrl?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
   topicMqtt?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFilter<"PuntoControl"> | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFilter<"PuntoControl"> | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.DateTimeNullableFilter<"PuntoControl"> | Date | string | null
   obraId?: Prisma.IntFilter<"PuntoControl"> | number
   createdAt?: Prisma.DateTimeFilter<"PuntoControl"> | Date | string
+  actividadId?: Prisma.IntNullableFilter<"PuntoControl"> | number | null
   obra?: Prisma.XOR<Prisma.ObraScalarRelationFilter, Prisma.ObraWhereInput>
   eventos?: Prisma.EventoEppListRelationFilter
+  actividad?: Prisma.XOR<Prisma.ActividadNullableScalarRelationFilter, Prisma.ActividadWhereInput> | null
 }
 
 export type PuntoControlOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  ubicacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   camaraUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   topicMqtt?: Prisma.SortOrderInput | Prisma.SortOrder
+  estadoCamara?: Prisma.SortOrder
+  estadoDetector?: Prisma.SortOrder
+  ultimoLatido?: Prisma.SortOrderInput | Prisma.SortOrder
   obraId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrderInput | Prisma.SortOrder
   obra?: Prisma.ObraOrderByWithRelationInput
   eventos?: Prisma.EventoEppOrderByRelationAggregateInput
+  actividad?: Prisma.ActividadOrderByWithRelationInput
 }
 
 export type PuntoControlWhereUniqueInput = Prisma.AtLeast<{
@@ -250,20 +336,37 @@ export type PuntoControlWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PuntoControlWhereInput[]
   NOT?: Prisma.PuntoControlWhereInput | Prisma.PuntoControlWhereInput[]
   nombre?: Prisma.StringFilter<"PuntoControl"> | string
+  ubicacion?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  latitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  activo?: Prisma.BoolFilter<"PuntoControl"> | boolean
   camaraUrl?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFilter<"PuntoControl"> | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFilter<"PuntoControl"> | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.DateTimeNullableFilter<"PuntoControl"> | Date | string | null
   obraId?: Prisma.IntFilter<"PuntoControl"> | number
   createdAt?: Prisma.DateTimeFilter<"PuntoControl"> | Date | string
+  actividadId?: Prisma.IntNullableFilter<"PuntoControl"> | number | null
   obra?: Prisma.XOR<Prisma.ObraScalarRelationFilter, Prisma.ObraWhereInput>
   eventos?: Prisma.EventoEppListRelationFilter
+  actividad?: Prisma.XOR<Prisma.ActividadNullableScalarRelationFilter, Prisma.ActividadWhereInput> | null
 }, "id" | "topicMqtt">
 
 export type PuntoControlOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  ubicacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   camaraUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   topicMqtt?: Prisma.SortOrderInput | Prisma.SortOrder
+  estadoCamara?: Prisma.SortOrder
+  estadoDetector?: Prisma.SortOrder
+  ultimoLatido?: Prisma.SortOrderInput | Prisma.SortOrder
   obraId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PuntoControlCountOrderByAggregateInput
   _avg?: Prisma.PuntoControlAvgOrderByAggregateInput
   _max?: Prisma.PuntoControlMaxOrderByAggregateInput
@@ -277,73 +380,136 @@ export type PuntoControlScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PuntoControlScalarWhereWithAggregatesInput | Prisma.PuntoControlScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"PuntoControl"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"PuntoControl"> | string
+  ubicacion?: Prisma.StringNullableWithAggregatesFilter<"PuntoControl"> | string | null
+  latitud?: Prisma.FloatNullableWithAggregatesFilter<"PuntoControl"> | number | null
+  longitud?: Prisma.FloatNullableWithAggregatesFilter<"PuntoControl"> | number | null
+  activo?: Prisma.BoolWithAggregatesFilter<"PuntoControl"> | boolean
   camaraUrl?: Prisma.StringNullableWithAggregatesFilter<"PuntoControl"> | string | null
   topicMqtt?: Prisma.StringNullableWithAggregatesFilter<"PuntoControl"> | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraWithAggregatesFilter<"PuntoControl"> | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorWithAggregatesFilter<"PuntoControl"> | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.DateTimeNullableWithAggregatesFilter<"PuntoControl"> | Date | string | null
   obraId?: Prisma.IntWithAggregatesFilter<"PuntoControl"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PuntoControl"> | Date | string
+  actividadId?: Prisma.IntNullableWithAggregatesFilter<"PuntoControl"> | number | null
 }
 
 export type PuntoControlCreateInput = {
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   createdAt?: Date | string
   obra: Prisma.ObraCreateNestedOneWithoutPuntosControlInput
   eventos?: Prisma.EventoEppCreateNestedManyWithoutPuntoControlInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPuntosControlInput
 }
 
 export type PuntoControlUncheckedCreateInput = {
   id?: number
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   obraId: number
   createdAt?: Date | string
+  actividadId?: number | null
   eventos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutPuntoControlInput
 }
 
 export type PuntoControlUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   obra?: Prisma.ObraUpdateOneRequiredWithoutPuntosControlNestedInput
   eventos?: Prisma.EventoEppUpdateManyWithoutPuntoControlNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPuntosControlNestedInput
 }
 
 export type PuntoControlUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   obraId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eventos?: Prisma.EventoEppUncheckedUpdateManyWithoutPuntoControlNestedInput
 }
 
 export type PuntoControlCreateManyInput = {
   id?: number
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   obraId: number
   createdAt?: Date | string
+  actividadId?: number | null
 }
 
 export type PuntoControlUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PuntoControlUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   obraId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PuntoControlListRelationFilter = {
@@ -359,38 +525,68 @@ export type PuntoControlOrderByRelationAggregateInput = {
 export type PuntoControlCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  ubicacion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   camaraUrl?: Prisma.SortOrder
   topicMqtt?: Prisma.SortOrder
+  estadoCamara?: Prisma.SortOrder
+  estadoDetector?: Prisma.SortOrder
+  ultimoLatido?: Prisma.SortOrder
   obraId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
 }
 
 export type PuntoControlAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
   obraId?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
 }
 
 export type PuntoControlMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  ubicacion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   camaraUrl?: Prisma.SortOrder
   topicMqtt?: Prisma.SortOrder
+  estadoCamara?: Prisma.SortOrder
+  estadoDetector?: Prisma.SortOrder
+  ultimoLatido?: Prisma.SortOrder
   obraId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
 }
 
 export type PuntoControlMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  ubicacion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   camaraUrl?: Prisma.SortOrder
   topicMqtt?: Prisma.SortOrder
+  estadoCamara?: Prisma.SortOrder
+  estadoDetector?: Prisma.SortOrder
+  ultimoLatido?: Prisma.SortOrder
   obraId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
 }
 
 export type PuntoControlSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
   obraId?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
 }
 
 export type PuntoControlScalarRelationFilter = {
@@ -440,6 +636,34 @@ export type PuntoControlUncheckedUpdateManyWithoutObraNestedInput = {
   deleteMany?: Prisma.PuntoControlScalarWhereInput | Prisma.PuntoControlScalarWhereInput[]
 }
 
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumEstadoCamaraFieldUpdateOperationsInput = {
+  set?: $Enums.EstadoCamara
+}
+
+export type EnumEstadoDetectorFieldUpdateOperationsInput = {
+  set?: $Enums.EstadoDetector
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type PuntoControlCreateNestedOneWithoutEventosInput = {
   create?: Prisma.XOR<Prisma.PuntoControlCreateWithoutEventosInput, Prisma.PuntoControlUncheckedCreateWithoutEventosInput>
   connectOrCreate?: Prisma.PuntoControlCreateOrConnectWithoutEventosInput
@@ -454,20 +678,78 @@ export type PuntoControlUpdateOneRequiredWithoutEventosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PuntoControlUpdateToOneWithWhereWithoutEventosInput, Prisma.PuntoControlUpdateWithoutEventosInput>, Prisma.PuntoControlUncheckedUpdateWithoutEventosInput>
 }
 
+export type PuntoControlCreateNestedManyWithoutActividadInput = {
+  create?: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput> | Prisma.PuntoControlCreateWithoutActividadInput[] | Prisma.PuntoControlUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PuntoControlCreateOrConnectWithoutActividadInput | Prisma.PuntoControlCreateOrConnectWithoutActividadInput[]
+  createMany?: Prisma.PuntoControlCreateManyActividadInputEnvelope
+  connect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+}
+
+export type PuntoControlUncheckedCreateNestedManyWithoutActividadInput = {
+  create?: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput> | Prisma.PuntoControlCreateWithoutActividadInput[] | Prisma.PuntoControlUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PuntoControlCreateOrConnectWithoutActividadInput | Prisma.PuntoControlCreateOrConnectWithoutActividadInput[]
+  createMany?: Prisma.PuntoControlCreateManyActividadInputEnvelope
+  connect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+}
+
+export type PuntoControlUpdateManyWithoutActividadNestedInput = {
+  create?: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput> | Prisma.PuntoControlCreateWithoutActividadInput[] | Prisma.PuntoControlUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PuntoControlCreateOrConnectWithoutActividadInput | Prisma.PuntoControlCreateOrConnectWithoutActividadInput[]
+  upsert?: Prisma.PuntoControlUpsertWithWhereUniqueWithoutActividadInput | Prisma.PuntoControlUpsertWithWhereUniqueWithoutActividadInput[]
+  createMany?: Prisma.PuntoControlCreateManyActividadInputEnvelope
+  set?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  disconnect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  delete?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  connect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  update?: Prisma.PuntoControlUpdateWithWhereUniqueWithoutActividadInput | Prisma.PuntoControlUpdateWithWhereUniqueWithoutActividadInput[]
+  updateMany?: Prisma.PuntoControlUpdateManyWithWhereWithoutActividadInput | Prisma.PuntoControlUpdateManyWithWhereWithoutActividadInput[]
+  deleteMany?: Prisma.PuntoControlScalarWhereInput | Prisma.PuntoControlScalarWhereInput[]
+}
+
+export type PuntoControlUncheckedUpdateManyWithoutActividadNestedInput = {
+  create?: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput> | Prisma.PuntoControlCreateWithoutActividadInput[] | Prisma.PuntoControlUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PuntoControlCreateOrConnectWithoutActividadInput | Prisma.PuntoControlCreateOrConnectWithoutActividadInput[]
+  upsert?: Prisma.PuntoControlUpsertWithWhereUniqueWithoutActividadInput | Prisma.PuntoControlUpsertWithWhereUniqueWithoutActividadInput[]
+  createMany?: Prisma.PuntoControlCreateManyActividadInputEnvelope
+  set?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  disconnect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  delete?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  connect?: Prisma.PuntoControlWhereUniqueInput | Prisma.PuntoControlWhereUniqueInput[]
+  update?: Prisma.PuntoControlUpdateWithWhereUniqueWithoutActividadInput | Prisma.PuntoControlUpdateWithWhereUniqueWithoutActividadInput[]
+  updateMany?: Prisma.PuntoControlUpdateManyWithWhereWithoutActividadInput | Prisma.PuntoControlUpdateManyWithWhereWithoutActividadInput[]
+  deleteMany?: Prisma.PuntoControlScalarWhereInput | Prisma.PuntoControlScalarWhereInput[]
+}
+
 export type PuntoControlCreateWithoutObraInput = {
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   createdAt?: Date | string
   eventos?: Prisma.EventoEppCreateNestedManyWithoutPuntoControlInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPuntosControlInput
 }
 
 export type PuntoControlUncheckedCreateWithoutObraInput = {
   id?: number
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   createdAt?: Date | string
+  actividadId?: number | null
   eventos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutPuntoControlInput
 }
 
@@ -503,27 +785,51 @@ export type PuntoControlScalarWhereInput = {
   NOT?: Prisma.PuntoControlScalarWhereInput | Prisma.PuntoControlScalarWhereInput[]
   id?: Prisma.IntFilter<"PuntoControl"> | number
   nombre?: Prisma.StringFilter<"PuntoControl"> | string
+  ubicacion?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  latitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"PuntoControl"> | number | null
+  activo?: Prisma.BoolFilter<"PuntoControl"> | boolean
   camaraUrl?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
   topicMqtt?: Prisma.StringNullableFilter<"PuntoControl"> | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFilter<"PuntoControl"> | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFilter<"PuntoControl"> | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.DateTimeNullableFilter<"PuntoControl"> | Date | string | null
   obraId?: Prisma.IntFilter<"PuntoControl"> | number
   createdAt?: Prisma.DateTimeFilter<"PuntoControl"> | Date | string
+  actividadId?: Prisma.IntNullableFilter<"PuntoControl"> | number | null
 }
 
 export type PuntoControlCreateWithoutEventosInput = {
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   createdAt?: Date | string
   obra: Prisma.ObraCreateNestedOneWithoutPuntosControlInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPuntosControlInput
 }
 
 export type PuntoControlUncheckedCreateWithoutEventosInput = {
   id?: number
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   obraId: number
   createdAt?: Date | string
+  actividadId?: number | null
 }
 
 export type PuntoControlCreateOrConnectWithoutEventosInput = {
@@ -544,51 +850,223 @@ export type PuntoControlUpdateToOneWithWhereWithoutEventosInput = {
 
 export type PuntoControlUpdateWithoutEventosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   obra?: Prisma.ObraUpdateOneRequiredWithoutPuntosControlNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPuntosControlNestedInput
 }
 
 export type PuntoControlUncheckedUpdateWithoutEventosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   obraId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PuntoControlCreateWithoutActividadInput = {
+  nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
+  camaraUrl?: string | null
+  topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
+  createdAt?: Date | string
+  obra: Prisma.ObraCreateNestedOneWithoutPuntosControlInput
+  eventos?: Prisma.EventoEppCreateNestedManyWithoutPuntoControlInput
+}
+
+export type PuntoControlUncheckedCreateWithoutActividadInput = {
+  id?: number
+  nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
+  camaraUrl?: string | null
+  topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
+  obraId: number
+  createdAt?: Date | string
+  eventos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutPuntoControlInput
+}
+
+export type PuntoControlCreateOrConnectWithoutActividadInput = {
+  where: Prisma.PuntoControlWhereUniqueInput
+  create: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput>
+}
+
+export type PuntoControlCreateManyActividadInputEnvelope = {
+  data: Prisma.PuntoControlCreateManyActividadInput | Prisma.PuntoControlCreateManyActividadInput[]
+  skipDuplicates?: boolean
+}
+
+export type PuntoControlUpsertWithWhereUniqueWithoutActividadInput = {
+  where: Prisma.PuntoControlWhereUniqueInput
+  update: Prisma.XOR<Prisma.PuntoControlUpdateWithoutActividadInput, Prisma.PuntoControlUncheckedUpdateWithoutActividadInput>
+  create: Prisma.XOR<Prisma.PuntoControlCreateWithoutActividadInput, Prisma.PuntoControlUncheckedCreateWithoutActividadInput>
+}
+
+export type PuntoControlUpdateWithWhereUniqueWithoutActividadInput = {
+  where: Prisma.PuntoControlWhereUniqueInput
+  data: Prisma.XOR<Prisma.PuntoControlUpdateWithoutActividadInput, Prisma.PuntoControlUncheckedUpdateWithoutActividadInput>
+}
+
+export type PuntoControlUpdateManyWithWhereWithoutActividadInput = {
+  where: Prisma.PuntoControlScalarWhereInput
+  data: Prisma.XOR<Prisma.PuntoControlUpdateManyMutationInput, Prisma.PuntoControlUncheckedUpdateManyWithoutActividadInput>
 }
 
 export type PuntoControlCreateManyObraInput = {
   id?: number
   nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
   camaraUrl?: string | null
   topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
   createdAt?: Date | string
+  actividadId?: number | null
 }
 
 export type PuntoControlUpdateWithoutObraInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   eventos?: Prisma.EventoEppUpdateManyWithoutPuntoControlNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPuntosControlNestedInput
 }
 
 export type PuntoControlUncheckedUpdateWithoutObraInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   eventos?: Prisma.EventoEppUncheckedUpdateManyWithoutPuntoControlNestedInput
 }
 
 export type PuntoControlUncheckedUpdateManyWithoutObraInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PuntoControlCreateManyActividadInput = {
+  id?: number
+  nombre: string
+  ubicacion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activo?: boolean
+  camaraUrl?: string | null
+  topicMqtt?: string | null
+  estadoCamara?: $Enums.EstadoCamara
+  estadoDetector?: $Enums.EstadoDetector
+  ultimoLatido?: Date | string | null
+  obraId: number
+  createdAt?: Date | string
+}
+
+export type PuntoControlUpdateWithoutActividadInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneRequiredWithoutPuntosControlNestedInput
+  eventos?: Prisma.EventoEppUpdateManyWithoutPuntoControlNestedInput
+}
+
+export type PuntoControlUncheckedUpdateWithoutActividadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  obraId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eventos?: Prisma.EventoEppUncheckedUpdateManyWithoutPuntoControlNestedInput
+}
+
+export type PuntoControlUncheckedUpdateManyWithoutActividadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ubicacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  camaraUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicMqtt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoCamara?: Prisma.EnumEstadoCamaraFieldUpdateOperationsInput | $Enums.EstadoCamara
+  estadoDetector?: Prisma.EnumEstadoDetectorFieldUpdateOperationsInput | $Enums.EstadoDetector
+  ultimoLatido?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  obraId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -626,55 +1104,93 @@ export type PuntoControlCountOutputTypeCountEventosArgs<ExtArgs extends runtime.
 export type PuntoControlSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  ubicacion?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  activo?: boolean
   camaraUrl?: boolean
   topicMqtt?: boolean
+  estadoCamara?: boolean
+  estadoDetector?: boolean
+  ultimoLatido?: boolean
   obraId?: boolean
   createdAt?: boolean
+  actividadId?: boolean
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
   eventos?: boolean | Prisma.PuntoControl$eventosArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
   _count?: boolean | Prisma.PuntoControlCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["puntoControl"]>
 
 export type PuntoControlSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  ubicacion?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  activo?: boolean
   camaraUrl?: boolean
   topicMqtt?: boolean
+  estadoCamara?: boolean
+  estadoDetector?: boolean
+  ultimoLatido?: boolean
   obraId?: boolean
   createdAt?: boolean
+  actividadId?: boolean
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
 }, ExtArgs["result"]["puntoControl"]>
 
 export type PuntoControlSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  ubicacion?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  activo?: boolean
   camaraUrl?: boolean
   topicMqtt?: boolean
+  estadoCamara?: boolean
+  estadoDetector?: boolean
+  ultimoLatido?: boolean
   obraId?: boolean
   createdAt?: boolean
+  actividadId?: boolean
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
 }, ExtArgs["result"]["puntoControl"]>
 
 export type PuntoControlSelectScalar = {
   id?: boolean
   nombre?: boolean
+  ubicacion?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  activo?: boolean
   camaraUrl?: boolean
   topicMqtt?: boolean
+  estadoCamara?: boolean
+  estadoDetector?: boolean
+  ultimoLatido?: boolean
   obraId?: boolean
   createdAt?: boolean
+  actividadId?: boolean
 }
 
-export type PuntoControlOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "camaraUrl" | "topicMqtt" | "obraId" | "createdAt", ExtArgs["result"]["puntoControl"]>
+export type PuntoControlOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "ubicacion" | "latitud" | "longitud" | "activo" | "camaraUrl" | "topicMqtt" | "estadoCamara" | "estadoDetector" | "ultimoLatido" | "obraId" | "createdAt" | "actividadId", ExtArgs["result"]["puntoControl"]>
 export type PuntoControlInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
   eventos?: boolean | Prisma.PuntoControl$eventosArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
   _count?: boolean | Prisma.PuntoControlCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PuntoControlIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
 }
 export type PuntoControlIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   obra?: boolean | Prisma.ObraDefaultArgs<ExtArgs>
+  actividad?: boolean | Prisma.PuntoControl$actividadArgs<ExtArgs>
 }
 
 export type $PuntoControlPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -682,14 +1198,23 @@ export type $PuntoControlPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     obra: Prisma.$ObraPayload<ExtArgs>
     eventos: Prisma.$EventoEppPayload<ExtArgs>[]
+    actividad: Prisma.$ActividadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nombre: string
+    ubicacion: string | null
+    latitud: number | null
+    longitud: number | null
+    activo: boolean
     camaraUrl: string | null
     topicMqtt: string | null
+    estadoCamara: $Enums.EstadoCamara
+    estadoDetector: $Enums.EstadoDetector
+    ultimoLatido: Date | null
     obraId: number
     createdAt: Date
+    actividadId: number | null
   }, ExtArgs["result"]["puntoControl"]>
   composites: {}
 }
@@ -1086,6 +1611,7 @@ export interface Prisma__PuntoControlClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   obra<T extends Prisma.ObraDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ObraDefaultArgs<ExtArgs>>): Prisma.Prisma__ObraClient<runtime.Types.Result.GetResult<Prisma.$ObraPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   eventos<T extends Prisma.PuntoControl$eventosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PuntoControl$eventosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventoEppPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  actividad<T extends Prisma.PuntoControl$actividadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PuntoControl$actividadArgs<ExtArgs>>): Prisma.Prisma__ActividadClient<runtime.Types.Result.GetResult<Prisma.$ActividadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1117,10 +1643,18 @@ export interface Prisma__PuntoControlClient<T, Null = never, ExtArgs extends run
 export interface PuntoControlFieldRefs {
   readonly id: Prisma.FieldRef<"PuntoControl", 'Int'>
   readonly nombre: Prisma.FieldRef<"PuntoControl", 'String'>
+  readonly ubicacion: Prisma.FieldRef<"PuntoControl", 'String'>
+  readonly latitud: Prisma.FieldRef<"PuntoControl", 'Float'>
+  readonly longitud: Prisma.FieldRef<"PuntoControl", 'Float'>
+  readonly activo: Prisma.FieldRef<"PuntoControl", 'Boolean'>
   readonly camaraUrl: Prisma.FieldRef<"PuntoControl", 'String'>
   readonly topicMqtt: Prisma.FieldRef<"PuntoControl", 'String'>
+  readonly estadoCamara: Prisma.FieldRef<"PuntoControl", 'EstadoCamara'>
+  readonly estadoDetector: Prisma.FieldRef<"PuntoControl", 'EstadoDetector'>
+  readonly ultimoLatido: Prisma.FieldRef<"PuntoControl", 'DateTime'>
   readonly obraId: Prisma.FieldRef<"PuntoControl", 'Int'>
   readonly createdAt: Prisma.FieldRef<"PuntoControl", 'DateTime'>
+  readonly actividadId: Prisma.FieldRef<"PuntoControl", 'Int'>
 }
     
 
@@ -1543,6 +2077,25 @@ export type PuntoControl$eventosArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.EventoEppScalarFieldEnum | Prisma.EventoEppScalarFieldEnum[]
+}
+
+/**
+ * PuntoControl.actividad
+ */
+export type PuntoControl$actividadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Actividad
+   */
+  select?: Prisma.ActividadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Actividad
+   */
+  omit?: Prisma.ActividadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActividadInclude<ExtArgs> | null
+  where?: Prisma.ActividadWhereInput
 }
 
 /**

@@ -401,7 +401,9 @@ export const ModelName = {
   PuntoControl: 'PuntoControl',
   Usuario: 'Usuario',
   EventoEpp: 'EventoEpp',
-  Papeleta: 'Papeleta'
+  Papeleta: 'Papeleta',
+  Actividad: 'Actividad',
+  RequisitoEPP: 'RequisitoEPP'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "obra" | "puntoControl" | "usuario" | "eventoEpp" | "papeleta"
+    modelProps: "obra" | "puntoControl" | "usuario" | "eventoEpp" | "papeleta" | "actividad" | "requisitoEPP"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +793,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Actividad: {
+      payload: Prisma.$ActividadPayload<ExtArgs>
+      fields: Prisma.ActividadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ActividadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ActividadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        findFirst: {
+          args: Prisma.ActividadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ActividadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        findMany: {
+          args: Prisma.ActividadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>[]
+        }
+        create: {
+          args: Prisma.ActividadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        createMany: {
+          args: Prisma.ActividadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ActividadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>[]
+        }
+        delete: {
+          args: Prisma.ActividadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        update: {
+          args: Prisma.ActividadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        deleteMany: {
+          args: Prisma.ActividadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ActividadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ActividadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>[]
+        }
+        upsert: {
+          args: Prisma.ActividadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ActividadPayload>
+        }
+        aggregate: {
+          args: Prisma.ActividadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateActividad>
+        }
+        groupBy: {
+          args: Prisma.ActividadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActividadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ActividadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ActividadCountAggregateOutputType> | number
+        }
+      }
+    }
+    RequisitoEPP: {
+      payload: Prisma.$RequisitoEPPPayload<ExtArgs>
+      fields: Prisma.RequisitoEPPFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RequisitoEPPFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RequisitoEPPFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        findFirst: {
+          args: Prisma.RequisitoEPPFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RequisitoEPPFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        findMany: {
+          args: Prisma.RequisitoEPPFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>[]
+        }
+        create: {
+          args: Prisma.RequisitoEPPCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        createMany: {
+          args: Prisma.RequisitoEPPCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RequisitoEPPCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>[]
+        }
+        delete: {
+          args: Prisma.RequisitoEPPDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        update: {
+          args: Prisma.RequisitoEPPUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        deleteMany: {
+          args: Prisma.RequisitoEPPDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RequisitoEPPUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RequisitoEPPUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>[]
+        }
+        upsert: {
+          args: Prisma.RequisitoEPPUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequisitoEPPPayload>
+        }
+        aggregate: {
+          args: Prisma.RequisitoEPPAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRequisitoEPP>
+        }
+        groupBy: {
+          args: Prisma.RequisitoEPPGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequisitoEPPGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RequisitoEPPCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequisitoEPPCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -844,10 +994,18 @@ export type ObraScalarFieldEnum = (typeof ObraScalarFieldEnum)[keyof typeof Obra
 export const PuntoControlScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
+  ubicacion: 'ubicacion',
+  latitud: 'latitud',
+  longitud: 'longitud',
+  activo: 'activo',
   camaraUrl: 'camaraUrl',
   topicMqtt: 'topicMqtt',
+  estadoCamara: 'estadoCamara',
+  estadoDetector: 'estadoDetector',
+  ultimoLatido: 'ultimoLatido',
   obraId: 'obraId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  actividadId: 'actividadId'
 } as const
 
 export type PuntoControlScalarFieldEnum = (typeof PuntoControlScalarFieldEnum)[keyof typeof PuntoControlScalarFieldEnum]
@@ -860,6 +1018,7 @@ export const UsuarioScalarFieldEnum = {
   passwordHash: 'passwordHash',
   rol: 'rol',
   activo: 'activo',
+  fotoUrl: 'fotoUrl',
   obraId: 'obraId',
   createdAt: 'createdAt'
 } as const
@@ -873,7 +1032,11 @@ export const EventoEppScalarFieldEnum = {
   resultado: 'resultado',
   eppFaltantes: 'eppFaltantes',
   fotoUrl: 'fotoUrl',
-  fechaHora: 'fechaHora'
+  fechaHora: 'fechaHora',
+  estado: 'estado',
+  atendidoPorId: 'atendidoPorId',
+  atendidoEn: 'atendidoEn',
+  comentario: 'comentario'
 } as const
 
 export type EventoEppScalarFieldEnum = (typeof EventoEppScalarFieldEnum)[keyof typeof EventoEppScalarFieldEnum]
@@ -895,6 +1058,28 @@ export const PapeletaScalarFieldEnum = {
 } as const
 
 export type PapeletaScalarFieldEnum = (typeof PapeletaScalarFieldEnum)[keyof typeof PapeletaScalarFieldEnum]
+
+
+export const ActividadScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  descripcion: 'descripcion',
+  puntoControlId: 'puntoControlId',
+  trabajadorId: 'trabajadorId'
+} as const
+
+export type ActividadScalarFieldEnum = (typeof ActividadScalarFieldEnum)[keyof typeof ActividadScalarFieldEnum]
+
+
+export const RequisitoEPPScalarFieldEnum = {
+  id: 'id',
+  actividadId: 'actividadId',
+  nombreEpp: 'nombreEpp',
+  esRequerido: 'esRequerido',
+  esDetectableIA: 'esDetectableIA'
+} as const
+
+export type RequisitoEPPScalarFieldEnum = (typeof RequisitoEPPScalarFieldEnum)[keyof typeof RequisitoEPPScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -977,6 +1162,48 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoCamara'
+ */
+export type EnumEstadoCamaraFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoCamara'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoCamara[]'
+ */
+export type ListEnumEstadoCamaraFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoCamara[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoDetector'
+ */
+export type EnumEstadoDetectorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoDetector'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoDetector[]'
+ */
+export type ListEnumEstadoDetectorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoDetector[]'>
+    
+
+
+/**
  * Reference to a field of type 'Rol'
  */
 export type EnumRolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Rol'>
@@ -1005,6 +1232,20 @@ export type ListEnumResultadoEppFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'EstadoAlerta'
+ */
+export type EnumEstadoAlertaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoAlerta'>
+    
+
+
+/**
+ * Reference to a field of type 'EstadoAlerta[]'
+ */
+export type ListEnumEstadoAlertaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoAlerta[]'>
+    
+
+
+/**
  * Reference to a field of type 'EstadoPapeleta'
  */
 export type EnumEstadoPapeletaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoPapeleta'>
@@ -1015,20 +1256,6 @@ export type EnumEstadoPapeletaFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'EstadoPapeleta[]'
  */
 export type ListEnumEstadoPapeletaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoPapeleta[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -1187,6 +1414,8 @@ export type GlobalOmitConfig = {
   usuario?: Prisma.UsuarioOmit
   eventoEpp?: Prisma.EventoEppOmit
   papeleta?: Prisma.PapeletaOmit
+  actividad?: Prisma.ActividadOmit
+  requisitoEPP?: Prisma.RequisitoEPPOmit
 }
 
 /* Types for Logging */

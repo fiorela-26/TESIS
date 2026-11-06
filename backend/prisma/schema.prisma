@@ -6,6 +6,11 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// =====================
+// ENUMS
+// =====================
+
 enum Rol {
   SUPERADMIN
   SUPERVISOR
@@ -25,6 +30,28 @@ enum ResultadoEpp {
   INFRACCION
 }
 
+enum EstadoAlerta {
+  PENDIENTE
+  ATENDIDA
+  FALSO_POSITIVO
+}
+
+enum EstadoCamara {
+  CONECTADA
+  DESCONECTADA
+  DESCONOCIDA
+}
+
+enum EstadoDetector {
+  DISPONIBLE
+  NO_DISPONIBLE
+  DESCONOCIDO
+}
+
+// =====================
+// MODELOS
+// =====================
+
 model Obra {
   id             Int             @id @default(autoincrement())
   nombre         String
@@ -38,14 +65,23 @@ model Obra {
 }
 
 model PuntoControl {
-  id              Int          @id @default(autoincrement())
+  id              Int             @id @default(autoincrement())
   nombre          String
+  ubicacion       String?
+  latitud         Float? 
+  longitud        Float?  
+  activo          Boolean         @default(true)
   camaraUrl       String?
-  topicMqtt       String?      @unique
+  topicMqtt       String?         @unique
+  estadoCamara    EstadoCamara    @default(DESCONOCIDA)
+  estadoDetector  EstadoDetector  @default(DESCONOCIDO)
+  ultimoLatido    DateTime?
   obraId          Int
-  obra            Obra         @relation(fields: [obraId], references: [id])
+  obra            Obra            @relation(fields: [obraId], references: [id])
   eventos         EventoEpp[]
-  createdAt       DateTime     @default(now())
+  createdAt       DateTime        @default(now())
+  actividadId     Int?
+  actividad       Actividad?      @relation(fields: [actividadId], references: [id])
 
   @@index([obraId])
   @@map("puntos_control")
@@ -58,11 +94,13 @@ model Usuario {
   passwordHash         String
   rol                  Rol
   activo               Boolean     @default(true)
+  fotoUrl              String? 
   obraId               Int?
   obra                 Obra?       @relation(fields: [obraId], references: [id])
   papeletasSolicitadas Papeleta[]  @relation("TrabajadorPapeleta")
   papeletasAprobadas   Papeleta[]  @relation("AprobadorPapeleta")
   createdAt            DateTime    @default(now())
+  eventosAtendidos     EventoEpp[] @relation("EventoAtendido")
 
   @@index([obraId])
   @@map("usuarios")
@@ -77,7 +115,13 @@ model EventoEpp {
   eppFaltantes     String[]
   fotoUrl          String?
   fechaHora        DateTime      @default(now())
+  estado           EstadoAlerta  @default(PENDIENTE)
+  atendidoPorId    Int?
+  atendidoPor      Usuario?      @relation("EventoAtendido", fields: [atendidoPorId], references: [id])
+  atendidoEn       DateTime?
+  comentario       String?
 
+  @@index([estado])
   @@index([puntoControlId, fechaHora])
   @@map("eventos_epp")
 }
@@ -101,4 +145,30 @@ model Papeleta {
   @@index([trabajadorId])
   @@index([estado])
   @@map("papeletas")
+}
+
+// --- NUEVOS MODELOS PARA ACTIVIDADES Y EPP ---
+
+model Actividad {
+  id             Int            @id @default(autoincrement())
+  nombre         String         @unique // Ej. "Trabajo en altura", "Excavación"
+  descripcion    String?
+  requisitos     RequisitoEPP[]
+  puntosControl  PuntoControl[]
+  puntoControlId Int?
+  trabajadorId   Int?
+
+  @@map("actividades")
+}
+
+model RequisitoEPP {
+  id              Int       @id @default(autoincrement())
+  actividadId     Int
+  actividad       Actividad @relation(fields: [actividadId], references: [id], onDelete: Cascade)
+  nombreEpp       String    // Ej. "casco", "arnes", "lentes"
+  esRequerido     Boolean   @default(true)
+  esDetectableIA  Boolean   @default(false) // ¿Tu modelo YOLO actual lo ve?
+
+  @@unique([actividadId, nombreEpp])
+  @@map("requisitos_epp")
 }

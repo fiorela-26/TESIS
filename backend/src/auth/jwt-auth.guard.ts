@@ -12,14 +12,17 @@ export class JwtAuthGuard implements CanActivate {
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const req = ctx.switchToHttp().getRequest();
+
     const [tipo, token] = req.headers.authorization?.split(' ') ?? [];
 
-    if (tipo !== 'Bearer' || !token) throw new UnauthorizedException();
+    if (tipo !== 'Bearer' || !token) {
+      throw new UnauthorizedException('Token de autenticación requerido');
+    }
 
     try {
       req.user = await this.jwt.verifyAsync(token);
     } catch {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException('Token de autenticación inválido o expirado');
     }
     return true;
   }

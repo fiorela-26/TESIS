@@ -42,3 +42,13 @@ export type EventoEpp = Prisma.EventoEppModel
  * 
  */
 export type Papeleta = Prisma.PapeletaModel
+/**
+ * Model Actividad
+ * 
+ */
+export type Actividad = Prisma.ActividadModel
+/**
+ * Model RequisitoEPP
+ * 
+ */
+export type RequisitoEPP = Prisma.RequisitoEPPModel

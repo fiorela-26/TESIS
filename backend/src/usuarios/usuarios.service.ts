@@ -22,7 +22,14 @@ const SELECT = {
   rol: true,
   activo: true,
   obraId: true,
+  fotoUrl: true,
   createdAt: true,
+  obra: {
+    select: {
+      id: true,
+      nombre: true,
+    },
+  },
 };
 
 @Injectable()
@@ -84,6 +91,41 @@ export class UsuariosService {
         rol: data.rol,
         obraId,
       },
+      select: SELECT,
+    });
+  }
+
+  async update(
+    id: number,
+    data: { nombre?: string; email?: string; fotoUrl?: string; activo?: boolean },
+    actor?: UsuarioAuth,
+  ) {
+    const usuario = await this.prisma.usuario.findUnique({ where: { id } });
+    if (!usuario) throw new NotFoundException('Usuario no encontrado');
+
+    if (actor?.rol === 'SUPERVISOR') {
+      if (usuario.obraId !== actor.obraId) {
+        throw new ForbiddenException('Este usuario no pertenece a tu obra');
+      }
+      if (usuario.rol !== 'TRABAJADOR') {
+        throw new ForbiddenException(
+          'Un supervisor solo puede modificar trabajadores de su obra',
+        );
+      }
+    }
+
+    if (data.email && data.email !== usuario.email) {
+      const emailOcupado = await this.prisma.usuario.findUnique({
+        where: { email: data.email },
+      });
+      if (emailOcupado) {
+        throw new ConflictException('El email ya está registrado por otro usuario');
+      }
+    }
+
+    return this.prisma.usuario.update({
+      where: { id },
+      data,
       select: SELECT,
     });
   }
