@@ -14,6 +14,9 @@ export interface Sesion {
   };
 }
 
+// ----------------------------------------------------------------------
+// Sesión
+// ----------------------------------------------------------------------
 export function guardarSesion(sesion: Sesion) {
   localStorage.setItem(CLAVE, JSON.stringify(sesion));
 }
@@ -31,6 +34,10 @@ export function leerSesion(): Sesion | null {
 
 export function cerrarSesion() {
   localStorage.removeItem(CLAVE);
+  // Borra también la cookie que lee el middleware
+  if (typeof document !== "undefined") {
+    document.cookie = "accessToken=; path=/; max-age=0; SameSite=Lax";
+  }
 }
 
 export function rutaInicial(rol: Rol) {
@@ -42,61 +49,108 @@ function decodificarToken(token: string) {
   const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
   return JSON.parse(json);
 }
+
+// ----------------------------------------------------------------------
+// Login
+// ----------------------------------------------------------------------
 export async function iniciarSesion(
   email: string,
   password: string,
 ): Promise<Sesion> {
-  const res = await fetch(`${API_URL}/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
-  if (!res.ok) {
-    const error = await res.json().catch(() => null);
-    throw new Error(error?.message ?? "Credenciales inválidas");
-  }
+  try {
+    const res = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (!res.ok) {
+      const error = await res.json().catch(() => null);
+      throw new Error(error?.message ?? "Credenciales inválidas");
+    }
+
     const data = (await res.json()) as {
-    accessToken: string;
-    usuario?: Sesion["usuario"];
-  };
-  const datos = decodificarToken(data.accessToken);
-  const sesion: Sesion = {
-    accessToken: data.accessToken,
-    usuario: data.usuario ?? {
-      id: datos.sub,
-      nombre: "",
-      email,
-      rol: datos.rol,
-      obraId: datos.obraId ?? null,
-    },
-  };
-  guardarSesion(sesion);
-  return sesion;
+      accessToken: string;
+      usuario?: Sesion["usuario"];
+    };
+
+    const datos = decodificarToken(data.accessToken);
+    const sesion: Sesion = {
+      accessToken: data.accessToken,
+      usuario: data.usuario ?? {
+        id: datos.sub,
+        nombre: "",
+        email,
+        rol: datos.rol,
+        obraId: datos.obraId ?? null,
+      },
+    };
+
+    guardarSesion(sesion);
+    // Guardar el token en una cookie para que el middleware pueda leerlo
+    document.cookie = `accessToken=${sesion.accessToken}; path=/; SameSite=Lax`;
+    return sesion;
+  } catch (error) {
+    if (error instanceof TypeError && error.message === "Failed to fetch") {
+      throw new Error(
+        "No se pudo conectar con el servidor. Verifica que el backend esté corriendo.",
+      );
+    }
+    throw error;
+  }
 }
 
+// ----------------------------------------------------------------------
+// Cliente HTTP genérico
+// ----------------------------------------------------------------------
 type Opciones = Omit<RequestInit, "headers"> & {
   headers?: Record<string, string>;
 };
 
 export async function api<T>(ruta: string, opciones: Opciones = {}): Promise<T> {
   const sesion = leerSesion();
-  const res = await fetch(`${API_URL}${ruta}`, {
-    ...opciones,
-    headers: {
-      "Content-Type": "application/json",
-      ...(sesion ? { Authorization: `Bearer ${sesion.accessToken}` } : {}),
-      ...opciones.headers,
-    },
-  });
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${ruta}`, {
+      ...opciones,
+      headers: {
+        "Content-Type": "application/json",
+        ...(sesion ? { Authorization: `Bearer ${sesion.accessToken}` } : {}),
+        ...opciones.headers,
+      },
+    });
+  } catch {
+    throw new Error(
+      "No se pudo conectar con el servidor. Verifica que el backend esté corriendo.",
+    );
+  }
 
   if (res.status === 401) {
     cerrarSesion();
     if (typeof window !== "undefined") window.location.href = "/login";
     throw new Error("Sesión expirada");
   }
+
   if (!res.ok) {
     const error = await res.json().catch(() => null);
     throw new Error(error?.message ?? `Error ${res.status}`);
   }
+
   return res.json() as Promise<T>;
+}
+
+// ----------------------------------------------------------------------
+// Métodos auxiliares
+// ----------------------------------------------------------------------
+export async function apiPost<T>(ruta: string, body: unknown): Promise<T> {
+  return api<T>(ruta, { method: "POST", body: JSON.stringify(body) });
+}
+
+export async function apiPut<T>(ruta: string, body: unknown): Promise<T> {
+  return api<T>(ruta, { method: "PUT", body: JSON.stringify(body) });
+}
+
+export async function apiDelete<T>(ruta: string): Promise<T> {
+  return api<T>(ruta, { method: "DELETE" });
 }

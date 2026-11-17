@@ -18,7 +18,7 @@ export class MqttService implements OnModuleInit, OnModuleDestroy {
 
     this.client = connect(url, {
       reconnectPeriod: 3000,
-      connectTimeout: 5000,
+      connectTimeout: 60000,
     });
 
     this.client.on('connect', () =>

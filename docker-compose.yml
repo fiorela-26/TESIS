@@ -1,4 +1,7 @@
 services:
+  # -------------------------------------------------
+  # PostgreSQL (con pgvector)
+  # -------------------------------------------------
   postgres:
     image: pgvector/pgvector:pg16
     container_name: systemsafety_db
@@ -12,6 +15,9 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  # -------------------------------------------------
+  # Mosquitto (broker MQTT)
+  # -------------------------------------------------
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: systemsafety_mqtt
@@ -20,7 +26,80 @@ services:
       - "1883:1883"
       - "9001:9001"
     volumes:
-      - ./IOT/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./iot/mosquitto:/mosquitto/config:rw
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  # -------------------------------------------------
+  # IA-EPP (detector y streaming)
+  # -------------------------------------------------
+  ia-epp:
+    build:
+      context: ./ia-epp
+      dockerfile: Dockerfile
+    container_name: ia_epp
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+    env_file:
+      - .env
+    depends_on:
+      - mosquitto
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ia-epp:/app
+
+  # -------------------------------------------------
+  # Backend (NestJS / Node)
+  # -------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: systemsafety_api
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - mosquitto
+    volumes:
+      - ./backend:/app
+      # Mantiene el node_modules de Linux del contenedor (no lo pisa el de tu PC)
+      - /app/node_modules
+
+  # -------------------------------------------------
+  # Frontend (Next.js)
+  # -------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: systemsafety_ui
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3001
+      # Detecta cambios de archivos al usar Docker en Windows (hot reload)
+      - WATCHPACK_POLLING=true
+    env_file:
+      - .env
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      # Mantienen node_modules y la caché de Next dentro del contenedor
+      - /app/node_modules
+      - /app/.next
 
 volumes:
   pgdata:
+  mosquitto_data:
+  mosquitto_log:

@@ -1,0 +1,4 @@
+# ACL for Mosquitto broker
+# Usuario admin con permiso total
+user admin
+topic readwrite #

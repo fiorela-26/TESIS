@@ -1,0 +1,22 @@
+# Excluir dependencias locales que no deben enviarse al daemon
+node_modules
+venv
+__pycache__
+*.log
+*.sqlite
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+dist
+build
+*.tsbuildinfo
+*.DS_Store
+.git
+.gitignore
+.idea
+.vscode
+Dockerfile
+docker-compose.yml
+*.md
+package-lock.json  

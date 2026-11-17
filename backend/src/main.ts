@@ -1,8 +1,19 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { AppModule } from './app.module';
+
+// --- CAPTURA DE ERRORES GLOBALES ---
+// Esto evita que el servidor se cierre abruptamente si hay un error de base de datos
+process.on('uncaughtException', (err) => {
+  console.error('Excepción no capturada:', err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('Promesa rechazada sin manejar:', reason);
+});
+// -----------------------------------
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -29,6 +40,6 @@ async function bootstrap() {
 
   app.useStaticAssets(uploadsDir, { prefix: '/uploads' });
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 bootstrap();

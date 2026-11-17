@@ -15,7 +15,7 @@ export class EventosService {
   constructor(
     private prisma: PrismaService,
     private mqtt: MqttService,
-  ) {}
+  ) { }
 
   private borrarFotoFisica(fotoUrl?: string | null) {
     if (!fotoUrl) return;
@@ -128,6 +128,19 @@ export class EventosService {
         return eventoActualizado;
       }
     }
+    // Red de seguridad: no repetir CONFORME en ráfaga en el mismo punto
+    if (resultado === 'CONFORME') {
+      const hace20s = new Date(Date.now() - 20000);
+      const reciente = await this.prisma.eventoEpp.findFirst({
+        where: {
+          puntoControlId: punto.id,
+          resultado: 'CONFORME',
+          fechaHora: { gte: hace20s },
+        },
+        orderBy: { fechaHora: 'desc' },
+      });
+      if (reciente) return reciente;
+    }
 
     // 4. Creamos el nuevo evento
     const evento = await this.prisma.eventoEpp.create({
@@ -232,4 +245,5 @@ export class EventosService {
       where: { id },
     });
   }
+
 }

@@ -58,7 +58,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     const tienePermiso = menuPermitido.some((item) => esActivo(item.href, pathname));
 
     if (!tienePermiso) {
-      // Si un usuario intenta entrar a una ruta que no le corresponde, vuelve al inicio
+      // Si un usuario intenta entrar a una ruta que no le corresponde, vuelve a su inicio
       router.replace(actual.usuario.rol === "TRABAJADOR" ? "/panel/papeletas" : "/panel");
       return;
     }
@@ -83,7 +83,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     <div className="flex min-h-screen bg-[#f4f5f6] font-sans text-[#1f2932]">
       {/* HEADER MÓVIL */}
       <header
-        className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-[#3a4651] px-4 text-white md:hidden"
+        className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-[#3a4651] px-4 pt-[env(safe-area-inset-top)] text-white md:hidden"
         style={{ background: CARBON }}
       >
         <span className="text-sm font-bold tracking-tight">SystemSafety</span>
@@ -134,7 +134,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 onClick={() => setMenuAbierto(false)}
                 aria-current={activo ? "page" : undefined}
-                className={`relative flex h-10 items-center rounded px-3 text-[13px] transition-colors ${
+                className={`relative flex h-11 items-center rounded px-3 text-[13px] transition-colors ${
                   activo
                     ? "bg-[#36424d] font-semibold text-white before:absolute before:left-0 before:h-[22px] before:w-[3px] before:bg-[#c97b32]"
                     : "text-[#bec6cd] hover:bg-[#2d3943] hover:text-white"
@@ -159,7 +159,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           </div>
           <button
             onClick={salir}
-            className="shrink-0 rounded p-1.5 text-[#99a4ad] transition-colors hover:bg-[#2d3943] hover:text-[#e08a85]"
+            className="shrink-0 rounded p-2 text-[#99a4ad] transition-colors hover:bg-[#2d3943] hover:text-[#e08a85]"
             title="Cerrar sesión"
             aria-label="Cerrar sesión"
           >
