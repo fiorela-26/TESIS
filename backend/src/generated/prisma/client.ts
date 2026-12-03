@@ -74,3 +74,28 @@ export type Actividad = Prisma.ActividadModel
  * 
  */
 export type RequisitoEPP = Prisma.RequisitoEPPModel
+/**
+ * Model ReporteCondicion
+ * 
+ */
+export type ReporteCondicion = Prisma.ReporteCondicionModel
+/**
+ * Model Charla
+ * 
+ */
+export type Charla = Prisma.CharlaModel
+/**
+ * Model ConfirmacionCharla
+ * 
+ */
+export type ConfirmacionCharla = Prisma.ConfirmacionCharlaModel
+/**
+ * Model CatalogoEpp
+ * 
+ */
+export type CatalogoEpp = Prisma.CatalogoEppModel
+/**
+ * Model CambioActividadPunto
+ * 
+ */
+export type CambioActividadPunto = Prisma.CambioActividadPuntoModel

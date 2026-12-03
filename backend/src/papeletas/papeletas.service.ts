@@ -10,28 +10,121 @@ import { UsuarioAuth } from '../usuarios/usuarios.service';
 const INCLUDE = {
   trabajador: { select: { id: true, nombre: true, email: true, obraId: true } },
   aprobador: { select: { nombre: true } },
+  asignadaPor: { select: { nombre: true } },
+  actividad: {
+    select: {
+      id: true,
+      nombre: true,
+      descripcion: true,
+      requisitos: {
+        select: { nombreEpp: true, esRequerido: true, esDetectableIA: true },
+      },
+    },
+  },
 };
 
 @Injectable()
 export class PapeletasService {
   constructor(private prisma: PrismaService) {}
 
-  async crear(
-    actor: UsuarioAuth,
-    data: { tarea: string; destino: string; horaEstimadaRetorno: string },
-  ) {
-    const hora = new Date(data.horaEstimadaRetorno);
+  private validarHoraRetorno(valor: string) {
+    const hora = new Date(valor);
     if (isNaN(hora.getTime()) || hora <= new Date()) {
       throw new BadRequestException(
         'La hora estimada de retorno debe ser una fecha futura válida',
       );
     }
+    return hora;
+  }
+
+  private async validarActividad(id?: number | null) {
+    if (!id) return null;
+    const actividad = await this.prisma.actividad.findUnique({ where: { id } });
+    if (!actividad) throw new NotFoundException('Actividad no encontrada');
+    return actividad.id;
+  }
+
+  private validarCoordenadas(latitud?: number | null, longitud?: number | null) {
+    if (latitud == null && longitud == null) return;
+    if (
+      typeof latitud !== 'number' ||
+      typeof longitud !== 'number' ||
+      Math.abs(latitud) > 90 ||
+      Math.abs(longitud) > 180
+    ) {
+      throw new BadRequestException('Las coordenadas del lugar no son válidas');
+    }
+  }
+
+  // El trabajador pide una salida a campo
+  async crear(
+    actor: UsuarioAuth,
+    data: {
+      tarea: string;
+      destino: string;
+      horaEstimadaRetorno: string;
+      actividadId?: number | null;
+    },
+  ) {
+    if (!data.tarea?.trim() || !data.destino?.trim()) {
+      throw new BadRequestException('La tarea y el destino son obligatorios');
+    }
+    const hora = this.validarHoraRetorno(data.horaEstimadaRetorno);
+    const actividadId = await this.validarActividad(data.actividadId);
     return this.prisma.papeleta.create({
       data: {
         trabajadorId: actor.sub,
-        tarea: data.tarea,
-        destino: data.destino,
+        tarea: data.tarea.trim(),
+        destino: data.destino.trim(),
         horaEstimadaRetorno: hora,
+        actividadId,
+      },
+      include: INCLUDE,
+    });
+  }
+
+  // El supervisor (o el gerente) designa una tarea a un trabajador: nace ya aprobada
+  async asignar(
+    actor: UsuarioAuth,
+    data: {
+      trabajadorId: number;
+      tarea: string;
+      destino: string;
+      horaEstimadaRetorno: string;
+      actividadId?: number | null;
+      latitud?: number | null;
+      longitud?: number | null;
+    },
+  ) {
+    if (!data.tarea?.trim() || !data.destino?.trim()) {
+      throw new BadRequestException('La tarea y el lugar son obligatorios');
+    }
+    const trabajador = await this.prisma.usuario.findUnique({
+      where: { id: Number(data.trabajadorId) },
+    });
+    if (!trabajador || trabajador.rol !== 'TRABAJADOR' || !trabajador.activo) {
+      throw new NotFoundException('Trabajador no encontrado');
+    }
+    if (actor.rol === 'SUPERVISOR' && trabajador.obraId !== actor.obraId) {
+      throw new ForbiddenException('El trabajador no es de tu obra');
+    }
+
+    const hora = this.validarHoraRetorno(data.horaEstimadaRetorno);
+    const actividadId = await this.validarActividad(data.actividadId);
+    this.validarCoordenadas(data.latitud, data.longitud);
+
+    return this.prisma.papeleta.create({
+      data: {
+        trabajadorId: trabajador.id,
+        tarea: data.tarea.trim(),
+        destino: data.destino.trim(),
+        horaEstimadaRetorno: hora,
+        actividadId,
+        latitud: data.latitud ?? null,
+        longitud: data.longitud ?? null,
+        estado: 'APROBADA',
+        aprobadorId: actor.sub,
+        asignadaPorId: actor.sub,
       },
       include: INCLUDE,
     });

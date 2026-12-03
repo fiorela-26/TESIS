@@ -3,32 +3,45 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { leerSesion, cerrarSesion, type Rol, type Sesion } from "@/lib/api";
+import { leerSesion, cerrarSesion, rutaInicial, type Rol, type Sesion } from "@/lib/api";
 import ChatBubble from "@/components/ChatBubble";
+import Header from "@/components/Header";
 
 /* Misma paleta del Inicio */
 const NARANJA = "#c97b32";
 const CARBON = "#252f3a";
 
-const MENU: Record<Rol, { href: string; texto: string }[]> = {
+const MENU: Record<Rol, { href: string; texto: string; corto?: string }[]> = {
   SUPERADMIN: [
     { href: "/panel", texto: "Inicio" },
+    { href: "/panel/seguimiento", texto: "Seguimiento" },
     { href: "/panel/monitoreo", texto: "Monitoreo en vivo" },
     { href: "/panel/obras", texto: "Obras" },
     { href: "/panel/puntos-control", texto: "Puntos de control" },
     { href: "/panel/actividades", texto: "Actividades y EPP" },
     { href: "/panel/usuarios", texto: "Usuarios" },
     { href: "/panel/papeletas", texto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Condiciones inseguras" },
+    { href: "/panel/charlas", texto: "Charlas de seguridad" },
     { href: "/panel/eventos", texto: "Eventos de EPP" },
   ],
   SUPERVISOR: [
     { href: "/panel", texto: "Inicio" },
+    { href: "/panel/seguimiento", texto: "Seguimiento" },
     { href: "/panel/monitoreo", texto: "Monitoreo en vivo" },
+    { href: "/panel/obras", texto: "Obras" },
     { href: "/panel/eventos", texto: "Eventos de EPP" },
     { href: "/panel/papeletas", texto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Condiciones inseguras" },
+    { href: "/panel/charlas", texto: "Charlas de seguridad" },
     { href: "/panel/usuarios", texto: "Trabajadores" },
+
   ],
-  TRABAJADOR: [{ href: "/panel/papeletas", texto: "Mis papeletas" }],
+  TRABAJADOR: [
+    { href: "/panel/mi-dia", texto: "Mi día", corto: "Mi día" },
+    { href: "/panel/papeletas", texto: "Mis papeletas", corto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Reportar condición", corto: "Reportar" },
+  ],
 };
 
 const ETIQUETA_ROL: Record<Rol, string> = {
@@ -55,11 +68,15 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     }
 
     const menuPermitido = MENU[actual.usuario.rol] || [];
-    const tienePermiso = menuPermitido.some((item) => esActivo(item.href, pathname));
+
+    // 👇 NUEVO: Permitir siempre el acceso a /panel/perfil
+    const tienePermiso =
+      pathname.startsWith("/panel/perfil") ||
+      menuPermitido.some((item) => esActivo(item.href, pathname));
 
     if (!tienePermiso) {
-      // Si un usuario intenta entrar a una ruta que no le corresponde, vuelve a su inicio
-      router.replace(actual.usuario.rol === "TRABAJADOR" ? "/panel/papeletas" : "/panel");
+  
+      router.replace(rutaInicial(actual.usuario.rol));
       return;
     }
 
@@ -134,11 +151,10 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 onClick={() => setMenuAbierto(false)}
                 aria-current={activo ? "page" : undefined}
-                className={`relative flex h-11 items-center rounded px-3 text-[13px] transition-colors ${
-                  activo
-                    ? "bg-[#36424d] font-semibold text-white before:absolute before:left-0 before:h-[22px] before:w-[3px] before:bg-[#c97b32]"
-                    : "text-[#bec6cd] hover:bg-[#2d3943] hover:text-white"
-                }`}
+                className={`relative flex h-11 items-center rounded px-3 text-[13px] transition-colors ${activo
+                  ? "bg-[#36424d] font-semibold text-white before:absolute before:left-0 before:h-[22px] before:w-[3px] before:bg-[#c97b32]"
+                  : "text-[#bec6cd] hover:bg-[#2d3943] hover:text-white"
+                  }`}
               >
                 {item.texto}
               </Link>
@@ -175,11 +191,43 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* CONTENIDO (pt-14 deja espacio al header móvil fijo) */}
-      <main className="min-w-0 flex-1 overflow-x-hidden pt-14 md:pt-0">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* HEADER NUEVO (Solo visible en escritorio) */}
+        <div className="hidden md:block">
+          <Header />
+        </div>
+
+        {/* CONTENIDO */}
+        <main className="flex-1 overflow-y-auto pt-14 md:pt-0">
+          {children}
+        </main>
+      </div>
+
+      {/* BARRA INFERIOR (solo trabajador, solo celular) */}
+      {usuario.rol === "TRABAJADOR" && (
+        <nav
+          className="fixed inset-x-0 bottom-0 z-30 flex border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+          aria-label="Navegación principal"
+        >
+          {MENU.TRABAJADOR.map((item) => {
+            const activo = esActivo(item.href, pathname);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={activo ? "page" : undefined}
+                className={`flex h-14 flex-1 items-center justify-center text-xs font-semibold ${activo ? "text-[#c97b32]" : "text-gray-500"}`}
+                style={activo ? { boxShadow: "inset 0 3px 0 #c97b32" } : undefined}
+              >
+                {item.corto ?? item.texto}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
       {/* BURBUJA FLOTANTE DE COVI */}
-      <ChatBubble />
+      <ChatBubble elevado={usuario.rol === "TRABAJADOR"} />
     </div>
   );
 }

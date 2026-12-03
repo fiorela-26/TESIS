@@ -31,6 +31,10 @@ export type PapeletaAvgAggregateOutputType = {
   trabajadorId: number | null
   aprobadorId: number | null
   minutosEnCampo: number | null
+  latitud: number | null
+  longitud: number | null
+  actividadId: number | null
+  asignadaPorId: number | null
 }
 
 export type PapeletaSumAggregateOutputType = {
@@ -38,6 +42,10 @@ export type PapeletaSumAggregateOutputType = {
   trabajadorId: number | null
   aprobadorId: number | null
   minutosEnCampo: number | null
+  latitud: number | null
+  longitud: number | null
+  actividadId: number | null
+  asignadaPorId: number | null
 }
 
 export type PapeletaMinAggregateOutputType = {
@@ -53,6 +61,10 @@ export type PapeletaMinAggregateOutputType = {
   fechaSalida: Date | null
   fechaRetorno: Date | null
   minutosEnCampo: number | null
+  latitud: number | null
+  longitud: number | null
+  actividadId: number | null
+  asignadaPorId: number | null
 }
 
 export type PapeletaMaxAggregateOutputType = {
@@ -68,6 +80,10 @@ export type PapeletaMaxAggregateOutputType = {
   fechaSalida: Date | null
   fechaRetorno: Date | null
   minutosEnCampo: number | null
+  latitud: number | null
+  longitud: number | null
+  actividadId: number | null
+  asignadaPorId: number | null
 }
 
 export type PapeletaCountAggregateOutputType = {
@@ -83,6 +99,10 @@ export type PapeletaCountAggregateOutputType = {
   fechaSalida: number
   fechaRetorno: number
   minutosEnCampo: number
+  latitud: number
+  longitud: number
+  actividadId: number
+  asignadaPorId: number
   _all: number
 }
 
@@ -92,6 +112,10 @@ export type PapeletaAvgAggregateInputType = {
   trabajadorId?: true
   aprobadorId?: true
   minutosEnCampo?: true
+  latitud?: true
+  longitud?: true
+  actividadId?: true
+  asignadaPorId?: true
 }
 
 export type PapeletaSumAggregateInputType = {
@@ -99,6 +123,10 @@ export type PapeletaSumAggregateInputType = {
   trabajadorId?: true
   aprobadorId?: true
   minutosEnCampo?: true
+  latitud?: true
+  longitud?: true
+  actividadId?: true
+  asignadaPorId?: true
 }
 
 export type PapeletaMinAggregateInputType = {
@@ -114,6 +142,10 @@ export type PapeletaMinAggregateInputType = {
   fechaSalida?: true
   fechaRetorno?: true
   minutosEnCampo?: true
+  latitud?: true
+  longitud?: true
+  actividadId?: true
+  asignadaPorId?: true
 }
 
 export type PapeletaMaxAggregateInputType = {
@@ -129,6 +161,10 @@ export type PapeletaMaxAggregateInputType = {
   fechaSalida?: true
   fechaRetorno?: true
   minutosEnCampo?: true
+  latitud?: true
+  longitud?: true
+  actividadId?: true
+  asignadaPorId?: true
 }
 
 export type PapeletaCountAggregateInputType = {
@@ -144,6 +180,10 @@ export type PapeletaCountAggregateInputType = {
   fechaSalida?: true
   fechaRetorno?: true
   minutosEnCampo?: true
+  latitud?: true
+  longitud?: true
+  actividadId?: true
+  asignadaPorId?: true
   _all?: true
 }
 
@@ -246,6 +286,10 @@ export type PapeletaGroupByOutputType = {
   fechaSalida: Date | null
   fechaRetorno: Date | null
   minutosEnCampo: number | null
+  latitud: number | null
+  longitud: number | null
+  actividadId: number | null
+  asignadaPorId: number | null
   _count: PapeletaCountAggregateOutputType | null
   _avg: PapeletaAvgAggregateOutputType | null
   _sum: PapeletaSumAggregateOutputType | null
@@ -284,8 +328,14 @@ export type PapeletaWhereInput = {
   fechaSalida?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   fechaRetorno?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   minutosEnCampo?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  latitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  actividadId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  asignadaPorId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
   trabajador?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   aprobador?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
+  actividad?: Prisma.XOR<Prisma.ActividadNullableScalarRelationFilter, Prisma.ActividadWhereInput> | null
+  asignadaPor?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }
 
 export type PapeletaOrderByWithRelationInput = {
@@ -301,8 +351,14 @@ export type PapeletaOrderByWithRelationInput = {
   fechaSalida?: Prisma.SortOrderInput | Prisma.SortOrder
   fechaRetorno?: Prisma.SortOrderInput | Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  actividadId?: Prisma.SortOrderInput | Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrderInput | Prisma.SortOrder
   trabajador?: Prisma.UsuarioOrderByWithRelationInput
   aprobador?: Prisma.UsuarioOrderByWithRelationInput
+  actividad?: Prisma.ActividadOrderByWithRelationInput
+  asignadaPor?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type PapeletaWhereUniqueInput = Prisma.AtLeast<{
@@ -321,8 +377,14 @@ export type PapeletaWhereUniqueInput = Prisma.AtLeast<{
   fechaSalida?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   fechaRetorno?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   minutosEnCampo?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  latitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  actividadId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  asignadaPorId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
   trabajador?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   aprobador?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
+  actividad?: Prisma.XOR<Prisma.ActividadNullableScalarRelationFilter, Prisma.ActividadWhereInput> | null
+  asignadaPor?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }, "id">
 
 export type PapeletaOrderByWithAggregationInput = {
@@ -338,6 +400,10 @@ export type PapeletaOrderByWithAggregationInput = {
   fechaSalida?: Prisma.SortOrderInput | Prisma.SortOrder
   fechaRetorno?: Prisma.SortOrderInput | Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  actividadId?: Prisma.SortOrderInput | Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PapeletaCountOrderByAggregateInput
   _avg?: Prisma.PapeletaAvgOrderByAggregateInput
   _max?: Prisma.PapeletaMaxOrderByAggregateInput
@@ -361,6 +427,10 @@ export type PapeletaScalarWhereWithAggregatesInput = {
   fechaSalida?: Prisma.DateTimeNullableWithAggregatesFilter<"Papeleta"> | Date | string | null
   fechaRetorno?: Prisma.DateTimeNullableWithAggregatesFilter<"Papeleta"> | Date | string | null
   minutosEnCampo?: Prisma.IntNullableWithAggregatesFilter<"Papeleta"> | number | null
+  latitud?: Prisma.FloatNullableWithAggregatesFilter<"Papeleta"> | number | null
+  longitud?: Prisma.FloatNullableWithAggregatesFilter<"Papeleta"> | number | null
+  actividadId?: Prisma.IntNullableWithAggregatesFilter<"Papeleta"> | number | null
+  asignadaPorId?: Prisma.IntNullableWithAggregatesFilter<"Papeleta"> | number | null
 }
 
 export type PapeletaCreateInput = {
@@ -373,8 +443,12 @@ export type PapeletaCreateInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
   trabajador: Prisma.UsuarioCreateNestedOneWithoutPapeletasSolicitadasInput
   aprobador?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAprobadasInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPapeletasInput
+  asignadaPor?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAsignadasInput
 }
 
 export type PapeletaUncheckedCreateInput = {
@@ -390,6 +464,10 @@ export type PapeletaUncheckedCreateInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
 }
 
 export type PapeletaUpdateInput = {
@@ -402,8 +480,12 @@ export type PapeletaUpdateInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   trabajador?: Prisma.UsuarioUpdateOneRequiredWithoutPapeletasSolicitadasNestedInput
   aprobador?: Prisma.UsuarioUpdateOneWithoutPapeletasAprobadasNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPapeletasNestedInput
+  asignadaPor?: Prisma.UsuarioUpdateOneWithoutPapeletasAsignadasNestedInput
 }
 
 export type PapeletaUncheckedUpdateInput = {
@@ -419,6 +501,10 @@ export type PapeletaUncheckedUpdateInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaCreateManyInput = {
@@ -434,6 +520,10 @@ export type PapeletaCreateManyInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
 }
 
 export type PapeletaUpdateManyMutationInput = {
@@ -446,6 +536,8 @@ export type PapeletaUpdateManyMutationInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaUncheckedUpdateManyInput = {
@@ -461,6 +553,10 @@ export type PapeletaUncheckedUpdateManyInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaListRelationFilter = {
@@ -486,6 +582,10 @@ export type PapeletaCountOrderByAggregateInput = {
   fechaSalida?: Prisma.SortOrder
   fechaRetorno?: Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrder
 }
 
 export type PapeletaAvgOrderByAggregateInput = {
@@ -493,6 +593,10 @@ export type PapeletaAvgOrderByAggregateInput = {
   trabajadorId?: Prisma.SortOrder
   aprobadorId?: Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrder
 }
 
 export type PapeletaMaxOrderByAggregateInput = {
@@ -508,6 +612,10 @@ export type PapeletaMaxOrderByAggregateInput = {
   fechaSalida?: Prisma.SortOrder
   fechaRetorno?: Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrder
 }
 
 export type PapeletaMinOrderByAggregateInput = {
@@ -523,6 +631,10 @@ export type PapeletaMinOrderByAggregateInput = {
   fechaSalida?: Prisma.SortOrder
   fechaRetorno?: Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrder
 }
 
 export type PapeletaSumOrderByAggregateInput = {
@@ -530,6 +642,10 @@ export type PapeletaSumOrderByAggregateInput = {
   trabajadorId?: Prisma.SortOrder
   aprobadorId?: Prisma.SortOrder
   minutosEnCampo?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
+  actividadId?: Prisma.SortOrder
+  asignadaPorId?: Prisma.SortOrder
 }
 
 export type PapeletaCreateNestedManyWithoutTrabajadorInput = {
@@ -546,6 +662,13 @@ export type PapeletaCreateNestedManyWithoutAprobadorInput = {
   connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
 }
 
+export type PapeletaCreateNestedManyWithoutAsignadaPorInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput> | Prisma.PapeletaCreateWithoutAsignadaPorInput[] | Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput | Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput[]
+  createMany?: Prisma.PapeletaCreateManyAsignadaPorInputEnvelope
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+}
+
 export type PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput = {
   create?: Prisma.XOR<Prisma.PapeletaCreateWithoutTrabajadorInput, Prisma.PapeletaUncheckedCreateWithoutTrabajadorInput> | Prisma.PapeletaCreateWithoutTrabajadorInput[] | Prisma.PapeletaUncheckedCreateWithoutTrabajadorInput[]
   connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutTrabajadorInput | Prisma.PapeletaCreateOrConnectWithoutTrabajadorInput[]
@@ -557,6 +680,13 @@ export type PapeletaUncheckedCreateNestedManyWithoutAprobadorInput = {
   create?: Prisma.XOR<Prisma.PapeletaCreateWithoutAprobadorInput, Prisma.PapeletaUncheckedCreateWithoutAprobadorInput> | Prisma.PapeletaCreateWithoutAprobadorInput[] | Prisma.PapeletaUncheckedCreateWithoutAprobadorInput[]
   connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutAprobadorInput | Prisma.PapeletaCreateOrConnectWithoutAprobadorInput[]
   createMany?: Prisma.PapeletaCreateManyAprobadorInputEnvelope
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+}
+
+export type PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput> | Prisma.PapeletaCreateWithoutAsignadaPorInput[] | Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput | Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput[]
+  createMany?: Prisma.PapeletaCreateManyAsignadaPorInputEnvelope
   connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
 }
 
@@ -588,6 +718,20 @@ export type PapeletaUpdateManyWithoutAprobadorNestedInput = {
   deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
 }
 
+export type PapeletaUpdateManyWithoutAsignadaPorNestedInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput> | Prisma.PapeletaCreateWithoutAsignadaPorInput[] | Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput | Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput[]
+  upsert?: Prisma.PapeletaUpsertWithWhereUniqueWithoutAsignadaPorInput | Prisma.PapeletaUpsertWithWhereUniqueWithoutAsignadaPorInput[]
+  createMany?: Prisma.PapeletaCreateManyAsignadaPorInputEnvelope
+  set?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  disconnect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  delete?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  update?: Prisma.PapeletaUpdateWithWhereUniqueWithoutAsignadaPorInput | Prisma.PapeletaUpdateWithWhereUniqueWithoutAsignadaPorInput[]
+  updateMany?: Prisma.PapeletaUpdateManyWithWhereWithoutAsignadaPorInput | Prisma.PapeletaUpdateManyWithWhereWithoutAsignadaPorInput[]
+  deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
+}
+
 export type PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput = {
   create?: Prisma.XOR<Prisma.PapeletaCreateWithoutTrabajadorInput, Prisma.PapeletaUncheckedCreateWithoutTrabajadorInput> | Prisma.PapeletaCreateWithoutTrabajadorInput[] | Prisma.PapeletaUncheckedCreateWithoutTrabajadorInput[]
   connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutTrabajadorInput | Prisma.PapeletaCreateOrConnectWithoutTrabajadorInput[]
@@ -616,8 +760,64 @@ export type PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput = {
   deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
 }
 
+export type PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput> | Prisma.PapeletaCreateWithoutAsignadaPorInput[] | Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput | Prisma.PapeletaCreateOrConnectWithoutAsignadaPorInput[]
+  upsert?: Prisma.PapeletaUpsertWithWhereUniqueWithoutAsignadaPorInput | Prisma.PapeletaUpsertWithWhereUniqueWithoutAsignadaPorInput[]
+  createMany?: Prisma.PapeletaCreateManyAsignadaPorInputEnvelope
+  set?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  disconnect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  delete?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  update?: Prisma.PapeletaUpdateWithWhereUniqueWithoutAsignadaPorInput | Prisma.PapeletaUpdateWithWhereUniqueWithoutAsignadaPorInput[]
+  updateMany?: Prisma.PapeletaUpdateManyWithWhereWithoutAsignadaPorInput | Prisma.PapeletaUpdateManyWithWhereWithoutAsignadaPorInput[]
+  deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
+}
+
 export type EnumEstadoPapeletaFieldUpdateOperationsInput = {
   set?: $Enums.EstadoPapeleta
+}
+
+export type PapeletaCreateNestedManyWithoutActividadInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput> | Prisma.PapeletaCreateWithoutActividadInput[] | Prisma.PapeletaUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutActividadInput | Prisma.PapeletaCreateOrConnectWithoutActividadInput[]
+  createMany?: Prisma.PapeletaCreateManyActividadInputEnvelope
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+}
+
+export type PapeletaUncheckedCreateNestedManyWithoutActividadInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput> | Prisma.PapeletaCreateWithoutActividadInput[] | Prisma.PapeletaUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutActividadInput | Prisma.PapeletaCreateOrConnectWithoutActividadInput[]
+  createMany?: Prisma.PapeletaCreateManyActividadInputEnvelope
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+}
+
+export type PapeletaUpdateManyWithoutActividadNestedInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput> | Prisma.PapeletaCreateWithoutActividadInput[] | Prisma.PapeletaUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutActividadInput | Prisma.PapeletaCreateOrConnectWithoutActividadInput[]
+  upsert?: Prisma.PapeletaUpsertWithWhereUniqueWithoutActividadInput | Prisma.PapeletaUpsertWithWhereUniqueWithoutActividadInput[]
+  createMany?: Prisma.PapeletaCreateManyActividadInputEnvelope
+  set?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  disconnect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  delete?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  update?: Prisma.PapeletaUpdateWithWhereUniqueWithoutActividadInput | Prisma.PapeletaUpdateWithWhereUniqueWithoutActividadInput[]
+  updateMany?: Prisma.PapeletaUpdateManyWithWhereWithoutActividadInput | Prisma.PapeletaUpdateManyWithWhereWithoutActividadInput[]
+  deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
+}
+
+export type PapeletaUncheckedUpdateManyWithoutActividadNestedInput = {
+  create?: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput> | Prisma.PapeletaCreateWithoutActividadInput[] | Prisma.PapeletaUncheckedCreateWithoutActividadInput[]
+  connectOrCreate?: Prisma.PapeletaCreateOrConnectWithoutActividadInput | Prisma.PapeletaCreateOrConnectWithoutActividadInput[]
+  upsert?: Prisma.PapeletaUpsertWithWhereUniqueWithoutActividadInput | Prisma.PapeletaUpsertWithWhereUniqueWithoutActividadInput[]
+  createMany?: Prisma.PapeletaCreateManyActividadInputEnvelope
+  set?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  disconnect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  delete?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  connect?: Prisma.PapeletaWhereUniqueInput | Prisma.PapeletaWhereUniqueInput[]
+  update?: Prisma.PapeletaUpdateWithWhereUniqueWithoutActividadInput | Prisma.PapeletaUpdateWithWhereUniqueWithoutActividadInput[]
+  updateMany?: Prisma.PapeletaUpdateManyWithWhereWithoutActividadInput | Prisma.PapeletaUpdateManyWithWhereWithoutActividadInput[]
+  deleteMany?: Prisma.PapeletaScalarWhereInput | Prisma.PapeletaScalarWhereInput[]
 }
 
 export type PapeletaCreateWithoutTrabajadorInput = {
@@ -630,7 +830,11 @@ export type PapeletaCreateWithoutTrabajadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
   aprobador?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAprobadasInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPapeletasInput
+  asignadaPor?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAsignadasInput
 }
 
 export type PapeletaUncheckedCreateWithoutTrabajadorInput = {
@@ -645,6 +849,10 @@ export type PapeletaUncheckedCreateWithoutTrabajadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
 }
 
 export type PapeletaCreateOrConnectWithoutTrabajadorInput = {
@@ -667,7 +875,11 @@ export type PapeletaCreateWithoutAprobadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
   trabajador: Prisma.UsuarioCreateNestedOneWithoutPapeletasSolicitadasInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPapeletasInput
+  asignadaPor?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAsignadasInput
 }
 
 export type PapeletaUncheckedCreateWithoutAprobadorInput = {
@@ -682,6 +894,10 @@ export type PapeletaUncheckedCreateWithoutAprobadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
 }
 
 export type PapeletaCreateOrConnectWithoutAprobadorInput = {
@@ -691,6 +907,51 @@ export type PapeletaCreateOrConnectWithoutAprobadorInput = {
 
 export type PapeletaCreateManyAprobadorInputEnvelope = {
   data: Prisma.PapeletaCreateManyAprobadorInput | Prisma.PapeletaCreateManyAprobadorInput[]
+  skipDuplicates?: boolean
+}
+
+export type PapeletaCreateWithoutAsignadaPorInput = {
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  trabajador: Prisma.UsuarioCreateNestedOneWithoutPapeletasSolicitadasInput
+  aprobador?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAprobadasInput
+  actividad?: Prisma.ActividadCreateNestedOneWithoutPapeletasInput
+}
+
+export type PapeletaUncheckedCreateWithoutAsignadaPorInput = {
+  id?: number
+  trabajadorId: number
+  aprobadorId?: number | null
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+}
+
+export type PapeletaCreateOrConnectWithoutAsignadaPorInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  create: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput>
+}
+
+export type PapeletaCreateManyAsignadaPorInputEnvelope = {
+  data: Prisma.PapeletaCreateManyAsignadaPorInput | Prisma.PapeletaCreateManyAsignadaPorInput[]
   skipDuplicates?: boolean
 }
 
@@ -726,6 +987,10 @@ export type PapeletaScalarWhereInput = {
   fechaSalida?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   fechaRetorno?: Prisma.DateTimeNullableFilter<"Papeleta"> | Date | string | null
   minutosEnCampo?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  latitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"Papeleta"> | number | null
+  actividadId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
+  asignadaPorId?: Prisma.IntNullableFilter<"Papeleta"> | number | null
 }
 
 export type PapeletaUpsertWithWhereUniqueWithoutAprobadorInput = {
@@ -744,6 +1009,83 @@ export type PapeletaUpdateManyWithWhereWithoutAprobadorInput = {
   data: Prisma.XOR<Prisma.PapeletaUpdateManyMutationInput, Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorInput>
 }
 
+export type PapeletaUpsertWithWhereUniqueWithoutAsignadaPorInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  update: Prisma.XOR<Prisma.PapeletaUpdateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedUpdateWithoutAsignadaPorInput>
+  create: Prisma.XOR<Prisma.PapeletaCreateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedCreateWithoutAsignadaPorInput>
+}
+
+export type PapeletaUpdateWithWhereUniqueWithoutAsignadaPorInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  data: Prisma.XOR<Prisma.PapeletaUpdateWithoutAsignadaPorInput, Prisma.PapeletaUncheckedUpdateWithoutAsignadaPorInput>
+}
+
+export type PapeletaUpdateManyWithWhereWithoutAsignadaPorInput = {
+  where: Prisma.PapeletaScalarWhereInput
+  data: Prisma.XOR<Prisma.PapeletaUpdateManyMutationInput, Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorInput>
+}
+
+export type PapeletaCreateWithoutActividadInput = {
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  trabajador: Prisma.UsuarioCreateNestedOneWithoutPapeletasSolicitadasInput
+  aprobador?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAprobadasInput
+  asignadaPor?: Prisma.UsuarioCreateNestedOneWithoutPapeletasAsignadasInput
+}
+
+export type PapeletaUncheckedCreateWithoutActividadInput = {
+  id?: number
+  trabajadorId: number
+  aprobadorId?: number | null
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  asignadaPorId?: number | null
+}
+
+export type PapeletaCreateOrConnectWithoutActividadInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  create: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput>
+}
+
+export type PapeletaCreateManyActividadInputEnvelope = {
+  data: Prisma.PapeletaCreateManyActividadInput | Prisma.PapeletaCreateManyActividadInput[]
+  skipDuplicates?: boolean
+}
+
+export type PapeletaUpsertWithWhereUniqueWithoutActividadInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  update: Prisma.XOR<Prisma.PapeletaUpdateWithoutActividadInput, Prisma.PapeletaUncheckedUpdateWithoutActividadInput>
+  create: Prisma.XOR<Prisma.PapeletaCreateWithoutActividadInput, Prisma.PapeletaUncheckedCreateWithoutActividadInput>
+}
+
+export type PapeletaUpdateWithWhereUniqueWithoutActividadInput = {
+  where: Prisma.PapeletaWhereUniqueInput
+  data: Prisma.XOR<Prisma.PapeletaUpdateWithoutActividadInput, Prisma.PapeletaUncheckedUpdateWithoutActividadInput>
+}
+
+export type PapeletaUpdateManyWithWhereWithoutActividadInput = {
+  where: Prisma.PapeletaScalarWhereInput
+  data: Prisma.XOR<Prisma.PapeletaUpdateManyMutationInput, Prisma.PapeletaUncheckedUpdateManyWithoutActividadInput>
+}
+
 export type PapeletaCreateManyTrabajadorInput = {
   id?: number
   aprobadorId?: number | null
@@ -756,6 +1098,10 @@ export type PapeletaCreateManyTrabajadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
 }
 
 export type PapeletaCreateManyAprobadorInput = {
@@ -770,6 +1116,28 @@ export type PapeletaCreateManyAprobadorInput = {
   fechaSalida?: Date | string | null
   fechaRetorno?: Date | string | null
   minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
+  asignadaPorId?: number | null
+}
+
+export type PapeletaCreateManyAsignadaPorInput = {
+  id?: number
+  trabajadorId: number
+  aprobadorId?: number | null
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  actividadId?: number | null
 }
 
 export type PapeletaUpdateWithoutTrabajadorInput = {
@@ -782,7 +1150,11 @@ export type PapeletaUpdateWithoutTrabajadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   aprobador?: Prisma.UsuarioUpdateOneWithoutPapeletasAprobadasNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPapeletasNestedInput
+  asignadaPor?: Prisma.UsuarioUpdateOneWithoutPapeletasAsignadasNestedInput
 }
 
 export type PapeletaUncheckedUpdateWithoutTrabajadorInput = {
@@ -797,6 +1169,10 @@ export type PapeletaUncheckedUpdateWithoutTrabajadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaUncheckedUpdateManyWithoutTrabajadorInput = {
@@ -811,6 +1187,10 @@ export type PapeletaUncheckedUpdateManyWithoutTrabajadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaUpdateWithoutAprobadorInput = {
@@ -823,7 +1203,11 @@ export type PapeletaUpdateWithoutAprobadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   trabajador?: Prisma.UsuarioUpdateOneRequiredWithoutPapeletasSolicitadasNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPapeletasNestedInput
+  asignadaPor?: Prisma.UsuarioUpdateOneWithoutPapeletasAsignadasNestedInput
 }
 
 export type PapeletaUncheckedUpdateWithoutAprobadorInput = {
@@ -838,6 +1222,10 @@ export type PapeletaUncheckedUpdateWithoutAprobadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PapeletaUncheckedUpdateManyWithoutAprobadorInput = {
@@ -852,6 +1240,134 @@ export type PapeletaUncheckedUpdateManyWithoutAprobadorInput = {
   fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PapeletaUpdateWithoutAsignadaPorInput = {
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  trabajador?: Prisma.UsuarioUpdateOneRequiredWithoutPapeletasSolicitadasNestedInput
+  aprobador?: Prisma.UsuarioUpdateOneWithoutPapeletasAprobadasNestedInput
+  actividad?: Prisma.ActividadUpdateOneWithoutPapeletasNestedInput
+}
+
+export type PapeletaUncheckedUpdateWithoutAsignadaPorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  trabajadorId?: Prisma.IntFieldUpdateOperationsInput | number
+  aprobadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PapeletaUncheckedUpdateManyWithoutAsignadaPorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  trabajadorId?: Prisma.IntFieldUpdateOperationsInput | number
+  aprobadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  actividadId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PapeletaCreateManyActividadInput = {
+  id?: number
+  trabajadorId: number
+  aprobadorId?: number | null
+  tarea: string
+  destino: string
+  horaEstimadaRetorno: Date | string
+  estado?: $Enums.EstadoPapeleta
+  motivoRechazo?: string | null
+  fechaSolicitud?: Date | string
+  fechaSalida?: Date | string | null
+  fechaRetorno?: Date | string | null
+  minutosEnCampo?: number | null
+  latitud?: number | null
+  longitud?: number | null
+  asignadaPorId?: number | null
+}
+
+export type PapeletaUpdateWithoutActividadInput = {
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  trabajador?: Prisma.UsuarioUpdateOneRequiredWithoutPapeletasSolicitadasNestedInput
+  aprobador?: Prisma.UsuarioUpdateOneWithoutPapeletasAprobadasNestedInput
+  asignadaPor?: Prisma.UsuarioUpdateOneWithoutPapeletasAsignadasNestedInput
+}
+
+export type PapeletaUncheckedUpdateWithoutActividadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  trabajadorId?: Prisma.IntFieldUpdateOperationsInput | number
+  aprobadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+}
+
+export type PapeletaUncheckedUpdateManyWithoutActividadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  trabajadorId?: Prisma.IntFieldUpdateOperationsInput | number
+  aprobadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tarea?: Prisma.StringFieldUpdateOperationsInput | string
+  destino?: Prisma.StringFieldUpdateOperationsInput | string
+  horaEstimadaRetorno?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.EnumEstadoPapeletaFieldUpdateOperationsInput | $Enums.EstadoPapeleta
+  motivoRechazo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fechaSolicitud?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fechaSalida?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fechaRetorno?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  minutosEnCampo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  asignadaPorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -869,8 +1385,14 @@ export type PapeletaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   fechaSalida?: boolean
   fechaRetorno?: boolean
   minutosEnCampo?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  actividadId?: boolean
+  asignadaPorId?: boolean
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }, ExtArgs["result"]["papeleta"]>
 
 export type PapeletaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -886,8 +1408,14 @@ export type PapeletaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fechaSalida?: boolean
   fechaRetorno?: boolean
   minutosEnCampo?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  actividadId?: boolean
+  asignadaPorId?: boolean
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }, ExtArgs["result"]["papeleta"]>
 
 export type PapeletaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -903,8 +1431,14 @@ export type PapeletaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fechaSalida?: boolean
   fechaRetorno?: boolean
   minutosEnCampo?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  actividadId?: boolean
+  asignadaPorId?: boolean
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }, ExtArgs["result"]["papeleta"]>
 
 export type PapeletaSelectScalar = {
@@ -920,20 +1454,30 @@ export type PapeletaSelectScalar = {
   fechaSalida?: boolean
   fechaRetorno?: boolean
   minutosEnCampo?: boolean
+  latitud?: boolean
+  longitud?: boolean
+  actividadId?: boolean
+  asignadaPorId?: boolean
 }
 
-export type PapeletaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trabajadorId" | "aprobadorId" | "tarea" | "destino" | "horaEstimadaRetorno" | "estado" | "motivoRechazo" | "fechaSolicitud" | "fechaSalida" | "fechaRetorno" | "minutosEnCampo", ExtArgs["result"]["papeleta"]>
+export type PapeletaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trabajadorId" | "aprobadorId" | "tarea" | "destino" | "horaEstimadaRetorno" | "estado" | "motivoRechazo" | "fechaSolicitud" | "fechaSalida" | "fechaRetorno" | "minutosEnCampo" | "latitud" | "longitud" | "actividadId" | "asignadaPorId", ExtArgs["result"]["papeleta"]>
 export type PapeletaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }
 export type PapeletaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }
 export type PapeletaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   trabajador?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   aprobador?: boolean | Prisma.Papeleta$aprobadorArgs<ExtArgs>
+  actividad?: boolean | Prisma.Papeleta$actividadArgs<ExtArgs>
+  asignadaPor?: boolean | Prisma.Papeleta$asignadaPorArgs<ExtArgs>
 }
 
 export type $PapeletaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -941,6 +1485,8 @@ export type $PapeletaPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     trabajador: Prisma.$UsuarioPayload<ExtArgs>
     aprobador: Prisma.$UsuarioPayload<ExtArgs> | null
+    actividad: Prisma.$ActividadPayload<ExtArgs> | null
+    asignadaPor: Prisma.$UsuarioPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -955,6 +1501,10 @@ export type $PapeletaPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     fechaSalida: Date | null
     fechaRetorno: Date | null
     minutosEnCampo: number | null
+    latitud: number | null
+    longitud: number | null
+    actividadId: number | null
+    asignadaPorId: number | null
   }, ExtArgs["result"]["papeleta"]>
   composites: {}
 }
@@ -1351,6 +1901,8 @@ export interface Prisma__PapeletaClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   trabajador<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   aprobador<T extends Prisma.Papeleta$aprobadorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Papeleta$aprobadorArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  actividad<T extends Prisma.Papeleta$actividadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Papeleta$actividadArgs<ExtArgs>>): Prisma.Prisma__ActividadClient<runtime.Types.Result.GetResult<Prisma.$ActividadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  asignadaPor<T extends Prisma.Papeleta$asignadaPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Papeleta$asignadaPorArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1392,6 +1944,10 @@ export interface PapeletaFieldRefs {
   readonly fechaSalida: Prisma.FieldRef<"Papeleta", 'DateTime'>
   readonly fechaRetorno: Prisma.FieldRef<"Papeleta", 'DateTime'>
   readonly minutosEnCampo: Prisma.FieldRef<"Papeleta", 'Int'>
+  readonly latitud: Prisma.FieldRef<"Papeleta", 'Float'>
+  readonly longitud: Prisma.FieldRef<"Papeleta", 'Float'>
+  readonly actividadId: Prisma.FieldRef<"Papeleta", 'Int'>
+  readonly asignadaPorId: Prisma.FieldRef<"Papeleta", 'Int'>
 }
     
 
@@ -1796,6 +2352,44 @@ export type PapeletaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * Papeleta.aprobador
  */
 export type Papeleta$aprobadorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Usuario
+   */
+  select?: Prisma.UsuarioSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Usuario
+   */
+  omit?: Prisma.UsuarioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  where?: Prisma.UsuarioWhereInput
+}
+
+/**
+ * Papeleta.actividad
+ */
+export type Papeleta$actividadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Actividad
+   */
+  select?: Prisma.ActividadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Actividad
+   */
+  omit?: Prisma.ActividadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActividadInclude<ExtArgs> | null
+  where?: Prisma.ActividadWhereInput
+}
+
+/**
+ * Papeleta.asignadaPor
+ */
+export type Papeleta$asignadaPorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Usuario
    */

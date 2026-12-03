@@ -256,6 +256,11 @@ export type UsuarioWhereInput = {
   papeletasSolicitadas?: Prisma.PapeletaListRelationFilter
   papeletasAprobadas?: Prisma.PapeletaListRelationFilter
   eventosAtendidos?: Prisma.EventoEppListRelationFilter
+  papeletasAsignadas?: Prisma.PapeletaListRelationFilter
+  reportesHechos?: Prisma.ReporteCondicionListRelationFilter
+  reportesAtendidos?: Prisma.ReporteCondicionListRelationFilter
+  charlasCreadas?: Prisma.CharlaListRelationFilter
+  confirmaciones?: Prisma.ConfirmacionCharlaListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -272,6 +277,11 @@ export type UsuarioOrderByWithRelationInput = {
   papeletasSolicitadas?: Prisma.PapeletaOrderByRelationAggregateInput
   papeletasAprobadas?: Prisma.PapeletaOrderByRelationAggregateInput
   eventosAtendidos?: Prisma.EventoEppOrderByRelationAggregateInput
+  papeletasAsignadas?: Prisma.PapeletaOrderByRelationAggregateInput
+  reportesHechos?: Prisma.ReporteCondicionOrderByRelationAggregateInput
+  reportesAtendidos?: Prisma.ReporteCondicionOrderByRelationAggregateInput
+  charlasCreadas?: Prisma.CharlaOrderByRelationAggregateInput
+  confirmaciones?: Prisma.ConfirmacionCharlaOrderByRelationAggregateInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -291,6 +301,11 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   papeletasSolicitadas?: Prisma.PapeletaListRelationFilter
   papeletasAprobadas?: Prisma.PapeletaListRelationFilter
   eventosAtendidos?: Prisma.EventoEppListRelationFilter
+  papeletasAsignadas?: Prisma.PapeletaListRelationFilter
+  reportesHechos?: Prisma.ReporteCondicionListRelationFilter
+  reportesAtendidos?: Prisma.ReporteCondicionListRelationFilter
+  charlasCreadas?: Prisma.CharlaListRelationFilter
+  confirmaciones?: Prisma.ConfirmacionCharlaListRelationFilter
 }, "id" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -337,6 +352,11 @@ export type UsuarioCreateInput = {
   papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -352,6 +372,11 @@ export type UsuarioUncheckedCreateInput = {
   papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -366,6 +391,11 @@ export type UsuarioUpdateInput = {
   papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -381,6 +411,11 @@ export type UsuarioUncheckedUpdateInput = {
   papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -557,6 +592,12 @@ export type UsuarioCreateNestedOneWithoutPapeletasAprobadasInput = {
   connect?: Prisma.UsuarioWhereUniqueInput
 }
 
+export type UsuarioCreateNestedOneWithoutPapeletasAsignadasInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasAsignadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutPapeletasAsignadasInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
 export type UsuarioUpdateOneRequiredWithoutPapeletasSolicitadasNestedInput = {
   create?: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasSolicitadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasSolicitadasInput>
   connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutPapeletasSolicitadasInput
@@ -575,6 +616,74 @@ export type UsuarioUpdateOneWithoutPapeletasAprobadasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutPapeletasAprobadasInput, Prisma.UsuarioUpdateWithoutPapeletasAprobadasInput>, Prisma.UsuarioUncheckedUpdateWithoutPapeletasAprobadasInput>
 }
 
+export type UsuarioUpdateOneWithoutPapeletasAsignadasNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasAsignadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutPapeletasAsignadasInput
+  upsert?: Prisma.UsuarioUpsertWithoutPapeletasAsignadasInput
+  disconnect?: Prisma.UsuarioWhereInput | boolean
+  delete?: Prisma.UsuarioWhereInput | boolean
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutPapeletasAsignadasInput, Prisma.UsuarioUpdateWithoutPapeletasAsignadasInput>, Prisma.UsuarioUncheckedUpdateWithoutPapeletasAsignadasInput>
+}
+
+export type UsuarioCreateNestedOneWithoutReportesHechosInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesHechosInput, Prisma.UsuarioUncheckedCreateWithoutReportesHechosInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutReportesHechosInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioCreateNestedOneWithoutReportesAtendidosInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedCreateWithoutReportesAtendidosInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutReportesAtendidosInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutReportesHechosNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesHechosInput, Prisma.UsuarioUncheckedCreateWithoutReportesHechosInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutReportesHechosInput
+  upsert?: Prisma.UsuarioUpsertWithoutReportesHechosInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutReportesHechosInput, Prisma.UsuarioUpdateWithoutReportesHechosInput>, Prisma.UsuarioUncheckedUpdateWithoutReportesHechosInput>
+}
+
+export type UsuarioUpdateOneWithoutReportesAtendidosNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedCreateWithoutReportesAtendidosInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutReportesAtendidosInput
+  upsert?: Prisma.UsuarioUpsertWithoutReportesAtendidosInput
+  disconnect?: Prisma.UsuarioWhereInput | boolean
+  delete?: Prisma.UsuarioWhereInput | boolean
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutReportesAtendidosInput, Prisma.UsuarioUpdateWithoutReportesAtendidosInput>, Prisma.UsuarioUncheckedUpdateWithoutReportesAtendidosInput>
+}
+
+export type UsuarioCreateNestedOneWithoutCharlasCreadasInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedCreateWithoutCharlasCreadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutCharlasCreadasInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutCharlasCreadasNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedCreateWithoutCharlasCreadasInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutCharlasCreadasInput
+  upsert?: Prisma.UsuarioUpsertWithoutCharlasCreadasInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutCharlasCreadasInput, Prisma.UsuarioUpdateWithoutCharlasCreadasInput>, Prisma.UsuarioUncheckedUpdateWithoutCharlasCreadasInput>
+}
+
+export type UsuarioCreateNestedOneWithoutConfirmacionesInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedCreateWithoutConfirmacionesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutConfirmacionesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutConfirmacionesNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedCreateWithoutConfirmacionesInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutConfirmacionesInput
+  upsert?: Prisma.UsuarioUpsertWithoutConfirmacionesInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutConfirmacionesInput, Prisma.UsuarioUpdateWithoutConfirmacionesInput>, Prisma.UsuarioUncheckedUpdateWithoutConfirmacionesInput>
+}
+
 export type UsuarioCreateWithoutObraInput = {
   nombre: string
   email: string
@@ -586,6 +695,11 @@ export type UsuarioCreateWithoutObraInput = {
   papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutObraInput = {
@@ -600,6 +714,11 @@ export type UsuarioUncheckedCreateWithoutObraInput = {
   papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutObraInput = {
@@ -654,6 +773,11 @@ export type UsuarioCreateWithoutEventosAtendidosInput = {
   obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
   papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutEventosAtendidosInput = {
@@ -668,6 +792,11 @@ export type UsuarioUncheckedCreateWithoutEventosAtendidosInput = {
   createdAt?: Date | string
   papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutEventosAtendidosInput = {
@@ -697,6 +826,11 @@ export type UsuarioUpdateWithoutEventosAtendidosInput = {
   obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
   papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutEventosAtendidosInput = {
@@ -711,6 +845,11 @@ export type UsuarioUncheckedUpdateWithoutEventosAtendidosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutPapeletasSolicitadasInput = {
@@ -724,6 +863,11 @@ export type UsuarioCreateWithoutPapeletasSolicitadasInput = {
   obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
   papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutPapeletasSolicitadasInput = {
@@ -738,6 +882,11 @@ export type UsuarioUncheckedCreateWithoutPapeletasSolicitadasInput = {
   createdAt?: Date | string
   papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
   eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutPapeletasSolicitadasInput = {
@@ -756,6 +905,11 @@ export type UsuarioCreateWithoutPapeletasAprobadasInput = {
   obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
   papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
   eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutPapeletasAprobadasInput = {
@@ -770,11 +924,58 @@ export type UsuarioUncheckedCreateWithoutPapeletasAprobadasInput = {
   createdAt?: Date | string
   papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
   eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutPapeletasAprobadasInput = {
   where: Prisma.UsuarioWhereUniqueInput
   create: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasAprobadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasAprobadasInput>
+}
+
+export type UsuarioCreateWithoutPapeletasAsignadasInput = {
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  createdAt?: Date | string
+  obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
+  papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutPapeletasAsignadasInput = {
+  id?: number
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  obraId?: number | null
+  createdAt?: Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutPapeletasAsignadasInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasAsignadasInput>
 }
 
 export type UsuarioUpsertWithoutPapeletasSolicitadasInput = {
@@ -799,6 +1000,11 @@ export type UsuarioUpdateWithoutPapeletasSolicitadasInput = {
   obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
   papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutPapeletasSolicitadasInput = {
@@ -813,6 +1019,11 @@ export type UsuarioUncheckedUpdateWithoutPapeletasSolicitadasInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUpsertWithoutPapeletasAprobadasInput = {
@@ -837,6 +1048,11 @@ export type UsuarioUpdateWithoutPapeletasAprobadasInput = {
   obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
   papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutPapeletasAprobadasInput = {
@@ -851,6 +1067,419 @@ export type UsuarioUncheckedUpdateWithoutPapeletasAprobadasInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUpsertWithoutPapeletasAsignadasInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedUpdateWithoutPapeletasAsignadasInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedCreateWithoutPapeletasAsignadasInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutPapeletasAsignadasInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutPapeletasAsignadasInput, Prisma.UsuarioUncheckedUpdateWithoutPapeletasAsignadasInput>
+}
+
+export type UsuarioUpdateWithoutPapeletasAsignadasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
+  papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutPapeletasAsignadasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  obraId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutReportesHechosInput = {
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  createdAt?: Date | string
+  obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
+  papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutReportesHechosInput = {
+  id?: number
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  obraId?: number | null
+  createdAt?: Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutReportesHechosInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesHechosInput, Prisma.UsuarioUncheckedCreateWithoutReportesHechosInput>
+}
+
+export type UsuarioCreateWithoutReportesAtendidosInput = {
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  createdAt?: Date | string
+  obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
+  papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutReportesAtendidosInput = {
+  id?: number
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  obraId?: number | null
+  createdAt?: Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutReportesAtendidosInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedCreateWithoutReportesAtendidosInput>
+}
+
+export type UsuarioUpsertWithoutReportesHechosInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutReportesHechosInput, Prisma.UsuarioUncheckedUpdateWithoutReportesHechosInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesHechosInput, Prisma.UsuarioUncheckedCreateWithoutReportesHechosInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutReportesHechosInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutReportesHechosInput, Prisma.UsuarioUncheckedUpdateWithoutReportesHechosInput>
+}
+
+export type UsuarioUpdateWithoutReportesHechosInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
+  papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutReportesHechosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  obraId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUpsertWithoutReportesAtendidosInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedUpdateWithoutReportesAtendidosInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedCreateWithoutReportesAtendidosInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutReportesAtendidosInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutReportesAtendidosInput, Prisma.UsuarioUncheckedUpdateWithoutReportesAtendidosInput>
+}
+
+export type UsuarioUpdateWithoutReportesAtendidosInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
+  papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutReportesAtendidosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  obraId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutCharlasCreadasInput = {
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  createdAt?: Date | string
+  obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
+  papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutCharlasCreadasInput = {
+  id?: number
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  obraId?: number | null
+  createdAt?: Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutCharlasCreadasInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedCreateWithoutCharlasCreadasInput>
+}
+
+export type UsuarioUpsertWithoutCharlasCreadasInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedUpdateWithoutCharlasCreadasInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedCreateWithoutCharlasCreadasInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutCharlasCreadasInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutCharlasCreadasInput, Prisma.UsuarioUncheckedUpdateWithoutCharlasCreadasInput>
+}
+
+export type UsuarioUpdateWithoutCharlasCreadasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
+  papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutCharlasCreadasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  obraId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutConfirmacionesInput = {
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  createdAt?: Date | string
+  obra?: Prisma.ObraCreateNestedOneWithoutUsuariosInput
+  papeletasSolicitadas?: Prisma.PapeletaCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaCreateNestedManyWithoutCreadaPorInput
+}
+
+export type UsuarioUncheckedCreateWithoutConfirmacionesInput = {
+  id?: number
+  nombre: string
+  email: string
+  passwordHash: string
+  rol: $Enums.Rol
+  activo?: boolean
+  fotoUrl?: string | null
+  obraId?: number | null
+  createdAt?: Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutTrabajadorInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAprobadorInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedCreateNestedManyWithoutAtendidoPorInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutAsignadaPorInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutReportanteInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutAtendidoPorInput
+  charlasCreadas?: Prisma.CharlaUncheckedCreateNestedManyWithoutCreadaPorInput
+}
+
+export type UsuarioCreateOrConnectWithoutConfirmacionesInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedCreateWithoutConfirmacionesInput>
+}
+
+export type UsuarioUpsertWithoutConfirmacionesInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedUpdateWithoutConfirmacionesInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedCreateWithoutConfirmacionesInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutConfirmacionesInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutConfirmacionesInput, Prisma.UsuarioUncheckedUpdateWithoutConfirmacionesInput>
+}
+
+export type UsuarioUpdateWithoutConfirmacionesInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  obra?: Prisma.ObraUpdateOneWithoutUsuariosNestedInput
+  papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutConfirmacionesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  rol?: Prisma.EnumRolFieldUpdateOperationsInput | $Enums.Rol
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  obraId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
+  papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
+  eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
 }
 
 export type UsuarioCreateManyObraInput = {
@@ -875,6 +1504,11 @@ export type UsuarioUpdateWithoutObraInput = {
   papeletasSolicitadas?: Prisma.PapeletaUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutObraInput = {
@@ -889,6 +1523,11 @@ export type UsuarioUncheckedUpdateWithoutObraInput = {
   papeletasSolicitadas?: Prisma.PapeletaUncheckedUpdateManyWithoutTrabajadorNestedInput
   papeletasAprobadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAprobadorNestedInput
   eventosAtendidos?: Prisma.EventoEppUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  papeletasAsignadas?: Prisma.PapeletaUncheckedUpdateManyWithoutAsignadaPorNestedInput
+  reportesHechos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutReportanteNestedInput
+  reportesAtendidos?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutAtendidoPorNestedInput
+  charlasCreadas?: Prisma.CharlaUncheckedUpdateManyWithoutCreadaPorNestedInput
+  confirmaciones?: Prisma.ConfirmacionCharlaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateManyWithoutObraInput = {
@@ -911,12 +1550,22 @@ export type UsuarioCountOutputType = {
   papeletasSolicitadas: number
   papeletasAprobadas: number
   eventosAtendidos: number
+  papeletasAsignadas: number
+  reportesHechos: number
+  reportesAtendidos: number
+  charlasCreadas: number
+  confirmaciones: number
 }
 
 export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   papeletasSolicitadas?: boolean | UsuarioCountOutputTypeCountPapeletasSolicitadasArgs
   papeletasAprobadas?: boolean | UsuarioCountOutputTypeCountPapeletasAprobadasArgs
   eventosAtendidos?: boolean | UsuarioCountOutputTypeCountEventosAtendidosArgs
+  papeletasAsignadas?: boolean | UsuarioCountOutputTypeCountPapeletasAsignadasArgs
+  reportesHechos?: boolean | UsuarioCountOutputTypeCountReportesHechosArgs
+  reportesAtendidos?: boolean | UsuarioCountOutputTypeCountReportesAtendidosArgs
+  charlasCreadas?: boolean | UsuarioCountOutputTypeCountCharlasCreadasArgs
+  confirmaciones?: boolean | UsuarioCountOutputTypeCountConfirmacionesArgs
 }
 
 /**
@@ -950,6 +1599,41 @@ export type UsuarioCountOutputTypeCountEventosAtendidosArgs<ExtArgs extends runt
   where?: Prisma.EventoEppWhereInput
 }
 
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountPapeletasAsignadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PapeletaWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountReportesHechosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReporteCondicionWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountReportesAtendidosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReporteCondicionWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountCharlasCreadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CharlaWhereInput
+}
+
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountConfirmacionesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConfirmacionCharlaWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -965,6 +1649,11 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   papeletasSolicitadas?: boolean | Prisma.Usuario$papeletasSolicitadasArgs<ExtArgs>
   papeletasAprobadas?: boolean | Prisma.Usuario$papeletasAprobadasArgs<ExtArgs>
   eventosAtendidos?: boolean | Prisma.Usuario$eventosAtendidosArgs<ExtArgs>
+  papeletasAsignadas?: boolean | Prisma.Usuario$papeletasAsignadasArgs<ExtArgs>
+  reportesHechos?: boolean | Prisma.Usuario$reportesHechosArgs<ExtArgs>
+  reportesAtendidos?: boolean | Prisma.Usuario$reportesAtendidosArgs<ExtArgs>
+  charlasCreadas?: boolean | Prisma.Usuario$charlasCreadasArgs<ExtArgs>
+  confirmaciones?: boolean | Prisma.Usuario$confirmacionesArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -1012,6 +1701,11 @@ export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   papeletasSolicitadas?: boolean | Prisma.Usuario$papeletasSolicitadasArgs<ExtArgs>
   papeletasAprobadas?: boolean | Prisma.Usuario$papeletasAprobadasArgs<ExtArgs>
   eventosAtendidos?: boolean | Prisma.Usuario$eventosAtendidosArgs<ExtArgs>
+  papeletasAsignadas?: boolean | Prisma.Usuario$papeletasAsignadasArgs<ExtArgs>
+  reportesHechos?: boolean | Prisma.Usuario$reportesHechosArgs<ExtArgs>
+  reportesAtendidos?: boolean | Prisma.Usuario$reportesAtendidosArgs<ExtArgs>
+  charlasCreadas?: boolean | Prisma.Usuario$charlasCreadasArgs<ExtArgs>
+  confirmaciones?: boolean | Prisma.Usuario$confirmacionesArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1028,6 +1722,11 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     papeletasSolicitadas: Prisma.$PapeletaPayload<ExtArgs>[]
     papeletasAprobadas: Prisma.$PapeletaPayload<ExtArgs>[]
     eventosAtendidos: Prisma.$EventoEppPayload<ExtArgs>[]
+    papeletasAsignadas: Prisma.$PapeletaPayload<ExtArgs>[]
+    reportesHechos: Prisma.$ReporteCondicionPayload<ExtArgs>[]
+    reportesAtendidos: Prisma.$ReporteCondicionPayload<ExtArgs>[]
+    charlasCreadas: Prisma.$CharlaPayload<ExtArgs>[]
+    confirmaciones: Prisma.$ConfirmacionCharlaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1437,6 +2136,11 @@ export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.
   papeletasSolicitadas<T extends Prisma.Usuario$papeletasSolicitadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$papeletasSolicitadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PapeletaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   papeletasAprobadas<T extends Prisma.Usuario$papeletasAprobadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$papeletasAprobadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PapeletaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eventosAtendidos<T extends Prisma.Usuario$eventosAtendidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$eventosAtendidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventoEppPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  papeletasAsignadas<T extends Prisma.Usuario$papeletasAsignadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$papeletasAsignadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PapeletaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportesHechos<T extends Prisma.Usuario$reportesHechosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$reportesHechosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReporteCondicionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportesAtendidos<T extends Prisma.Usuario$reportesAtendidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$reportesAtendidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReporteCondicionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  charlasCreadas<T extends Prisma.Usuario$charlasCreadasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$charlasCreadasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharlaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  confirmaciones<T extends Prisma.Usuario$confirmacionesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$confirmacionesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConfirmacionCharlaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1964,6 +2668,126 @@ export type Usuario$eventosAtendidosArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.EventoEppScalarFieldEnum | Prisma.EventoEppScalarFieldEnum[]
+}
+
+/**
+ * Usuario.papeletasAsignadas
+ */
+export type Usuario$papeletasAsignadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Papeleta
+   */
+  select?: Prisma.PapeletaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Papeleta
+   */
+  omit?: Prisma.PapeletaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PapeletaInclude<ExtArgs> | null
+  where?: Prisma.PapeletaWhereInput
+  orderBy?: Prisma.PapeletaOrderByWithRelationInput | Prisma.PapeletaOrderByWithRelationInput[]
+  cursor?: Prisma.PapeletaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PapeletaScalarFieldEnum | Prisma.PapeletaScalarFieldEnum[]
+}
+
+/**
+ * Usuario.reportesHechos
+ */
+export type Usuario$reportesHechosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReporteCondicion
+   */
+  select?: Prisma.ReporteCondicionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReporteCondicion
+   */
+  omit?: Prisma.ReporteCondicionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReporteCondicionInclude<ExtArgs> | null
+  where?: Prisma.ReporteCondicionWhereInput
+  orderBy?: Prisma.ReporteCondicionOrderByWithRelationInput | Prisma.ReporteCondicionOrderByWithRelationInput[]
+  cursor?: Prisma.ReporteCondicionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReporteCondicionScalarFieldEnum | Prisma.ReporteCondicionScalarFieldEnum[]
+}
+
+/**
+ * Usuario.reportesAtendidos
+ */
+export type Usuario$reportesAtendidosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReporteCondicion
+   */
+  select?: Prisma.ReporteCondicionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReporteCondicion
+   */
+  omit?: Prisma.ReporteCondicionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReporteCondicionInclude<ExtArgs> | null
+  where?: Prisma.ReporteCondicionWhereInput
+  orderBy?: Prisma.ReporteCondicionOrderByWithRelationInput | Prisma.ReporteCondicionOrderByWithRelationInput[]
+  cursor?: Prisma.ReporteCondicionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReporteCondicionScalarFieldEnum | Prisma.ReporteCondicionScalarFieldEnum[]
+}
+
+/**
+ * Usuario.charlasCreadas
+ */
+export type Usuario$charlasCreadasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Charla
+   */
+  select?: Prisma.CharlaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Charla
+   */
+  omit?: Prisma.CharlaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CharlaInclude<ExtArgs> | null
+  where?: Prisma.CharlaWhereInput
+  orderBy?: Prisma.CharlaOrderByWithRelationInput | Prisma.CharlaOrderByWithRelationInput[]
+  cursor?: Prisma.CharlaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CharlaScalarFieldEnum | Prisma.CharlaScalarFieldEnum[]
+}
+
+/**
+ * Usuario.confirmaciones
+ */
+export type Usuario$confirmacionesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConfirmacionCharla
+   */
+  select?: Prisma.ConfirmacionCharlaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConfirmacionCharla
+   */
+  omit?: Prisma.ConfirmacionCharlaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConfirmacionCharlaInclude<ExtArgs> | null
+  where?: Prisma.ConfirmacionCharlaWhereInput
+  orderBy?: Prisma.ConfirmacionCharlaOrderByWithRelationInput | Prisma.ConfirmacionCharlaOrderByWithRelationInput[]
+  cursor?: Prisma.ConfirmacionCharlaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConfirmacionCharlaScalarFieldEnum | Prisma.ConfirmacionCharlaScalarFieldEnum[]
 }
 
 /**

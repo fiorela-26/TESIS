@@ -7,6 +7,9 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { CATALOGO_NORMATIVO, CATALOGO_EPP, EPP_BASE_OBRA, buscarEpp } from './normas-epp';
 
+type Modo = 'AUTOMATICO' | 'MANUAL' | 'PENDIENTE';
+type InfoEpp = { modo: Modo; etiqueta: string };
+
 function esDuplicado(e: unknown) {
   return (e as { code?: string })?.code === 'P2002';
 }
@@ -23,20 +26,68 @@ function contiene(texto: string, palabra: string) {
 export class ActividadesService {
   constructor(private prisma: PrismaService) { }
 
-  catalogo() {
-    return CATALOGO_EPP.map((e) => ({
-      nombreEpp: e.clave,
-      etiqueta: e.etiqueta,
-      esDetectableIA: !!e.claseYolo,
-      esBase: EPP_BASE_OBRA.includes(e.clave),
-    }));
+  /**
+   * Catálogo de EPP de la base de datos: es la fuente de verdad del modo
+   * (AUTOMATICO / MANUAL / PENDIENTE). Si un EPP aún no tiene fila, se deduce del código.
+   */
+  private async cargarModos(): Promise<Map<string, InfoEpp>> {
+    const filas = await this.prisma.catalogoEpp.findMany();
+    return new Map(filas.map((f) => [f.nombreEpp, { modo: f.modo as Modo, etiqueta: f.etiqueta }]));
   }
 
-  listar() {
-    return this.prisma.actividad.findMany({
-      include: { requisitos: true, _count: { select: { puntosControl: true } } },
-      orderBy: { nombre: 'asc' },
+  private modoDe(clave: string, claseYolo: unknown, modos: Map<string, InfoEpp>): Modo {
+    return modos.get(clave)?.modo ?? (claseYolo ? 'AUTOMATICO' : 'MANUAL');
+  }
+
+  /** Añade `modo` y recalcula `esDetectableIA` según el catálogo, no según lo guardado. */
+  private conModo<T extends { requisitos: { nombreEpp: string; esDetectableIA: boolean }[] }>(
+    actividad: T,
+    modos: Map<string, InfoEpp>,
+  ): T {
+    return {
+      ...actividad,
+      requisitos: actividad.requisitos.map((r) => {
+        const modo = this.modoDe(r.nombreEpp, r.esDetectableIA, modos);
+        return { ...r, modo, esDetectableIA: modo === 'AUTOMATICO' };
+      }),
+    };
+  }
+
+  async catalogo() {
+    const modos = await this.cargarModos();
+    const delCodigo = CATALOGO_EPP.map((e) => {
+      const modo = this.modoDe(e.clave, e.claseYolo, modos);
+      return {
+        nombreEpp: e.clave,
+        etiqueta: modos.get(e.clave)?.etiqueta ?? e.etiqueta,
+        modo,
+        esDetectableIA: modo === 'AUTOMATICO',
+        esBase: EPP_BASE_OBRA.includes(e.clave),
+      };
     });
+    // EPP que existen solo en la base de datos (agregados desde el catálogo, sin tocar código)
+    const claves = new Set(delCodigo.map((e) => e.nombreEpp));
+    const soloBD = [...modos.entries()]
+      .filter(([clave]) => !claves.has(clave))
+      .map(([clave, info]) => ({
+        nombreEpp: clave,
+        etiqueta: info.etiqueta,
+        modo: info.modo,
+        esDetectableIA: info.modo === 'AUTOMATICO',
+        esBase: false,
+      }));
+    return [...delCodigo, ...soloBD];
+  }
+
+  async listar() {
+    const [actividades, modos] = await Promise.all([
+      this.prisma.actividad.findMany({
+        include: { requisitos: true, _count: { select: { puntosControl: true } } },
+        orderBy: { nombre: 'asc' },
+      }),
+      this.cargarModos(),
+    ]);
+    return actividades.map((a) => this.conModo(a, modos));
   }
 
   async obtener(id: number) {
@@ -48,7 +99,7 @@ export class ActividadesService {
       },
     });
     if (!actividad) throw new NotFoundException('Actividad no encontrada');
-    return actividad;
+    return this.conModo(actividad, await this.cargarModos());
   }
 
   async crear(data: {
@@ -58,7 +109,7 @@ export class ActividadesService {
   }) {
     const nombre = data.nombre?.trim();
     if (!nombre) throw new BadRequestException('El nombre es obligatorio');
-    const requisitos = this.prepararRequisitos(data.requisitos);
+    const requisitos = await this.prepararRequisitos(data.requisitos);
     try {
       return await this.prisma.actividad.create({
         data: {
@@ -110,7 +161,7 @@ export class ActividadesService {
     requisitos: { nombreEpp: string; esRequerido?: boolean }[],
   ) {
     await this.obtener(actividadId);
-    const lista = this.prepararRequisitos(requisitos);
+    const lista = await this.prepararRequisitos(requisitos);
     await this.prisma.$transaction([
       this.prisma.requisitoEPP.deleteMany({ where: { actividadId } }),
       this.prisma.requisitoEPP.createMany({
@@ -119,7 +170,8 @@ export class ActividadesService {
     ]);
     return this.obtener(actividadId);
   }
-  plantillas() {
+  async plantillas() {
+    const modos = await this.cargarModos();
     return CATALOGO_NORMATIVO.map((r) => ({
       id: r.id,
       nombre: r.nombre,
@@ -127,16 +179,19 @@ export class ActividadesService {
       requisitos: [...new Set([...EPP_BASE_OBRA, ...r.eppSugeridos.map((s) => s.nombreEpp)])].flatMap(
         (clave) => {
           const epp = buscarEpp(clave);
+          // Lo que aún no está habilitado no se ofrece en plantillas
+          if (epp && this.modoDe(epp.clave, epp.claseYolo, modos) === 'PENDIENTE') return [];
           return epp
-            ? [{ nombreEpp: epp.clave, etiqueta: epp.etiqueta, esRequerido: true, esDetectableIA: !!epp.claseYolo }]
+            ? [{ nombreEpp: epp.clave, etiqueta: epp.etiqueta, esRequerido: true, esDetectableIA: this.modoDe(epp.clave, epp.claseYolo, modos) === 'AUTOMATICO' }]
             : [];
         },
       ),
     }));
   }
 
-  sugerirEpp(tarea: string) {
+  async sugerirEpp(tarea: string) {
     if (!tarea?.trim()) return [];
+    const modos = await this.cargarModos();
     const texto = normalizarTexto(tarea);
 
     const justificaciones = new Map<string, string>();
@@ -152,30 +207,42 @@ export class ActividadesService {
     return [...claves].flatMap((clave) => {
       const epp = buscarEpp(clave);
       if (!epp) return [];
+      if (this.modoDe(epp.clave, epp.claseYolo, modos) === 'PENDIENTE') return [];
       return [
         {
           nombreEpp: epp.clave,
           etiqueta: epp.etiqueta,
           esRequerido: true,
-          esDetectableIA: !!epp.claseYolo,
+          esDetectableIA: this.modoDe(epp.clave, epp.claseYolo, modos) === 'AUTOMATICO',
           origen: EPP_BASE_OBRA.includes(clave) ? 'base' : 'actividad',
           justificacion: justificaciones.get(clave) ?? null,
         },
       ];
     });
   }
-  private prepararRequisitos(requisitos: { nombreEpp: string; esRequerido?: boolean }[] = []) {
+  private async prepararRequisitos(requisitos: { nombreEpp: string; esRequerido?: boolean }[] = []) {
+    const modos = await this.cargarModos();
     const porClave = new Map<
       string,
       { nombreEpp: string; esRequerido: boolean; esDetectableIA: boolean }
     >();
     for (const r of requisitos) {
-      const epp = buscarEpp(String(r.nombreEpp ?? ''));
-      if (!epp) throw new BadRequestException(`EPP no reconocido: "${r.nombreEpp}"`);
-      porClave.set(epp.clave, {
-        nombreEpp: epp.clave,
+      const nombre = String(r.nombreEpp ?? '');
+      const epp = buscarEpp(nombre);
+      // Se acepta un EPP del código o uno agregado en el catálogo de la base de datos
+      const clave = epp?.clave ?? (modos.has(nombre) ? nombre : null);
+      if (!clave) throw new BadRequestException(`EPP no reconocido: "${r.nombreEpp}"`);
+
+      const modo = this.modoDe(clave, epp?.claseYolo, modos);
+      if (modo === 'PENDIENTE') {
+        throw new BadRequestException(
+          `"${modos.get(clave)?.etiqueta ?? clave}" aún no está habilitado para actividades`,
+        );
+      }
+      porClave.set(clave, {
+        nombreEpp: clave,
         esRequerido: r.esRequerido !== false,
-        esDetectableIA: !!epp.claseYolo, // lo decide el servidor
+        esDetectableIA: modo === 'AUTOMATICO', // lo decide el catálogo
       });
     }
     return [...porClave.values()];

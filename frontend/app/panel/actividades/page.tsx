@@ -11,11 +11,14 @@ const ROJO = "#c65b56";
 const VERDE = "#648675";
 const AMBAR = "#d9a441";
 
+type ModoEpp = "AUTOMATICO" | "MANUAL" | "PENDIENTE";
+
 interface Requisito {
   id?: number;
   nombreEpp: string;
   esRequerido: boolean;
   esDetectableIA: boolean;
+  modo?: ModoEpp;
 }
 interface Actividad {
   id: number;
@@ -33,6 +36,7 @@ interface EppCatalogo {
   etiqueta: string;
   esDetectableIA: boolean;
   esBase: boolean;
+  modo?: ModoEpp;
 }
 interface Plantilla {
   id: string;
@@ -68,7 +72,14 @@ const D_BASURA =
 
 /* ───────────── Piezas pequeñas ───────────── */
 
-function InsigniaIA({ ia }: { ia: boolean }) {
+function InsigniaIA({ ia, modo }: { ia: boolean; modo?: ModoEpp }) {
+  if (modo === "PENDIENTE") {
+    return (
+      <span className="shrink-0 rounded px-2 py-0.5 text-[10px] font-bold" style={{ background: "#eef0f2", color: "#6b7280" }}>
+        PRÓXIMAMENTE
+      </span>
+    );
+  }
   return (
     <span
       className="shrink-0 rounded px-2 py-0.5 text-[10px] font-bold"
@@ -117,19 +128,22 @@ function SelectorEpp({
         return (
           <label
             key={e.nombreEpp}
-            className="flex cursor-pointer items-center justify-between gap-2 rounded-md border p-2.5 text-sm transition-colors hover:bg-gray-50"
+            className={`flex items-center justify-between gap-2 rounded-md border p-2.5 text-sm transition-colors ${
+              e.modo === "PENDIENTE" ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:bg-gray-50"
+            }`}
             style={activo ? { borderColor: NARANJA, background: `${NARANJA}0d` } : { borderColor: "#e5e7eb" }}
           >
             <span className="flex items-center gap-2.5 text-gray-800">
               <input
                 type="checkbox"
                 checked={activo}
+                disabled={e.modo === "PENDIENTE"}
                 onChange={() => onCambio(e.nombreEpp)}
                 className="h-4 w-4 accent-[#c97b32]"
               />
               {e.etiqueta}
             </span>
-            <InsigniaIA ia={e.esDetectableIA} />
+            <InsigniaIA ia={e.esDetectableIA} modo={e.modo} />
           </label>
         );
       })}
@@ -825,7 +839,7 @@ export default function ActividadesPage() {
                         key={r.nombreEpp}
                         className="inline-flex items-center gap-1.5 rounded border border-gray-200 bg-gray-50 px-2 py-1 text-[11px] font-medium text-gray-700"
                       >
-                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: r.esDetectableIA ? VERDE : AMBAR }} />
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: r.modo === "PENDIENTE" ? "#9ca3af" : r.esDetectableIA ? VERDE : AMBAR }} />
                         {etiquetaDe(r.nombreEpp)}
                       </span>
                     ))}

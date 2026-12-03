@@ -50,6 +50,20 @@ export class UsuariosService {
     });
   }
 
+  // 👇 MÉTODO NUEVO PARA BUSCAR UN USUARIO
+  async findOne(id: number) {
+    const usuario = await this.prisma.usuario.findUnique({
+      where: { id },
+      select: SELECT,
+    });
+
+    if (!usuario) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
+    return usuario;
+  }
+
   async create(
     actor: UsuarioAuth,
     data: {
@@ -128,5 +142,28 @@ export class UsuariosService {
       data,
       select: SELECT,
     });
+  }
+
+  // 👇 MÉTODO PARA CAMBIAR CONTRASEÑA
+  async cambiarPassword(
+    id: number,
+    data: { passwordActual: string; passwordNueva: string },
+  ) {
+    const usuario = await this.prisma.usuario.findUnique({ where: { id } });
+    if (!usuario) throw new NotFoundException('Usuario no encontrado');
+
+    const esValida = await bcrypt.compare(data.passwordActual, usuario.passwordHash);
+    if (!esValida) {
+      throw new BadRequestException('La contraseña actual es incorrecta');
+    }
+
+    const passwordHash = await bcrypt.hash(data.passwordNueva, 10);
+
+    await this.prisma.usuario.update({
+      where: { id },
+      data: { passwordHash },
+    });
+
+    return { mensaje: 'Contraseña actualizada correctamente' };
   }
 }

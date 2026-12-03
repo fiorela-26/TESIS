@@ -62,3 +62,21 @@ export const EstadoDetector = {
 } as const
 
 export type EstadoDetector = (typeof EstadoDetector)[keyof typeof EstadoDetector]
+
+
+export const ModoEpp = {
+  AUTOMATICO: 'AUTOMATICO',
+  MANUAL: 'MANUAL',
+  PENDIENTE: 'PENDIENTE'
+} as const
+
+export type ModoEpp = (typeof ModoEpp)[keyof typeof ModoEpp]
+
+
+export const EstadoReporte = {
+  ABIERTO: 'ABIERTO',
+  EN_REVISION: 'EN_REVISION',
+  CERRADO: 'CERRADO'
+} as const
+
+export type EstadoReporte = (typeof EstadoReporte)[keyof typeof EstadoReporte]

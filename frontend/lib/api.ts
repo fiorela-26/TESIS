@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+export const API_URL = "/api";
 const CLAVE = "systemsafety.sesion";
 
 export type Rol = "SUPERADMIN" | "SUPERVISOR" | "TRABAJADOR";
@@ -41,7 +41,7 @@ export function cerrarSesion() {
 }
 
 export function rutaInicial(rol: Rol) {
-  return rol === "TRABAJADOR" ? "/panel/papeletas" : "/panel";
+  return rol === "TRABAJADOR" ? "/panel/mi-dia" : "/panel";
 }
 
 function decodificarToken(token: string) {
@@ -153,4 +153,63 @@ export async function apiPut<T>(ruta: string, body: unknown): Promise<T> {
 
 export async function apiDelete<T>(ruta: string): Promise<T> {
   return api<T>(ruta, { method: "DELETE" });
+}
+
+// Sube un archivo (multipart). No se fija Content-Type: el navegador agrega el boundary.
+export async function apiSubir<T>(ruta: string, formData: FormData): Promise<T> {
+  const sesion = leerSesion();
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${ruta}`, {
+      method: "POST",
+      headers: sesion ? { Authorization: `Bearer ${sesion.accessToken}` } : {},
+      body: formData,
+    });
+  } catch {
+    throw new Error("No se pudo conectar con el servidor.");
+  }
+  if (res.status === 401) {
+    cerrarSesion();
+    if (typeof window !== "undefined") window.location.href = "/login";
+    throw new Error("Sesión expirada");
+  }
+  if (!res.ok) {
+    const error = await res.json().catch(() => null);
+    throw new Error(error?.message ?? `Error ${res.status}`);
+  }
+  return res.json() as Promise<T>;
+}
+// ----------------------------------------------------------------------
+// Tipos de dominio (compartidos entre páginas)
+// ----------------------------------------------------------------------
+export interface Obra {
+  id: number;
+  nombre: string;
+}
+
+export interface Actividad {
+  id: number;
+  nombre: string;
+}
+
+export interface PuntoControl {
+  id: number;
+  nombre: string;
+  ubicacion: string | null;
+  latitud?: number | null;
+  longitud?: number | null;
+  activo: boolean;
+  obraId: number;
+  obra?: Obra;
+  actividadId?: number | null;
+  actividad?: Actividad;
+  urlCamara?: string | null;
+  topicMqtt?: string | null;
+  estadoCamara?: "CONECTADA" | "DESCONECTADA" | "DESCONOCIDA";
+  estadoDetector?: "DISPONIBLE" | "NO_DISPONIBLE" | "DESCONOCIDO";
+}
+
+// Lo que devuelve el backend real (usa camaraUrl en lugar de urlCamara)
+export interface PuntoControlAPI extends Omit<PuntoControl, "urlCamara"> {
+  camaraUrl?: string | null;
 }

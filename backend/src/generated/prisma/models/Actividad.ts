@@ -226,6 +226,7 @@ export type ActividadWhereInput = {
   trabajadorId?: Prisma.IntNullableFilter<"Actividad"> | number | null
   requisitos?: Prisma.RequisitoEPPListRelationFilter
   puntosControl?: Prisma.PuntoControlListRelationFilter
+  papeletas?: Prisma.PapeletaListRelationFilter
 }
 
 export type ActividadOrderByWithRelationInput = {
@@ -236,6 +237,7 @@ export type ActividadOrderByWithRelationInput = {
   trabajadorId?: Prisma.SortOrderInput | Prisma.SortOrder
   requisitos?: Prisma.RequisitoEPPOrderByRelationAggregateInput
   puntosControl?: Prisma.PuntoControlOrderByRelationAggregateInput
+  papeletas?: Prisma.PapeletaOrderByRelationAggregateInput
 }
 
 export type ActividadWhereUniqueInput = Prisma.AtLeast<{
@@ -249,6 +251,7 @@ export type ActividadWhereUniqueInput = Prisma.AtLeast<{
   trabajadorId?: Prisma.IntNullableFilter<"Actividad"> | number | null
   requisitos?: Prisma.RequisitoEPPListRelationFilter
   puntosControl?: Prisma.PuntoControlListRelationFilter
+  papeletas?: Prisma.PapeletaListRelationFilter
 }, "id" | "nombre">
 
 export type ActividadOrderByWithAggregationInput = {
@@ -282,6 +285,7 @@ export type ActividadCreateInput = {
   trabajadorId?: number | null
   requisitos?: Prisma.RequisitoEPPCreateNestedManyWithoutActividadInput
   puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadUncheckedCreateInput = {
@@ -292,6 +296,7 @@ export type ActividadUncheckedCreateInput = {
   trabajadorId?: number | null
   requisitos?: Prisma.RequisitoEPPUncheckedCreateNestedManyWithoutActividadInput
   puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadUpdateInput = {
@@ -301,6 +306,7 @@ export type ActividadUpdateInput = {
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requisitos?: Prisma.RequisitoEPPUpdateManyWithoutActividadNestedInput
   puntosControl?: Prisma.PuntoControlUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUpdateManyWithoutActividadNestedInput
 }
 
 export type ActividadUncheckedUpdateInput = {
@@ -311,6 +317,7 @@ export type ActividadUncheckedUpdateInput = {
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requisitos?: Prisma.RequisitoEPPUncheckedUpdateManyWithoutActividadNestedInput
   puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUncheckedUpdateManyWithoutActividadNestedInput
 }
 
 export type ActividadCreateManyInput = {
@@ -398,6 +405,22 @@ export type ActividadUpdateOneWithoutPuntosControlNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ActividadUpdateToOneWithWhereWithoutPuntosControlInput, Prisma.ActividadUpdateWithoutPuntosControlInput>, Prisma.ActividadUncheckedUpdateWithoutPuntosControlInput>
 }
 
+export type ActividadCreateNestedOneWithoutPapeletasInput = {
+  create?: Prisma.XOR<Prisma.ActividadCreateWithoutPapeletasInput, Prisma.ActividadUncheckedCreateWithoutPapeletasInput>
+  connectOrCreate?: Prisma.ActividadCreateOrConnectWithoutPapeletasInput
+  connect?: Prisma.ActividadWhereUniqueInput
+}
+
+export type ActividadUpdateOneWithoutPapeletasNestedInput = {
+  create?: Prisma.XOR<Prisma.ActividadCreateWithoutPapeletasInput, Prisma.ActividadUncheckedCreateWithoutPapeletasInput>
+  connectOrCreate?: Prisma.ActividadCreateOrConnectWithoutPapeletasInput
+  upsert?: Prisma.ActividadUpsertWithoutPapeletasInput
+  disconnect?: Prisma.ActividadWhereInput | boolean
+  delete?: Prisma.ActividadWhereInput | boolean
+  connect?: Prisma.ActividadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ActividadUpdateToOneWithWhereWithoutPapeletasInput, Prisma.ActividadUpdateWithoutPapeletasInput>, Prisma.ActividadUncheckedUpdateWithoutPapeletasInput>
+}
+
 export type ActividadCreateNestedOneWithoutRequisitosInput = {
   create?: Prisma.XOR<Prisma.ActividadCreateWithoutRequisitosInput, Prisma.ActividadUncheckedCreateWithoutRequisitosInput>
   connectOrCreate?: Prisma.ActividadCreateOrConnectWithoutRequisitosInput
@@ -418,6 +441,7 @@ export type ActividadCreateWithoutPuntosControlInput = {
   puntoControlId?: number | null
   trabajadorId?: number | null
   requisitos?: Prisma.RequisitoEPPCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadUncheckedCreateWithoutPuntosControlInput = {
@@ -427,6 +451,7 @@ export type ActividadUncheckedCreateWithoutPuntosControlInput = {
   puntoControlId?: number | null
   trabajadorId?: number | null
   requisitos?: Prisma.RequisitoEPPUncheckedCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadCreateOrConnectWithoutPuntosControlInput = {
@@ -451,6 +476,7 @@ export type ActividadUpdateWithoutPuntosControlInput = {
   puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requisitos?: Prisma.RequisitoEPPUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUpdateManyWithoutActividadNestedInput
 }
 
 export type ActividadUncheckedUpdateWithoutPuntosControlInput = {
@@ -460,6 +486,61 @@ export type ActividadUncheckedUpdateWithoutPuntosControlInput = {
   puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requisitos?: Prisma.RequisitoEPPUncheckedUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUncheckedUpdateManyWithoutActividadNestedInput
+}
+
+export type ActividadCreateWithoutPapeletasInput = {
+  nombre: string
+  descripcion?: string | null
+  puntoControlId?: number | null
+  trabajadorId?: number | null
+  requisitos?: Prisma.RequisitoEPPCreateNestedManyWithoutActividadInput
+  puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutActividadInput
+}
+
+export type ActividadUncheckedCreateWithoutPapeletasInput = {
+  id?: number
+  nombre: string
+  descripcion?: string | null
+  puntoControlId?: number | null
+  trabajadorId?: number | null
+  requisitos?: Prisma.RequisitoEPPUncheckedCreateNestedManyWithoutActividadInput
+  puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutActividadInput
+}
+
+export type ActividadCreateOrConnectWithoutPapeletasInput = {
+  where: Prisma.ActividadWhereUniqueInput
+  create: Prisma.XOR<Prisma.ActividadCreateWithoutPapeletasInput, Prisma.ActividadUncheckedCreateWithoutPapeletasInput>
+}
+
+export type ActividadUpsertWithoutPapeletasInput = {
+  update: Prisma.XOR<Prisma.ActividadUpdateWithoutPapeletasInput, Prisma.ActividadUncheckedUpdateWithoutPapeletasInput>
+  create: Prisma.XOR<Prisma.ActividadCreateWithoutPapeletasInput, Prisma.ActividadUncheckedCreateWithoutPapeletasInput>
+  where?: Prisma.ActividadWhereInput
+}
+
+export type ActividadUpdateToOneWithWhereWithoutPapeletasInput = {
+  where?: Prisma.ActividadWhereInput
+  data: Prisma.XOR<Prisma.ActividadUpdateWithoutPapeletasInput, Prisma.ActividadUncheckedUpdateWithoutPapeletasInput>
+}
+
+export type ActividadUpdateWithoutPapeletasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requisitos?: Prisma.RequisitoEPPUpdateManyWithoutActividadNestedInput
+  puntosControl?: Prisma.PuntoControlUpdateManyWithoutActividadNestedInput
+}
+
+export type ActividadUncheckedUpdateWithoutPapeletasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requisitos?: Prisma.RequisitoEPPUncheckedUpdateManyWithoutActividadNestedInput
+  puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutActividadNestedInput
 }
 
 export type ActividadCreateWithoutRequisitosInput = {
@@ -468,6 +549,7 @@ export type ActividadCreateWithoutRequisitosInput = {
   puntoControlId?: number | null
   trabajadorId?: number | null
   puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadUncheckedCreateWithoutRequisitosInput = {
@@ -477,6 +559,7 @@ export type ActividadUncheckedCreateWithoutRequisitosInput = {
   puntoControlId?: number | null
   trabajadorId?: number | null
   puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutActividadInput
+  papeletas?: Prisma.PapeletaUncheckedCreateNestedManyWithoutActividadInput
 }
 
 export type ActividadCreateOrConnectWithoutRequisitosInput = {
@@ -501,6 +584,7 @@ export type ActividadUpdateWithoutRequisitosInput = {
   puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   puntosControl?: Prisma.PuntoControlUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUpdateManyWithoutActividadNestedInput
 }
 
 export type ActividadUncheckedUpdateWithoutRequisitosInput = {
@@ -510,6 +594,7 @@ export type ActividadUncheckedUpdateWithoutRequisitosInput = {
   puntoControlId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   trabajadorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutActividadNestedInput
+  papeletas?: Prisma.PapeletaUncheckedUpdateManyWithoutActividadNestedInput
 }
 
 
@@ -520,11 +605,13 @@ export type ActividadUncheckedUpdateWithoutRequisitosInput = {
 export type ActividadCountOutputType = {
   requisitos: number
   puntosControl: number
+  papeletas: number
 }
 
 export type ActividadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisitos?: boolean | ActividadCountOutputTypeCountRequisitosArgs
   puntosControl?: boolean | ActividadCountOutputTypeCountPuntosControlArgs
+  papeletas?: boolean | ActividadCountOutputTypeCountPapeletasArgs
 }
 
 /**
@@ -551,6 +638,13 @@ export type ActividadCountOutputTypeCountPuntosControlArgs<ExtArgs extends runti
   where?: Prisma.PuntoControlWhereInput
 }
 
+/**
+ * ActividadCountOutputType without action
+ */
+export type ActividadCountOutputTypeCountPapeletasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PapeletaWhereInput
+}
+
 
 export type ActividadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -560,6 +654,7 @@ export type ActividadSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   trabajadorId?: boolean
   requisitos?: boolean | Prisma.Actividad$requisitosArgs<ExtArgs>
   puntosControl?: boolean | Prisma.Actividad$puntosControlArgs<ExtArgs>
+  papeletas?: boolean | Prisma.Actividad$papeletasArgs<ExtArgs>
   _count?: boolean | Prisma.ActividadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["actividad"]>
 
@@ -591,6 +686,7 @@ export type ActividadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ActividadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisitos?: boolean | Prisma.Actividad$requisitosArgs<ExtArgs>
   puntosControl?: boolean | Prisma.Actividad$puntosControlArgs<ExtArgs>
+  papeletas?: boolean | Prisma.Actividad$papeletasArgs<ExtArgs>
   _count?: boolean | Prisma.ActividadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ActividadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -601,6 +697,7 @@ export type $ActividadPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     requisitos: Prisma.$RequisitoEPPPayload<ExtArgs>[]
     puntosControl: Prisma.$PuntoControlPayload<ExtArgs>[]
+    papeletas: Prisma.$PapeletaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1004,6 +1101,7 @@ export interface Prisma__ActividadClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   requisitos<T extends Prisma.Actividad$requisitosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Actividad$requisitosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequisitoEPPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   puntosControl<T extends Prisma.Actividad$puntosControlArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Actividad$puntosControlArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PuntoControlPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  papeletas<T extends Prisma.Actividad$papeletasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Actividad$papeletasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PapeletaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1476,6 +1574,30 @@ export type Actividad$puntosControlArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.PuntoControlScalarFieldEnum | Prisma.PuntoControlScalarFieldEnum[]
+}
+
+/**
+ * Actividad.papeletas
+ */
+export type Actividad$papeletasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Papeleta
+   */
+  select?: Prisma.PapeletaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Papeleta
+   */
+  omit?: Prisma.PapeletaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PapeletaInclude<ExtArgs> | null
+  where?: Prisma.PapeletaWhereInput
+  orderBy?: Prisma.PapeletaOrderByWithRelationInput | Prisma.PapeletaOrderByWithRelationInput[]
+  cursor?: Prisma.PapeletaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PapeletaScalarFieldEnum | Prisma.PapeletaScalarFieldEnum[]
 }
 
 /**

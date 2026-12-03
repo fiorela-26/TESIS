@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { api } from "@/lib/api";
+import { api, leerSesion } from "@/lib/api";
+import BuscadorDireccion, { type DireccionElegida } from "@/components/BuscadorDireccion";
+import MiniMapa from "@/components/MiniMapa";
 
 /* Misma paleta del Inicio */
 const NARANJA = "#c97b32";
@@ -14,6 +16,8 @@ interface Obra {
   id: number;
   nombre: string;
   direccion: string | null;
+  latitud?: number | null;
+  longitud?: number | null;
   activa: boolean;
   _count?: {
     puntosControl: number;
@@ -68,6 +72,9 @@ export default function ObrasPage() {
 
   const [nombre, setNombre] = useState("");
   const [direccion, setDireccion] = useState("");
+  const [coordsObra, setCoordsObra] = useState<DireccionElegida | null>(null);
+  const [esSuperadmin, setEsSuperadmin] = useState(false);
+  useEffect(() => setEsSuperadmin(leerSesion()?.usuario.rol === "SUPERADMIN"), []);
   const [guardando, setGuardando] = useState(false);
   const [errorForm, setErrorForm] = useState("");
 
@@ -147,10 +154,16 @@ export default function ObrasPage() {
     try {
       await api("/obras", {
         method: "POST",
-        body: JSON.stringify({ nombre: nombreLimpio, direccion: direccion.trim() || undefined }),
+        body: JSON.stringify({
+          nombre: nombreLimpio,
+          direccion: direccion.trim() || undefined,
+          latitud: coordsObra?.latitud,
+          longitud: coordsObra?.longitud,
+        }),
       });
       setNombre("");
       setDireccion("");
+      setCoordsObra(null);
       setModalCrearAbierto(false);
       setAviso({ texto: `Obra "${nombreLimpio}" creada.`, tipo: "ok" });
       await cargar(true);
@@ -225,14 +238,16 @@ export default function ObrasPage() {
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Obras</h1>
           <p className="mt-1.5 text-sm text-gray-500">Administra tus obras y revisa de un vistazo cuáles necesitan atención.</p>
         </div>
-        <button
-          onClick={abrirCrear}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold text-white transition hover:brightness-95"
-          style={{ background: NARANJA }}
-        >
-          <Icono d={D_MAS} />
-          Nueva obra
-        </button>
+        {esSuperadmin && (
+          <button
+            onClick={abrirCrear}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold text-white transition hover:brightness-95"
+            style={{ background: NARANJA }}
+          >
+            <Icono d={D_MAS} />
+            Nueva obra
+          </button>
+        )}
       </div>
 
       {/* Aviso flotante */}
@@ -424,6 +439,7 @@ export default function ObrasPage() {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-gray-100 bg-gray-50/70 px-5 py-3">
+                  {esSuperadmin ? (
                   <button
                     onClick={() => pedirCambioEstado(obra)}
                     disabled={ocupada}
@@ -433,6 +449,9 @@ export default function ObrasPage() {
                   >
                     {ocupada ? "Guardando…" : obra.activa ? "Desactivar" : "Activar"}
                   </button>
+                  ) : (
+                    <span />
+                  )}
                   <button
                     onClick={() => abrirDetalle(obra)}
                     className="flex items-center gap-1 text-xs font-semibold hover:underline"
@@ -497,15 +516,16 @@ export default function ObrasPage() {
                   <label htmlFor="obra-direccion" className="mb-1.5 block text-[10px] font-bold tracking-widest text-gray-500">
                     DIRECCIÓN <span className="font-normal tracking-normal text-gray-400">(opcional)</span>
                   </label>
-                  <input
+                  <BuscadorDireccion
                     id="obra-direccion"
-                    type="text"
-                    maxLength={200}
-                    value={direccion}
-                    onChange={(e) => setDireccion(e.target.value)}
+                    valor={direccion}
+                    onCambiarTexto={setDireccion}
+                    onElegir={setCoordsObra}
                     placeholder="Ej. Av. Principal 123, Huánuco"
-                    className="h-11 w-full rounded-md border border-gray-300 px-3 text-sm outline-none transition focus:border-[#c97b32] focus:ring-2 focus:ring-[#c97b32]/20"
                   />
+                  <p className="mt-1.5 text-xs text-gray-500">
+                    {coordsObra ? "Ubicación en el mapa confirmada." : "Elige una opción de la lista para ubicarla en el mapa."}
+                  </p>
                 </div>
               </div>
 
@@ -591,6 +611,9 @@ export default function ObrasPage() {
             </div>
 
             <div className="flex-1 space-y-6 overflow-y-auto bg-[#f4f5f6] p-6">
+              {obraSeleccionada.latitud != null && obraSeleccionada.longitud != null && (
+                <MiniMapa latitud={obraSeleccionada.latitud} longitud={obraSeleccionada.longitud} titulo={obraSeleccionada.nombre} alto={180} />
+              )}
               <div className="grid grid-cols-3 overflow-hidden rounded-lg border border-gray-200 bg-white">
                 {[
                   { e: "ESTADO", v: obraSeleccionada.activa ? "Activa" : "Inactiva", c: obraSeleccionada.activa ? VERDE : "#6b7280" },

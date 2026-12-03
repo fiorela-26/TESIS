@@ -1,15 +1,32 @@
 import type { NextConfig } from "next";
 
+
+const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:3000";
+const DETECTOR_URL = process.env.DETECTOR_URL ?? "http://127.0.0.1:8001";
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: [
     "localhost",
-    // Permitir cualquier IP que empiece con 10.
     "10.*.*.*",
-    // Permitir cualquier IP que empiece con 192.168.
     "192.168.*.*",
-    // Next.js no soporta comodines en el segundo octeto, así que enumeramos las redes 172.16 a 172.31
     ...Array.from({ length: 16 }, (_, i) => `172.${16 + i}.*.*`),
+    // Túneles HTTPS para probar la app instalada en el celular
+    "*.trycloudflare.com",
+    "*.ngrok-free.app",
+    "*.ngrok-free.dev",
   ],
+
+  // El video del detector es un stream continuo (MJPEG): con compresión se queda esperando
+  compress: false,
+
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: `${BACKEND_URL}/:path*` },
+      { source: "/detector/:path*", destination: `${DETECTOR_URL}/:path*` },
+    ];
+  },
+
+  outputFileTracingRoot: __dirname,
 };
 
 export default nextConfig;

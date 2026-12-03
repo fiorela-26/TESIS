@@ -25,14 +25,39 @@ export class PapeletasController {
     return this.papeletas.listar(req.user);
   }
 
+  // El trabajador solicita una salida
   @Post()
   @Roles('TRABAJADOR')
   crear(
     @Req() req: { user: UsuarioAuth },
     @Body()
-    body: { tarea: string; destino: string; horaEstimadaRetorno: string },
+    body: {
+      tarea: string;
+      destino: string;
+      horaEstimadaRetorno: string;
+      actividadId?: number | null;
+    },
   ) {
     return this.papeletas.crear(req.user, body);
+  }
+
+  // El supervisor/gerente designa una tarea (ya aprobada, con lugar y actividad)
+  @Post('asignar')
+  @Roles('SUPERVISOR', 'SUPERADMIN')
+  asignar(
+    @Req() req: { user: UsuarioAuth },
+    @Body()
+    body: {
+      trabajadorId: number;
+      tarea: string;
+      destino: string;
+      horaEstimadaRetorno: string;
+      actividadId?: number | null;
+      latitud?: number | null;
+      longitud?: number | null;
+    },
+  ) {
+    return this.papeletas.asignar(req.user, body);
   }
 
   @Patch(':id/aprobar')

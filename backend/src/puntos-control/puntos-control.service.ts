@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioAuth } from '../usuarios/usuarios.service';
 import { EstadoCamara, EstadoDetector } from '../generated/prisma/client';
 import * as maptilerClient from '@maptiler/client';
+import { EPP_BASE_OBRA } from '../actividades/normas-epp';
 
 const UMBRAL_DESCONEXION_MS = 35000; // 35s sin latido = desconectado (Python envía cada 10s)
 
@@ -128,33 +129,62 @@ export class PuntosControlService {
     return this.resolverEstadoConexion(punto);
   }
 
+  /**
+   * Cambia la actividad de un punto de control. Solo SUPERADMIN y SUPERVISOR de la obra
+   * llegan hasta aquí (lo valida el controlador y la comprobación de obra de abajo).
+   * Cada cambio real queda registrado: quién lo hizo, cuándo, y de qué actividad a cuál.
+   */
   async asignarActividad(
     id: number,
     actividadId: number | null,
     actor?: UsuarioAuth,
   ) {
-    const punto = await this.prisma.puntoControl.findUnique({ where: { id } });
+    const punto = await this.prisma.puntoControl.findUnique({
+      where: { id },
+      include: { actividad: { select: { id: true, nombre: true } } },
+    });
     if (!punto) throw new NotFoundException('Punto de control no encontrado');
 
     if (actor?.rol === 'SUPERVISOR' && punto.obraId !== actor.obraId) {
       throw new ForbiddenException('Este punto de control no pertenece a tu obra');
     }
 
+    let nueva: { id: number; nombre: string } | null = null;
     if (actividadId !== null) {
-      const actividad = await this.prisma.actividad.findUnique({
+      nueva = await this.prisma.actividad.findUnique({
         where: { id: actividadId },
+        select: { id: true, nombre: true },
       });
-      if (!actividad) throw new NotFoundException('Actividad no encontrada');
+      if (!nueva) throw new NotFoundException('Actividad no encontrada');
     }
 
-    const actualizado = await this.prisma.puntoControl.update({
-      where: { id },
-      data: { actividadId },
-      include: {
-        obra: { select: { id: true, nombre: true } },
-        actividad: { include: { requisitos: true } },
-      },
+    const hayCambio = (punto.actividad?.id ?? null) !== (nueva?.id ?? null);
+
+    const actualizado = await this.prisma.$transaction(async (tx) => {
+      const p = await tx.puntoControl.update({
+        where: { id },
+        data: { actividadId: nueva?.id ?? null },
+        include: {
+          obra: { select: { id: true, nombre: true } },
+          actividad: { include: { requisitos: true } },
+        },
+      });
+
+      if (hayCambio) {
+        await tx.cambioActividadPunto.create({
+          data: {
+            puntoControlId: id,
+            actividadAnteriorId: punto.actividad?.id ?? null,
+            actividadAnteriorNombre: punto.actividad?.nombre ?? null,
+            actividadNuevaId: nueva?.id ?? null,
+            actividadNuevaNombre: nueva?.nombre ?? null,
+            usuarioId: actor?.sub ?? null,
+          },
+        });
+      }
+      return p;
     });
+
     return this.resolverEstadoConexion(actualizado);
   }
 
@@ -236,32 +266,42 @@ export class PuntosControlService {
     });
     if (!punto) throw new NotFoundException('Punto no encontrado');
 
-    // Diccionario: Nombre en la BD -> Clase en YOLO
-    const MAPA_YOLO: Record<string, string> = {
-      casco: 'NO-Hardhat',
-      chaleco: 'NO-Safety Vest',
-    };
+    // El catálogo decide cómo se trata cada EPP (ya no hay diccionario fijo en el código)
+    const catalogo = await this.prisma.catalogoEpp.findMany();
+    const porNombre = new Map(catalogo.map((c) => [c.nombreEpp, c]));
+
+    // Sin actividad asignada, la cámara aplica el EPP básico de obra: nunca queda sin vigilancia
+    const origen = punto.actividad ? 'actividad' : 'base';
+    const requisitos: { nombreEpp: string; esRequerido: boolean }[] = punto.actividad
+      ? punto.actividad.requisitos
+      : EPP_BASE_OBRA.map((nombreEpp) => ({ nombreEpp, esRequerido: true }));
 
     const eppYolo: { nombreBD: string; claseYolo: string }[] = [];
     const eppManual: string[] = [];
 
-    if (punto.actividad && punto.actividad.requisitos) {
-      for (const req of punto.actividad.requisitos) {
-        if (req.esRequerido) {
-          if (req.esDetectableIA && MAPA_YOLO[req.nombreEpp]) {
-            eppYolo.push({
-              nombreBD: req.nombreEpp,
-              claseYolo: MAPA_YOLO[req.nombreEpp],
-            });
-          } else {
-            eppManual.push(req.nombreEpp);
-          }
-        }
+    for (const req of requisitos) {
+      if (!req.esRequerido) continue;
+      const item = porNombre.get(req.nombreEpp);
+
+      // PENDIENTE: no habilitado, el detector no lo evalúa ni lo trata como infracción
+      if (item?.modo === 'PENDIENTE') continue;
+
+      if (item?.modo === 'AUTOMATICO' && item.claseYolo) {
+        eppYolo.push({ nombreBD: req.nombreEpp, claseYolo: item.claseYolo });
+      } else {
+        // MANUAL, o un EPP que aún no está en el catálogo: revisión humana, nunca falsa infracción
+        eppManual.push(req.nombreEpp);
       }
     }
 
     return {
       id: punto.id,
+      origen, // 'actividad' | 'base'
+      actividad: punto.actividad
+        ? { id: punto.actividad.id, nombre: punto.actividad.nombre }
+        : null,
+      // Fuente de video definida en el panel; vacía = usa la que tenga el detector en su .env
+      camaraUrl: punto.camaraUrl?.trim() || null,
       eppYolo,
       eppManual,
     };

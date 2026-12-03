@@ -65,8 +65,8 @@ function Tarjeta({
 }) {
   return (
     <section className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}>
-      <header className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">
-        <div>
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-100 px-4 py-4 sm:gap-4 sm:px-6">
+        <div className="min-w-0">
           <h2 className="text-base font-bold text-gray-900">{titulo}</h2>
           {subtitulo && <p className="mt-0.5 text-xs text-gray-500">{subtitulo}</p>}
         </div>
@@ -179,7 +179,7 @@ export default function PanelPage() {
   });
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-[#f4f5f6] p-8 lg:p-12">
+    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-[#f4f5f6] p-4 sm:p-8 lg:p-12">
       {/* Encabezado */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -284,7 +284,7 @@ export default function PanelPage() {
 
           {/* Fila principal */}
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               <Tarjeta titulo="Infracciones por hora" subtitulo="Distribución de las observaciones de hoy">
                 <GraficoHoras infracciones={infraccionesHoy} />
               </Tarjeta>
@@ -307,13 +307,13 @@ export default function PanelPage() {
                       return (
                         <li
                           key={e.id}
-                          className="flex items-center gap-4 border-b border-gray-100 px-6 py-3.5 last:border-b-0 hover:bg-gray-50"
+                          className="flex flex-wrap items-center gap-3 border-b border-gray-100 px-4 py-3.5 last:border-b-0 hover:bg-gray-50 sm:flex-nowrap sm:gap-4 sm:px-6"
                         >
                           {inf && e.fotoUrl ? (
                             <img
                               src={`${API_URL}${e.fotoUrl}`}
                               alt="Evidencia"
-                              className="h-11 w-16 shrink-0 rounded-md border border-gray-200 object-cover"
+                              className="h-11 w-14 shrink-0 rounded-md border border-gray-200 object-cover sm:w-16"
                             />
                           ) : (
                             <div className="h-11 w-1 shrink-0 rounded-full" style={{ background: inf ? ROJO : VERDE }} />
@@ -324,18 +324,20 @@ export default function PanelPage() {
                             </p>
                             <p className="mt-0.5 truncate text-xs text-gray-500">{e.puntoControl.nombre}</p>
                           </div>
-                          <span className="font-mono text-xs text-gray-500">{hora(e.fechaHora)}</span>
-                          <span
-                            className="inline-flex w-[104px] items-center justify-center gap-1.5 rounded px-2 py-1 text-[10px] font-bold"
-                            style={
-                              inf
-                                ? { background: "#f8eeee", color: "#a04440" }
-                                : { background: "#edf3f0", color: "#496e5d" }
-                            }
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full" style={{ background: inf ? ROJO : VERDE }} />
-                            {inf ? "OBSERVACIÓN" : "CONFORME"}
-                          </span>
+                          <div className="ml-auto flex shrink-0 items-center gap-2">
+                            <span className="font-mono text-xs text-gray-500">{hora(e.fechaHora)}</span>
+                            <span
+                              className="inline-flex items-center justify-center gap-1.5 rounded px-2 py-1 text-[10px] font-bold sm:w-[104px]"
+                              style={
+                                inf
+                                  ? { background: "#f8eeee", color: "#a04440" }
+                                  : { background: "#edf3f0", color: "#496e5d" }
+                              }
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full" style={{ background: inf ? ROJO : VERDE }} />
+                              {inf ? "OBSERVACIÓN" : "CONFORME"}
+                            </span>
+                          </div>
                         </li>
                       );
                     })}
@@ -344,7 +346,7 @@ export default function PanelPage() {
               </Tarjeta>
             </div>
 
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               {/* Lo accionable */}
               <section
                 className="rounded-lg border bg-white p-6 shadow-sm"
@@ -399,13 +401,13 @@ export default function PanelPage() {
                       return (
                         <li
                           key={p.id}
-                          className="flex items-center justify-between gap-3 border-b border-gray-100 px-6 py-3 last:border-b-0"
+                          className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3 last:border-b-0 sm:flex-nowrap sm:gap-3 sm:px-6"
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
                             <span className={`h-2 w-2 shrink-0 rounded-full ${on ? "bg-emerald-500" : "bg-gray-300"}`} />
                             <span className="truncate text-sm font-medium text-gray-800">{p.nombre}</span>
                           </span>
-                          <span className="flex items-center gap-2 whitespace-nowrap text-xs">
+                          <span className="flex flex-wrap items-center justify-end gap-2 text-xs">
                             {puntoTieneInfraccion(p.id) && (
                               <span className="rounded px-1.5 py-0.5 font-semibold" style={{ background: "#f8eeee", color: "#a04440" }}>
                                 Infracción

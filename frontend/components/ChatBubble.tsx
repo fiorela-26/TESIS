@@ -1,136 +1,159 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { api, leerSesion } from "@/lib/api"; // Unifiqué los imports
+import { useEffect, useRef, useState } from "react";
+import { api, leerSesion } from "@/lib/api";
 
 interface Mensaje {
-    emisor: "COVI" | "USUARIO";
-    texto: string;
+  emisor: "COVI" | "USUARIO";
+  texto: string;
 }
 
-export default function ChatBubble() {
-    // 1. Verificamos el rol antes de renderizar
-    const sesion = leerSesion();
-    
-    // Si es trabajador, retornamos null (no se muestra Covi)
-    if (sesion?.usuario.rol === "TRABAJADOR") {
-        return null;
-    }
+interface Props {
+  /** Sube la burbuja para no tapar la barra inferior del trabajador */
+  elevado?: boolean;
+}
 
-    // 2. Estados (si pasó la validación de rol)
-    const [abierto, setAbierto] = useState(false);
-    const [mensaje, setMensaje] = useState("");
-    const [cargando, setCargando] = useState(false);
-    const [ojosCerrados, setOjosCerrados] = useState(false);
+export default function ChatBubble({ elevado = false }: Props) {
+  // Todos los hooks se llaman siempre; la sesión se lee en el navegador, no durante el render
+  const [listo, setListo] = useState(false);
+  const [abierto, setAbierto] = useState(false);
+  const [mensaje, setMensaje] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [ojosCerrados, setOjosCerrados] = useState(false);
+  const [historial, setHistorial] = useState<Mensaje[]>([
+    { emisor: "COVI", texto: "¡Hola! Soy Covi, tu búho guardián. ¿En qué te ayudo hoy?" },
+  ]);
+  const fin = useRef<HTMLDivElement>(null);
 
-    const [historial, setHistorial] = useState<Mensaje[]>([
-        { emisor: "COVI", texto: "¡Hola! Soy Covi, tu búho guardián. ¿Qué tarea vas a realizar hoy?" }
-    ]);
+  useEffect(() => {
+    setListo(!!leerSesion());
+  }, []);
 
-    // Efecto para el parpadeo
-    useEffect(() => {
-        const parpadear = () => {
-            setOjosCerrados(true);
-            setTimeout(() => setOjosCerrados(false), 200);
-        };
+  // Permite abrir a Covi desde cualquier pantalla: window.dispatchEvent(new Event("covi:abrir"))
+  useEffect(() => {
+    const abrir = () => setAbierto(true);
+    window.addEventListener("covi:abrir", abrir);
+    return () => window.removeEventListener("covi:abrir", abrir);
+  }, []);
 
-        const interval = setInterval(() => {
-            if (!abierto) parpadear();
-        }, Math.random() * 3000 + 3000);
-
-        return () => clearInterval(interval);
-    }, [abierto]);
-
-    const enviar = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!mensaje.trim()) return;
-
-        const nuevoHistorial: Mensaje[] = [...historial, { emisor: "USUARIO", texto: mensaje }];
-        setHistorial(nuevoHistorial);
-        setMensaje("");
-        setCargando(true);
-
-        try {
-            const res = await api<{ respuesta: string }>("/agente/preguntar", {
-                method: "POST",
-                body: JSON.stringify({ mensaje }),
-            });
-            setHistorial([...nuevoHistorial, { emisor: "COVI", texto: res.respuesta }]);
-        } catch (error) {
-            setHistorial([...nuevoHistorial, { emisor: "COVI", texto: "Ups, tuve un problema al pensar. ¿Puedes repetirme la pregunta?" }]);
-        } finally {
-            setCargando(false);
-        }
+  useEffect(() => {
+    if (abierto) return;
+    let cierre: ReturnType<typeof setTimeout>;
+    const id = setInterval(() => {
+      setOjosCerrados(true);
+      cierre = setTimeout(() => setOjosCerrados(false), 200);
+    }, 4500);
+    return () => {
+      clearInterval(id);
+      clearTimeout(cierre);
     };
+  }, [abierto]);
 
-    return (
-        <>
-            {/* VENTANA DE CHAT */}
-            {abierto && (
-                <div className="fixed bottom-24 right-6 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden z-50 animate-in slide-in-from-bottom-5">
-                    <div className="bg-[#252f3a] p-4 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-[#c97b32]">
-                                <img src="/coviAgente.png" alt="Covi" className="h-full w-full object-contain" />
-                            </div>
-                            <div>
-                                <h3 className="text-white font-bold text-sm">Covi</h3>
-                                <p className="text-[10px] text-gray-300">Tu búho guardián</p>
-                            </div>
-                        </div>
-                        <button onClick={() => setAbierto(false)} className="text-gray-400 hover:text-white">✕</button>
-                    </div>
+  useEffect(() => {
+    fin.current?.scrollIntoView({ behavior: "smooth" });
+  }, [historial, cargando, abierto]);
 
-                    <div className="flex-1 h-80 p-4 bg-[#f4f5f6] overflow-y-auto flex flex-col gap-3">
-                        {historial.map((msg, i) => (
-                            <div key={i} className={`flex ${msg.emisor === "USUARIO" ? "justify-end" : "justify-start"}`}>
-                                <div className={`max-w-[85%] p-3 rounded-xl text-sm ${msg.emisor === "USUARIO"
-                                    ? "bg-[#c97b32] text-white rounded-br-none"
-                                    : "bg-white text-gray-800 border border-gray-200 rounded-bl-none shadow-sm"
-                                    }`}>
-                                    {msg.texto}
-                                </div>
-                            </div>
-                        ))}
-                        {cargando && (
-                            <div className="flex justify-start">
-                                <div className="bg-white p-3 rounded-xl border border-gray-200 text-gray-500 text-sm">
-                                    Covi está observando...
-                                </div>
-                            </div>
-                        )}
-                    </div>
+  async function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    const texto = mensaje.trim();
+    if (!texto || cargando) return;
 
-                    <form onSubmit={enviar} className="p-3 bg-white border-t border-gray-100 flex gap-2">
-                        <input
-                            type="text" value={mensaje} onChange={(e) => setMensaje(e.target.value)}
-                            placeholder="Escribe tu duda aquí..."
-                            className="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#c97b32]"
-                        />
-                        <button type="submit" disabled={cargando} className="bg-[#252f3a] text-white px-4 rounded-lg text-sm font-semibold hover:bg-[#34414c] disabled:opacity-50">
-                            Enviar
-                        </button>
-                    </form>
-                </div>
-            )}
+    const nuevo: Mensaje[] = [...historial, { emisor: "USUARIO", texto }];
+    setHistorial(nuevo);
+    setMensaje("");
+    setCargando(true);
+    try {
+      const res = await api<{ respuesta: string }>("/agente/preguntar", {
+        method: "POST",
+        body: JSON.stringify({ mensaje: texto }),
+      });
+      setHistorial([...nuevo, { emisor: "COVI", texto: res.respuesta }]);
+    } catch {
+      setHistorial([...nuevo, { emisor: "COVI", texto: "Ups, tuve un problema al pensar. ¿Puedes repetirme la pregunta?" }]);
+    } finally {
+      setCargando(false);
+    }
+  }
 
-            {/* BURBUJA FLOTANTE (CON ANIMACIÓN Y PARPADEO) */}
-            <button
-                onClick={() => setAbierto(!abierto)}
-                className="fixed bottom-6 right-6 h-24 w-24 flex items-center justify-center z-50 hover:scale-110 transition-transform animate-float"
-            >
-                {abierto ? (
-                    <div className="h-16 w-16 bg-[#252f3a] rounded-full shadow-lg flex items-center justify-center">
-                        <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    </div>
-                ) : (
-                    <img
-                        src={ojosCerrados ? "/coviOjosCerrados.png" : "/coviAgente.png"}
-                        alt="Covi"
-                        className="h-full w-full object-contain drop-shadow-2xl"
-                    />
-                )}
+  if (!listo) return null;
+
+  const abajo = elevado ? "bottom-[calc(4.5rem+env(safe-area-inset-bottom))]" : "bottom-4 md:bottom-6";
+
+  return (
+    <>
+      {abierto && (
+        <div
+          className={`fixed inset-x-3 ${elevado ? "bottom-[calc(8rem+env(safe-area-inset-bottom))]" : "bottom-24"} z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:inset-x-auto sm:right-6 sm:w-96`}
+          role="dialog"
+          aria-label="Chat con Covi"
+        >
+          <div className="flex items-center justify-between bg-[#252f3a] p-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[#c97b32] bg-white">
+                <img src="/coviAgente.png" alt="Covi" className="h-full w-full object-contain" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white">Covi</h3>
+                <p className="text-[10px] text-gray-300">Tu búho guardián</p>
+              </div>
+            </div>
+            <button onClick={() => setAbierto(false)} aria-label="Cerrar chat" className="p-2 text-gray-400 hover:text-white">
+              ✕
             </button>
-        </>
-    );
+          </div>
+
+          <div className="flex min-h-[14rem] flex-1 flex-col gap-3 overflow-y-auto bg-[#f4f5f6] p-4">
+            {historial.map((m, i) => (
+              <div key={i} className={`flex ${m.emisor === "USUARIO" ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-xl p-3 text-sm ${
+                    m.emisor === "USUARIO"
+                      ? "rounded-br-none bg-[#c97b32] text-white"
+                      : "rounded-bl-none border border-gray-200 bg-white text-gray-800 shadow-sm"
+                  }`}
+                >
+                  {m.texto}
+                </div>
+              </div>
+            ))}
+            {cargando && (
+              <div className="flex justify-start">
+                <div className="rounded-xl border border-gray-200 bg-white p-3 text-sm text-gray-500">Covi está observando…</div>
+              </div>
+            )}
+            <div ref={fin} />
+          </div>
+
+          <form onSubmit={enviar} className="flex gap-2 border-t border-gray-100 bg-white p-3">
+            <input
+              type="text"
+              value={mensaje}
+              onChange={(e) => setMensaje(e.target.value)}
+              placeholder="Escribe tu duda aquí…"
+              className="h-11 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 text-base focus:border-[#c97b32] focus:outline-none sm:text-sm"
+            />
+            <button type="submit" disabled={cargando || !mensaje.trim()} className="h-11 rounded-lg bg-[#252f3a] px-4 text-sm font-semibold text-white hover:bg-[#34414c] disabled:opacity-50">
+              Enviar
+            </button>
+          </form>
+        </div>
+      )}
+
+      <button
+        onClick={() => setAbierto(!abierto)}
+        aria-label={abierto ? "Cerrar Covi" : "Abrir Covi"}
+        className={`fixed right-3 ${abajo} z-50 flex h-20 w-20 items-center justify-center transition-transform hover:scale-110 sm:right-6 ${abierto ? "" : "animate-float"}`}
+      >
+        {abierto ? (
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#252f3a] shadow-lg">
+            <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </div>
+        ) : (
+          <img src={ojosCerrados ? "/coviOjosCerrados.png" : "/coviAgente.png"} alt="" className="h-full w-full object-contain drop-shadow-2xl" />
+        )}
+      </button>
+    </>
+  );
 }

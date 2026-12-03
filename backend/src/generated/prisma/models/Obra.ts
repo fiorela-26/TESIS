@@ -28,16 +28,22 @@ export type AggregateObra = {
 
 export type ObraAvgAggregateOutputType = {
   id: number | null
+  latitud: number | null
+  longitud: number | null
 }
 
 export type ObraSumAggregateOutputType = {
   id: number | null
+  latitud: number | null
+  longitud: number | null
 }
 
 export type ObraMinAggregateOutputType = {
   id: number | null
   nombre: string | null
   direccion: string | null
+  latitud: number | null
+  longitud: number | null
   activa: boolean | null
   createdAt: Date | null
 }
@@ -46,6 +52,8 @@ export type ObraMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
   direccion: string | null
+  latitud: number | null
+  longitud: number | null
   activa: boolean | null
   createdAt: Date | null
 }
@@ -54,6 +62,8 @@ export type ObraCountAggregateOutputType = {
   id: number
   nombre: number
   direccion: number
+  latitud: number
+  longitud: number
   activa: number
   createdAt: number
   _all: number
@@ -62,16 +72,22 @@ export type ObraCountAggregateOutputType = {
 
 export type ObraAvgAggregateInputType = {
   id?: true
+  latitud?: true
+  longitud?: true
 }
 
 export type ObraSumAggregateInputType = {
   id?: true
+  latitud?: true
+  longitud?: true
 }
 
 export type ObraMinAggregateInputType = {
   id?: true
   nombre?: true
   direccion?: true
+  latitud?: true
+  longitud?: true
   activa?: true
   createdAt?: true
 }
@@ -80,6 +96,8 @@ export type ObraMaxAggregateInputType = {
   id?: true
   nombre?: true
   direccion?: true
+  latitud?: true
+  longitud?: true
   activa?: true
   createdAt?: true
 }
@@ -88,6 +106,8 @@ export type ObraCountAggregateInputType = {
   id?: true
   nombre?: true
   direccion?: true
+  latitud?: true
+  longitud?: true
   activa?: true
   createdAt?: true
   _all?: true
@@ -183,6 +203,8 @@ export type ObraGroupByOutputType = {
   id: number
   nombre: string
   direccion: string | null
+  latitud: number | null
+  longitud: number | null
   activa: boolean
   createdAt: Date
   _count: ObraCountAggregateOutputType | null
@@ -214,20 +236,28 @@ export type ObraWhereInput = {
   id?: Prisma.IntFilter<"Obra"> | number
   nombre?: Prisma.StringFilter<"Obra"> | string
   direccion?: Prisma.StringNullableFilter<"Obra"> | string | null
+  latitud?: Prisma.FloatNullableFilter<"Obra"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"Obra"> | number | null
   activa?: Prisma.BoolFilter<"Obra"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Obra"> | Date | string
   usuarios?: Prisma.UsuarioListRelationFilter
   puntosControl?: Prisma.PuntoControlListRelationFilter
+  reportes?: Prisma.ReporteCondicionListRelationFilter
+  charlas?: Prisma.CharlaListRelationFilter
 }
 
 export type ObraOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
   activa?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   usuarios?: Prisma.UsuarioOrderByRelationAggregateInput
   puntosControl?: Prisma.PuntoControlOrderByRelationAggregateInput
+  reportes?: Prisma.ReporteCondicionOrderByRelationAggregateInput
+  charlas?: Prisma.CharlaOrderByRelationAggregateInput
 }
 
 export type ObraWhereUniqueInput = Prisma.AtLeast<{
@@ -237,16 +267,22 @@ export type ObraWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ObraWhereInput | Prisma.ObraWhereInput[]
   nombre?: Prisma.StringFilter<"Obra"> | string
   direccion?: Prisma.StringNullableFilter<"Obra"> | string | null
+  latitud?: Prisma.FloatNullableFilter<"Obra"> | number | null
+  longitud?: Prisma.FloatNullableFilter<"Obra"> | number | null
   activa?: Prisma.BoolFilter<"Obra"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Obra"> | Date | string
   usuarios?: Prisma.UsuarioListRelationFilter
   puntosControl?: Prisma.PuntoControlListRelationFilter
+  reportes?: Prisma.ReporteCondicionListRelationFilter
+  charlas?: Prisma.CharlaListRelationFilter
 }, "id">
 
 export type ObraOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitud?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitud?: Prisma.SortOrderInput | Prisma.SortOrder
   activa?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ObraCountOrderByAggregateInput
@@ -263,6 +299,8 @@ export type ObraScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Obra"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"Obra"> | string
   direccion?: Prisma.StringNullableWithAggregatesFilter<"Obra"> | string | null
+  latitud?: Prisma.FloatNullableWithAggregatesFilter<"Obra"> | number | null
+  longitud?: Prisma.FloatNullableWithAggregatesFilter<"Obra"> | number | null
   activa?: Prisma.BoolWithAggregatesFilter<"Obra"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Obra"> | Date | string
 }
@@ -270,45 +308,63 @@ export type ObraScalarWhereWithAggregatesInput = {
 export type ObraCreateInput = {
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   usuarios?: Prisma.UsuarioCreateNestedManyWithoutObraInput
   puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaCreateNestedManyWithoutObraInput
 }
 
 export type ObraUncheckedCreateInput = {
   id?: number
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutObraInput
   puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaUncheckedCreateNestedManyWithoutObraInput
 }
 
 export type ObraUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUpdateManyWithoutObraNestedInput
   puntosControl?: Prisma.PuntoControlUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUpdateManyWithoutObraNestedInput
 }
 
 export type ObraUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutObraNestedInput
   puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUncheckedUpdateManyWithoutObraNestedInput
 }
 
 export type ObraCreateManyInput = {
   id?: number
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
 }
@@ -316,6 +372,8 @@ export type ObraCreateManyInput = {
 export type ObraUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +382,8 @@ export type ObraUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -332,18 +392,24 @@ export type ObraCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
   activa?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type ObraAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
 }
 
 export type ObraMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
   activa?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -352,12 +418,16 @@ export type ObraMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
   activa?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type ObraSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  latitud?: Prisma.SortOrder
+  longitud?: Prisma.SortOrder
 }
 
 export type ObraScalarRelationFilter = {
@@ -376,6 +446,14 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -424,21 +502,57 @@ export type ObraUpdateOneWithoutUsuariosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ObraUpdateToOneWithWhereWithoutUsuariosInput, Prisma.ObraUpdateWithoutUsuariosInput>, Prisma.ObraUncheckedUpdateWithoutUsuariosInput>
 }
 
+export type ObraCreateNestedOneWithoutReportesInput = {
+  create?: Prisma.XOR<Prisma.ObraCreateWithoutReportesInput, Prisma.ObraUncheckedCreateWithoutReportesInput>
+  connectOrCreate?: Prisma.ObraCreateOrConnectWithoutReportesInput
+  connect?: Prisma.ObraWhereUniqueInput
+}
+
+export type ObraUpdateOneRequiredWithoutReportesNestedInput = {
+  create?: Prisma.XOR<Prisma.ObraCreateWithoutReportesInput, Prisma.ObraUncheckedCreateWithoutReportesInput>
+  connectOrCreate?: Prisma.ObraCreateOrConnectWithoutReportesInput
+  upsert?: Prisma.ObraUpsertWithoutReportesInput
+  connect?: Prisma.ObraWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ObraUpdateToOneWithWhereWithoutReportesInput, Prisma.ObraUpdateWithoutReportesInput>, Prisma.ObraUncheckedUpdateWithoutReportesInput>
+}
+
+export type ObraCreateNestedOneWithoutCharlasInput = {
+  create?: Prisma.XOR<Prisma.ObraCreateWithoutCharlasInput, Prisma.ObraUncheckedCreateWithoutCharlasInput>
+  connectOrCreate?: Prisma.ObraCreateOrConnectWithoutCharlasInput
+  connect?: Prisma.ObraWhereUniqueInput
+}
+
+export type ObraUpdateOneRequiredWithoutCharlasNestedInput = {
+  create?: Prisma.XOR<Prisma.ObraCreateWithoutCharlasInput, Prisma.ObraUncheckedCreateWithoutCharlasInput>
+  connectOrCreate?: Prisma.ObraCreateOrConnectWithoutCharlasInput
+  upsert?: Prisma.ObraUpsertWithoutCharlasInput
+  connect?: Prisma.ObraWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ObraUpdateToOneWithWhereWithoutCharlasInput, Prisma.ObraUpdateWithoutCharlasInput>, Prisma.ObraUncheckedUpdateWithoutCharlasInput>
+}
+
 export type ObraCreateWithoutPuntosControlInput = {
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   usuarios?: Prisma.UsuarioCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaCreateNestedManyWithoutObraInput
 }
 
 export type ObraUncheckedCreateWithoutPuntosControlInput = {
   id?: number
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaUncheckedCreateNestedManyWithoutObraInput
 }
 
 export type ObraCreateOrConnectWithoutPuntosControlInput = {
@@ -460,35 +574,51 @@ export type ObraUpdateToOneWithWhereWithoutPuntosControlInput = {
 export type ObraUpdateWithoutPuntosControlInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUpdateManyWithoutObraNestedInput
 }
 
 export type ObraUncheckedUpdateWithoutPuntosControlInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUncheckedUpdateManyWithoutObraNestedInput
 }
 
 export type ObraCreateWithoutUsuariosInput = {
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaCreateNestedManyWithoutObraInput
 }
 
 export type ObraUncheckedCreateWithoutUsuariosInput = {
   id?: number
   nombre: string
   direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
   activa?: boolean
   createdAt?: Date | string
   puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaUncheckedCreateNestedManyWithoutObraInput
 }
 
 export type ObraCreateOrConnectWithoutUsuariosInput = {
@@ -510,18 +640,158 @@ export type ObraUpdateToOneWithWhereWithoutUsuariosInput = {
 export type ObraUpdateWithoutUsuariosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   puntosControl?: Prisma.PuntoControlUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUpdateManyWithoutObraNestedInput
 }
 
 export type ObraUncheckedUpdateWithoutUsuariosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUncheckedUpdateManyWithoutObraNestedInput
+}
+
+export type ObraCreateWithoutReportesInput = {
+  nombre: string
+  direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activa?: boolean
+  createdAt?: Date | string
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutObraInput
+  puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaCreateNestedManyWithoutObraInput
+}
+
+export type ObraUncheckedCreateWithoutReportesInput = {
+  id?: number
+  nombre: string
+  direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activa?: boolean
+  createdAt?: Date | string
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutObraInput
+  puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutObraInput
+  charlas?: Prisma.CharlaUncheckedCreateNestedManyWithoutObraInput
+}
+
+export type ObraCreateOrConnectWithoutReportesInput = {
+  where: Prisma.ObraWhereUniqueInput
+  create: Prisma.XOR<Prisma.ObraCreateWithoutReportesInput, Prisma.ObraUncheckedCreateWithoutReportesInput>
+}
+
+export type ObraUpsertWithoutReportesInput = {
+  update: Prisma.XOR<Prisma.ObraUpdateWithoutReportesInput, Prisma.ObraUncheckedUpdateWithoutReportesInput>
+  create: Prisma.XOR<Prisma.ObraCreateWithoutReportesInput, Prisma.ObraUncheckedCreateWithoutReportesInput>
+  where?: Prisma.ObraWhereInput
+}
+
+export type ObraUpdateToOneWithWhereWithoutReportesInput = {
+  where?: Prisma.ObraWhereInput
+  data: Prisma.XOR<Prisma.ObraUpdateWithoutReportesInput, Prisma.ObraUncheckedUpdateWithoutReportesInput>
+}
+
+export type ObraUpdateWithoutReportesInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUpdateManyWithoutObraNestedInput
+  puntosControl?: Prisma.PuntoControlUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUpdateManyWithoutObraNestedInput
+}
+
+export type ObraUncheckedUpdateWithoutReportesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutObraNestedInput
+  puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutObraNestedInput
+  charlas?: Prisma.CharlaUncheckedUpdateManyWithoutObraNestedInput
+}
+
+export type ObraCreateWithoutCharlasInput = {
+  nombre: string
+  direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activa?: boolean
+  createdAt?: Date | string
+  usuarios?: Prisma.UsuarioCreateNestedManyWithoutObraInput
+  puntosControl?: Prisma.PuntoControlCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionCreateNestedManyWithoutObraInput
+}
+
+export type ObraUncheckedCreateWithoutCharlasInput = {
+  id?: number
+  nombre: string
+  direccion?: string | null
+  latitud?: number | null
+  longitud?: number | null
+  activa?: boolean
+  createdAt?: Date | string
+  usuarios?: Prisma.UsuarioUncheckedCreateNestedManyWithoutObraInput
+  puntosControl?: Prisma.PuntoControlUncheckedCreateNestedManyWithoutObraInput
+  reportes?: Prisma.ReporteCondicionUncheckedCreateNestedManyWithoutObraInput
+}
+
+export type ObraCreateOrConnectWithoutCharlasInput = {
+  where: Prisma.ObraWhereUniqueInput
+  create: Prisma.XOR<Prisma.ObraCreateWithoutCharlasInput, Prisma.ObraUncheckedCreateWithoutCharlasInput>
+}
+
+export type ObraUpsertWithoutCharlasInput = {
+  update: Prisma.XOR<Prisma.ObraUpdateWithoutCharlasInput, Prisma.ObraUncheckedUpdateWithoutCharlasInput>
+  create: Prisma.XOR<Prisma.ObraCreateWithoutCharlasInput, Prisma.ObraUncheckedCreateWithoutCharlasInput>
+  where?: Prisma.ObraWhereInput
+}
+
+export type ObraUpdateToOneWithWhereWithoutCharlasInput = {
+  where?: Prisma.ObraWhereInput
+  data: Prisma.XOR<Prisma.ObraUpdateWithoutCharlasInput, Prisma.ObraUncheckedUpdateWithoutCharlasInput>
+}
+
+export type ObraUpdateWithoutCharlasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUpdateManyWithoutObraNestedInput
+  puntosControl?: Prisma.PuntoControlUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUpdateManyWithoutObraNestedInput
+}
+
+export type ObraUncheckedUpdateWithoutCharlasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitud?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  activa?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuarios?: Prisma.UsuarioUncheckedUpdateManyWithoutObraNestedInput
+  puntosControl?: Prisma.PuntoControlUncheckedUpdateManyWithoutObraNestedInput
+  reportes?: Prisma.ReporteCondicionUncheckedUpdateManyWithoutObraNestedInput
 }
 
 
@@ -532,11 +802,15 @@ export type ObraUncheckedUpdateWithoutUsuariosInput = {
 export type ObraCountOutputType = {
   usuarios: number
   puntosControl: number
+  reportes: number
+  charlas: number
 }
 
 export type ObraCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuarios?: boolean | ObraCountOutputTypeCountUsuariosArgs
   puntosControl?: boolean | ObraCountOutputTypeCountPuntosControlArgs
+  reportes?: boolean | ObraCountOutputTypeCountReportesArgs
+  charlas?: boolean | ObraCountOutputTypeCountCharlasArgs
 }
 
 /**
@@ -563,15 +837,33 @@ export type ObraCountOutputTypeCountPuntosControlArgs<ExtArgs extends runtime.Ty
   where?: Prisma.PuntoControlWhereInput
 }
 
+/**
+ * ObraCountOutputType without action
+ */
+export type ObraCountOutputTypeCountReportesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReporteCondicionWhereInput
+}
+
+/**
+ * ObraCountOutputType without action
+ */
+export type ObraCountOutputTypeCountCharlasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CharlaWhereInput
+}
+
 
 export type ObraSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
   direccion?: boolean
+  latitud?: boolean
+  longitud?: boolean
   activa?: boolean
   createdAt?: boolean
   usuarios?: boolean | Prisma.Obra$usuariosArgs<ExtArgs>
   puntosControl?: boolean | Prisma.Obra$puntosControlArgs<ExtArgs>
+  reportes?: boolean | Prisma.Obra$reportesArgs<ExtArgs>
+  charlas?: boolean | Prisma.Obra$charlasArgs<ExtArgs>
   _count?: boolean | Prisma.ObraCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["obra"]>
 
@@ -579,6 +871,8 @@ export type ObraSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   nombre?: boolean
   direccion?: boolean
+  latitud?: boolean
+  longitud?: boolean
   activa?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["obra"]>
@@ -587,6 +881,8 @@ export type ObraSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   nombre?: boolean
   direccion?: boolean
+  latitud?: boolean
+  longitud?: boolean
   activa?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["obra"]>
@@ -595,14 +891,18 @@ export type ObraSelectScalar = {
   id?: boolean
   nombre?: boolean
   direccion?: boolean
+  latitud?: boolean
+  longitud?: boolean
   activa?: boolean
   createdAt?: boolean
 }
 
-export type ObraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "direccion" | "activa" | "createdAt", ExtArgs["result"]["obra"]>
+export type ObraOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "direccion" | "latitud" | "longitud" | "activa" | "createdAt", ExtArgs["result"]["obra"]>
 export type ObraInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuarios?: boolean | Prisma.Obra$usuariosArgs<ExtArgs>
   puntosControl?: boolean | Prisma.Obra$puntosControlArgs<ExtArgs>
+  reportes?: boolean | Prisma.Obra$reportesArgs<ExtArgs>
+  charlas?: boolean | Prisma.Obra$charlasArgs<ExtArgs>
   _count?: boolean | Prisma.ObraCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ObraIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -613,11 +913,15 @@ export type $ObraPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
     puntosControl: Prisma.$PuntoControlPayload<ExtArgs>[]
+    reportes: Prisma.$ReporteCondicionPayload<ExtArgs>[]
+    charlas: Prisma.$CharlaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nombre: string
     direccion: string | null
+    latitud: number | null
+    longitud: number | null
     activa: boolean
     createdAt: Date
   }, ExtArgs["result"]["obra"]>
@@ -1016,6 +1320,8 @@ export interface Prisma__ObraClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   usuarios<T extends Prisma.Obra$usuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Obra$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   puntosControl<T extends Prisma.Obra$puntosControlArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Obra$puntosControlArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PuntoControlPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportes<T extends Prisma.Obra$reportesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Obra$reportesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReporteCondicionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  charlas<T extends Prisma.Obra$charlasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Obra$charlasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharlaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1048,6 +1354,8 @@ export interface ObraFieldRefs {
   readonly id: Prisma.FieldRef<"Obra", 'Int'>
   readonly nombre: Prisma.FieldRef<"Obra", 'String'>
   readonly direccion: Prisma.FieldRef<"Obra", 'String'>
+  readonly latitud: Prisma.FieldRef<"Obra", 'Float'>
+  readonly longitud: Prisma.FieldRef<"Obra", 'Float'>
   readonly activa: Prisma.FieldRef<"Obra", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Obra", 'DateTime'>
 }
@@ -1488,6 +1796,54 @@ export type Obra$puntosControlArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.PuntoControlScalarFieldEnum | Prisma.PuntoControlScalarFieldEnum[]
+}
+
+/**
+ * Obra.reportes
+ */
+export type Obra$reportesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReporteCondicion
+   */
+  select?: Prisma.ReporteCondicionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReporteCondicion
+   */
+  omit?: Prisma.ReporteCondicionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReporteCondicionInclude<ExtArgs> | null
+  where?: Prisma.ReporteCondicionWhereInput
+  orderBy?: Prisma.ReporteCondicionOrderByWithRelationInput | Prisma.ReporteCondicionOrderByWithRelationInput[]
+  cursor?: Prisma.ReporteCondicionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReporteCondicionScalarFieldEnum | Prisma.ReporteCondicionScalarFieldEnum[]
+}
+
+/**
+ * Obra.charlas
+ */
+export type Obra$charlasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Charla
+   */
+  select?: Prisma.CharlaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Charla
+   */
+  omit?: Prisma.CharlaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CharlaInclude<ExtArgs> | null
+  where?: Prisma.CharlaWhereInput
+  orderBy?: Prisma.CharlaOrderByWithRelationInput | Prisma.CharlaOrderByWithRelationInput[]
+  cursor?: Prisma.CharlaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CharlaScalarFieldEnum | Prisma.CharlaScalarFieldEnum[]
 }
 
 /**

@@ -6,7 +6,6 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
 // =====================
 // ENUMS
 // =====================
@@ -48,6 +47,19 @@ enum EstadoDetector {
   DESCONOCIDO
 }
 
+// Cómo trata el sistema a cada EPP del catálogo
+enum ModoEpp {
+  AUTOMATICO // YOLO lo reconoce y lo evalúa
+  MANUAL     // es requisito, pero lo revisa una persona
+  PENDIENTE  // está en el catálogo, aún no habilitado para actividades
+}
+
+enum EstadoReporte {
+  ABIERTO
+  EN_REVISION
+  CERRADO
+}
+
 // =====================
 // MODELOS
 // =====================
@@ -56,10 +68,14 @@ model Obra {
   id             Int             @id @default(autoincrement())
   nombre         String
   direccion      String?
+  latitud        Float?
+  longitud       Float?
   activa         Boolean         @default(true)
   createdAt      DateTime        @default(now())
   usuarios       Usuario[]
   puntosControl  PuntoControl[]
+  reportes       ReporteCondicion[]
+  charlas        Charla[]
 
   @@map("obras")
 }
@@ -101,6 +117,11 @@ model Usuario {
   papeletasAprobadas   Papeleta[]  @relation("AprobadorPapeleta")
   createdAt            DateTime    @default(now())
   eventosAtendidos     EventoEpp[] @relation("EventoAtendido")
+  papeletasAsignadas   Papeleta[]  @relation("AsignadorPapeleta")
+  reportesHechos       ReporteCondicion[] @relation("ReportanteCondicion")
+  reportesAtendidos    ReporteCondicion[] @relation("AtendedorReporte")
+  charlasCreadas       Charla[]    @relation("CreadorCharla")
+  confirmaciones       ConfirmacionCharla[] @relation("ConfirmacionUsuario")
 
   @@index([obraId])
   @@map("usuarios")
@@ -141,9 +162,16 @@ model Papeleta {
   fechaSalida          DateTime?
   fechaRetorno         DateTime?
   minutosEnCampo       Int?
+  latitud              Float?
+  longitud             Float?
+  actividadId          Int?
+  actividad            Actividad?      @relation(fields: [actividadId], references: [id])
+  asignadaPorId        Int?
+  asignadaPor          Usuario?        @relation("AsignadorPapeleta", fields: [asignadaPorId], references: [id])
 
   @@index([trabajadorId])
   @@index([estado])
+  @@index([actividadId])
   @@map("papeletas")
 }
 
@@ -155,6 +183,7 @@ model Actividad {
   descripcion    String?
   requisitos     RequisitoEPP[]
   puntosControl  PuntoControl[]
+  papeletas      Papeleta[]
   puntoControlId Int?
   trabajadorId   Int?
 
@@ -171,4 +200,82 @@ model RequisitoEPP {
 
   @@unique([actividadId, nombreEpp])
   @@map("requisitos_epp")
+}
+
+// --- PANEL DEL TRABAJADOR: REPORTES Y CHARLAS ---
+
+model ReporteCondicion {
+  id                   Int           @id @default(autoincrement())
+  obraId               Int
+  obra                 Obra          @relation(fields: [obraId], references: [id])
+  reportanteId         Int
+  reportante           Usuario       @relation("ReportanteCondicion", fields: [reportanteId], references: [id])
+  descripcion          String
+  lugar                String?
+  latitud              Float?
+  longitud             Float?
+  fotoUrl              String?
+  estado               EstadoReporte @default(ABIERTO)
+  comentarioRespuesta  String?
+  atendidoPorId        Int?
+  atendidoPor          Usuario?      @relation("AtendedorReporte", fields: [atendidoPorId], references: [id])
+  atendidoEn           DateTime?
+  createdAt            DateTime      @default(now())
+
+  @@index([obraId, estado])
+  @@index([reportanteId])
+  @@map("reportes_condicion")
+}
+
+model Charla {
+  id              Int                  @id @default(autoincrement())
+  obraId          Int
+  obra            Obra                 @relation(fields: [obraId], references: [id])
+  tema            String
+  contenido       String
+  creadaPorId     Int
+  creadaPor       Usuario              @relation("CreadorCharla", fields: [creadaPorId], references: [id])
+  fecha           DateTime             @default(now())
+  confirmaciones  ConfirmacionCharla[]
+
+  @@index([obraId, fecha])
+  @@map("charlas")
+}
+
+model ConfirmacionCharla {
+  id            Int      @id @default(autoincrement())
+  charlaId      Int
+  charla        Charla   @relation(fields: [charlaId], references: [id], onDelete: Cascade)
+  usuarioId     Int
+  usuario       Usuario  @relation("ConfirmacionUsuario", fields: [usuarioId], references: [id])
+  confirmadaEn  DateTime @default(now())
+
+  @@unique([charlaId, usuarioId])
+  @@map("confirmaciones_charla")
+}
+
+// Catálogo central de EPP: agregar un EPP nuevo es insertar una fila, no tocar código
+model CatalogoEpp {
+  id        Int     @id @default(autoincrement())
+  nombreEpp String  @unique // clave que usan los requisitos: "casco", "chaleco", "lentes"
+  etiqueta  String  // texto para mostrar: "Casco", "Chaleco reflectivo"
+  modo      ModoEpp @default(PENDIENTE)
+  claseYolo String? // solo si modo = AUTOMATICO: clase de infracción del modelo, p. ej. "NO-Hardhat"
+  orden     Int     @default(0)
+
+  @@map("catalogo_epp")
+}
+// Historial: quién cambió la actividad de un punto de control y cuándo
+model CambioActividadPunto {
+  id                      Int      @id @default(autoincrement())
+  puntoControlId          Int
+  actividadAnteriorId     Int?
+  actividadAnteriorNombre String?
+  actividadNuevaId        Int?
+  actividadNuevaNombre    String?
+  usuarioId               Int?
+  fecha                   DateTime @default(now())
+
+  @@index([puntoControlId, fecha])
+  @@map("cambios_actividad_punto")
 }

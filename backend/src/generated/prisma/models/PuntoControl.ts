@@ -636,14 +636,6 @@ export type PuntoControlUncheckedUpdateManyWithoutObraNestedInput = {
   deleteMany?: Prisma.PuntoControlScalarWhereInput | Prisma.PuntoControlScalarWhereInput[]
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumEstadoCamaraFieldUpdateOperationsInput = {
   set?: $Enums.EstadoCamara
 }

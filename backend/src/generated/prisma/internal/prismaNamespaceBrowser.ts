@@ -57,7 +57,12 @@ export const ModelName = {
   EventoEpp: 'EventoEpp',
   Papeleta: 'Papeleta',
   Actividad: 'Actividad',
-  RequisitoEPP: 'RequisitoEPP'
+  RequisitoEPP: 'RequisitoEPP',
+  ReporteCondicion: 'ReporteCondicion',
+  Charla: 'Charla',
+  ConfirmacionCharla: 'ConfirmacionCharla',
+  CatalogoEpp: 'CatalogoEpp',
+  CambioActividadPunto: 'CambioActividadPunto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -80,6 +85,8 @@ export const ObraScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   direccion: 'direccion',
+  latitud: 'latitud',
+  longitud: 'longitud',
   activa: 'activa',
   createdAt: 'createdAt'
 } as const
@@ -150,7 +157,11 @@ export const PapeletaScalarFieldEnum = {
   fechaSolicitud: 'fechaSolicitud',
   fechaSalida: 'fechaSalida',
   fechaRetorno: 'fechaRetorno',
-  minutosEnCampo: 'minutosEnCampo'
+  minutosEnCampo: 'minutosEnCampo',
+  latitud: 'latitud',
+  longitud: 'longitud',
+  actividadId: 'actividadId',
+  asignadaPorId: 'asignadaPorId'
 } as const
 
 export type PapeletaScalarFieldEnum = (typeof PapeletaScalarFieldEnum)[keyof typeof PapeletaScalarFieldEnum]
@@ -176,6 +187,73 @@ export const RequisitoEPPScalarFieldEnum = {
 } as const
 
 export type RequisitoEPPScalarFieldEnum = (typeof RequisitoEPPScalarFieldEnum)[keyof typeof RequisitoEPPScalarFieldEnum]
+
+
+export const ReporteCondicionScalarFieldEnum = {
+  id: 'id',
+  obraId: 'obraId',
+  reportanteId: 'reportanteId',
+  descripcion: 'descripcion',
+  lugar: 'lugar',
+  latitud: 'latitud',
+  longitud: 'longitud',
+  fotoUrl: 'fotoUrl',
+  estado: 'estado',
+  comentarioRespuesta: 'comentarioRespuesta',
+  atendidoPorId: 'atendidoPorId',
+  atendidoEn: 'atendidoEn',
+  createdAt: 'createdAt'
+} as const
+
+export type ReporteCondicionScalarFieldEnum = (typeof ReporteCondicionScalarFieldEnum)[keyof typeof ReporteCondicionScalarFieldEnum]
+
+
+export const CharlaScalarFieldEnum = {
+  id: 'id',
+  obraId: 'obraId',
+  tema: 'tema',
+  contenido: 'contenido',
+  creadaPorId: 'creadaPorId',
+  fecha: 'fecha'
+} as const
+
+export type CharlaScalarFieldEnum = (typeof CharlaScalarFieldEnum)[keyof typeof CharlaScalarFieldEnum]
+
+
+export const ConfirmacionCharlaScalarFieldEnum = {
+  id: 'id',
+  charlaId: 'charlaId',
+  usuarioId: 'usuarioId',
+  confirmadaEn: 'confirmadaEn'
+} as const
+
+export type ConfirmacionCharlaScalarFieldEnum = (typeof ConfirmacionCharlaScalarFieldEnum)[keyof typeof ConfirmacionCharlaScalarFieldEnum]
+
+
+export const CatalogoEppScalarFieldEnum = {
+  id: 'id',
+  nombreEpp: 'nombreEpp',
+  etiqueta: 'etiqueta',
+  modo: 'modo',
+  claseYolo: 'claseYolo',
+  orden: 'orden'
+} as const
+
+export type CatalogoEppScalarFieldEnum = (typeof CatalogoEppScalarFieldEnum)[keyof typeof CatalogoEppScalarFieldEnum]
+
+
+export const CambioActividadPuntoScalarFieldEnum = {
+  id: 'id',
+  puntoControlId: 'puntoControlId',
+  actividadAnteriorId: 'actividadAnteriorId',
+  actividadAnteriorNombre: 'actividadAnteriorNombre',
+  actividadNuevaId: 'actividadNuevaId',
+  actividadNuevaNombre: 'actividadNuevaNombre',
+  usuarioId: 'usuarioId',
+  fecha: 'fecha'
+} as const
+
+export type CambioActividadPuntoScalarFieldEnum = (typeof CambioActividadPuntoScalarFieldEnum)[keyof typeof CambioActividadPuntoScalarFieldEnum]
 
 
 export const SortOrder = {
