@@ -244,6 +244,23 @@ export class PuntosControlService {
     return this.resolverEstadoConexion(punto);
   }
 
+  async toggleActivo(id: number, actor?: UsuarioAuth) {
+    const existe = await this.prisma.puntoControl.findUnique({
+      where: { id },
+    });
+    if (!existe) throw new NotFoundException('Punto de control no encontrado');
+
+    if (actor?.rol === 'SUPERVISOR' && existe.obraId !== actor.obraId) {
+      throw new ForbiddenException('Este punto de control no pertenece a tu obra');
+    }
+
+    const actualizado = await this.prisma.puntoControl.update({
+      where: { id },
+      data: { activo: !existe.activo },
+    });
+    return this.resolverEstadoConexion(actualizado);
+  }
+
   async actualizarLatido(id: number) {
     const punto = await this.prisma.puntoControl.findUnique({ where: { id } });
     if (!punto) throw new NotFoundException('Punto no encontrado');

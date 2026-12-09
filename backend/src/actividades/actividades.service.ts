@@ -102,19 +102,33 @@ export class ActividadesService {
     return this.conModo(actividad, await this.cargarModos());
   }
 
+  /* El trabajador responsable recibe las papeletas automáticas de EPP de esta actividad */
+  private async validarTrabajador(id?: number | null) {
+    if (id === undefined || id === null) return null;
+    const trabajadorId = Number(id);
+    const usuario = await this.prisma.usuario.findUnique({ where: { id: trabajadorId } });
+    if (!usuario || usuario.rol !== 'TRABAJADOR') {
+      throw new BadRequestException('El responsable debe ser un trabajador existente');
+    }
+    return trabajadorId;
+  }
+
   async crear(data: {
     nombre: string;
     descripcion?: string;
+    trabajadorId?: number | null;
     requisitos?: { nombreEpp: string; esRequerido?: boolean }[];
   }) {
     const nombre = data.nombre?.trim();
     if (!nombre) throw new BadRequestException('El nombre es obligatorio');
     const requisitos = await this.prepararRequisitos(data.requisitos);
+    const trabajadorId = await this.validarTrabajador(data.trabajadorId);
     try {
       return await this.prisma.actividad.create({
         data: {
           nombre,
           descripcion: data.descripcion?.trim() || null,
+          trabajadorId,
           requisitos: { create: requisitos },
         },
         include: { requisitos: true },
@@ -135,7 +149,7 @@ export class ActividadesService {
     }
     if (data.descripcion !== undefined) cambios.descripcion = data.descripcion?.trim() || null;
     if (data.puntoControlId !== undefined) cambios.puntoControlId = data.puntoControlId;
-    if (data.trabajadorId !== undefined) cambios.trabajadorId = data.trabajadorId;
+    if (data.trabajadorId !== undefined) cambios.trabajadorId = await this.validarTrabajador(data.trabajadorId);
 
     try {
       return await this.prisma.actividad.update({ where: { id }, data: cambios });

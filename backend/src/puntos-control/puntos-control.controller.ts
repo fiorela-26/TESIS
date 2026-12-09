@@ -89,4 +89,13 @@ export class PuntosControlController {
   ) {
     return this.puntos.actualizar(id, body, req.user);
   }
+
+  @Patch(':id/toggle-activo')
+  @Roles('SUPERADMIN', 'SUPERVISOR')
+  toggleActivo(
+    @Param('id', ParseIntPipe) id: number,
+    @Req() req: { user: UsuarioAuth },
+  ) {
+    return this.puntos.toggleActivo(id, req.user);
+  }
 }

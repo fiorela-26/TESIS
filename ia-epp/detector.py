@@ -16,12 +16,15 @@ from ultralytics import YOLO
 load_dotenv()
 
 API_URL = os.getenv("API_URL", "http://localhost:3000")
-API_KEY = os.getenv("API_KEY", "")
-PUNTO_CONTROL_ID = int(os.getenv("PUNTO_CONTROL_ID", "1"))
+API_KEY = os.getenv("API_KEY") or os.getenv("IA_API_KEY", "")
+# Si PUNTO_CONTROL_ID está definido, el detector queda fijo a ese punto (modo manual).
+# Si NO está definido, sigue automáticamente el punto que esté ACTIVO en el panel.
+PUNTO_FIJO = os.getenv("PUNTO_CONTROL_ID", "").strip()
 FUENTE = os.getenv("FUENTE_VIDEO", "0")
 CONFIANZA = float(os.getenv("CONFIANZA", "0.5"))
 PUERTO = int(os.getenv("PUERTO_IA", "8001"))
 MOSTRAR_VENTANA = os.getenv("MOSTRAR_VENTANA", "0") == "1"
+INTERVALO_CONFIG_S = float(os.getenv("INTERVALO_CONFIG_S", "2.0"))
 
 # ---- Control de registros: un evento por visita ----
 VENTANA_S = float(os.getenv("VENTANA_S", "2.5"))
@@ -38,7 +41,8 @@ GRIS = (150, 150, 150)
 AMBAR = (30, 160, 235)
 FUENTE_TXT = cv2.FONT_HERSHEY_SIMPLEX
 
-model = YOLO(os.getenv("MODELO_PATH", "best.pt"))
+MODELO_PATH = os.getenv("MODELO_PATH", "best_v2.pt")
+model = YOLO(MODELO_PATH)
 app = FastAPI(title="SystemSafety IA - Detector")
 
 app.add_middleware(
@@ -47,16 +51,33 @@ app.add_middleware(
     allow_methods=["*"],
 )
 
-# Solo se usa si esa clase existe en model.names; si no, el EPP se evalua como antes.
-PRESENCIA = {
-    "NO-Hardhat": "Hardhat",
-    "NO-Safety Vest": "Safety Vest",
-    "no_helmet": "helmet",
-    "no_vest": "vest",
-    "no_goggle": "goggles",
-    "no_gloves": "gloves",
-    "no_boots": "boots",
+# Mapeo en minúsculas para que no falle si el modelo usa mayúsculas, guiones o singular/plural
+EPP_MODELO = {
+    "helmet":         ("casco",   "presente"),
+    "no_helmet":      ("casco",   "ausente"),
+    "no-helmet":      ("casco",   "ausente"),
+    "hardhat":        ("casco",   "presente"),
+    "no-hardhat":     ("casco",   "ausente"),
+    "no_hardhat":     ("casco",   "ausente"),
+    "vest":           ("chaleco", "presente"),
+    "no_vest":        ("chaleco", "ausente"),
+    "no-vest":        ("chaleco", "ausente"),
+    "safety vest":    ("chaleco", "presente"),
+    "no-safety vest": ("chaleco", "ausente"),
+    "gloves":         ("guantes", "presente"),
+    "no_gloves":      ("guantes", "ausente"),
+    "no-gloves":      ("guantes", "ausente"),
+    "boots":          ("botas",   "presente"),
+    "no_boots":       ("botas",   "ausente"),
+    "no-boots":       ("botas",   "ausente"),
+    "goggles":        ("lentes",  "presente"),
+    "no_goggle":      ("lentes",  "ausente"),
+    "no_goggles":     ("lentes",  "ausente"),
+    "no-goggle":      ("lentes",  "ausente"),
+    "no-goggles":     ("lentes",  "ausente"),
 }
+# Clases del modelo que NO son EPP (se ignoran para evaluación de EPP)
+CLASES_IGNORE = {"person", "forklift"}
 
 lock = threading.Lock()
 detener = threading.Event()
@@ -73,7 +94,15 @@ configuracion_actual = {
     "camara_url": "",   # fuente de video definida en el panel ("" = usar FUENTE_VIDEO del .env)
 }
 
+# Punto de control que se está vigilando ahora (lo decide el panel; ver elegir_punto)
+punto_actual = {
+    "id": int(PUNTO_FIJO) if PUNTO_FIJO else None,
+    "nombre": None,
+}
+
 estado_actual = {
+    "puntoControlId": None,
+    "puntoControlNombre": None,
     "detecciones": [],
     "faltantes": [],
     "personas": 0,
@@ -108,28 +137,34 @@ def nombre_manual(m):
 # ----------------------------------------------------------------------
 # Envío al backend
 # ----------------------------------------------------------------------
-def enviar_evento(faltantes, foto_url):
+def enviar_evento(faltantes, foto_url, punto_id):
     payload = {
-        "puntoControlId": PUNTO_CONTROL_ID,
+        "puntoControlId": punto_id,
         "eppFaltantes": faltantes,
     }
 
     if foto_url:
         payload["fotoUrl"] = foto_url
 
-    try:
-        r = requests.post(
-            f"{API_URL}/eventos-epp",
-            json=payload,
-            headers={"x-api-key": API_KEY},
-            timeout=5,
-        )
-
-        tipo = "INFRACCION" if faltantes else "CONFORME"
-        print(f"Evento {tipo} {faltantes} -> {r.status_code}")
-
-    except Exception as e:
-        print("No se pudo enviar el evento:", e)
+    # Reintento simple si el backend no responde (evita perder eventos por caídas breves)
+    intentos = 3
+    for intento in range(1, intentos + 1):
+        try:
+            r = requests.post(
+                f"{API_URL}/eventos-epp",
+                json=payload,
+                headers={"x-api-key": API_KEY},
+                timeout=5,
+            )
+            tipo = "INFRACCION" if faltantes else "CONFORME"
+            print(f"Evento {tipo} {faltantes} -> {r.status_code}")
+            return
+        except Exception as e:
+            print(f"No se pudo enviar el evento (intento {intento}/{intentos}):", e)
+            if intento < intentos:
+                time.sleep(2)
+            else:
+                print("Evento perdido tras agotar reintentos.")
 
 
 def subir_foto(imagen):
@@ -138,44 +173,68 @@ def subir_foto(imagen):
     if not ok:
         return None
 
-    try:
-        r = requests.post(
-            f"{API_URL}/eventos-epp/foto",
-            files={
-                "foto": ("evento.jpg", buf.tobytes(), "image/jpeg")
-            },
-            headers={"x-api-key": API_KEY},
-            timeout=10,
-        )
+    intentos = 3
+    for intento in range(1, intentos + 1):
+        try:
+            r = requests.post(
+                f"{API_URL}/eventos-epp/foto",
+                files={
+                    "foto": ("evento.jpg", buf.tobytes(), "image/jpeg")
+                },
+                headers={"x-api-key": API_KEY},
+                timeout=10,
+            )
 
-        r.raise_for_status()
-        return r.json().get("fotoUrl")
+            r.raise_for_status()
+            return r.json().get("fotoUrl")
 
-    except requests.RequestException as e:
-        print("No se pudo subir la foto:", e)
-        return None
-
-
-def enviar_latido():
-    try:
-        requests.post(
-            f"{API_URL}/puntos-control/{PUNTO_CONTROL_ID}/heartbeat",
-            headers={"x-api-key": API_KEY},
-            timeout=3,
-        )
-    except Exception:
-        pass
+        except requests.RequestException as e:
+            print(f"No se pudo subir la foto (intento {intento}/{intentos}):", e)
+            if intento < intentos:
+                time.sleep(2)
+            else:
+                return None
 
 
-def reportar(imagen, faltantes):
+def enviar_latido(punto_id):
+    intentos = 3
+    for intento in range(1, intentos + 1):
+        try:
+            requests.post(
+                f"{API_URL}/puntos-control/{punto_id}/heartbeat",
+                headers={"x-api-key": API_KEY},
+                timeout=3,
+            )
+            return
+        except Exception:
+            if intento < intentos:
+                time.sleep(1)
+            else:
+                pass
+
+
+def reportar(imagen, faltantes, punto_id):
     # Solo las infracciones llevan foto de evidencia
     foto_url = subir_foto(imagen) if faltantes else None
-    enviar_evento(faltantes, foto_url)
+    enviar_evento(faltantes, foto_url, punto_id)
+
+
+def fuente_valida(fuente):
+    """True si parece una fuente real: indice de webcam, URL de camara o archivo de video."""
+    f = str(fuente).strip()
+    if not f:
+        return False
+    return (
+        f.isdigit()
+        or f.lower().startswith(("rtsp://", "rtmp://", "http://", "https://"))
+        or os.path.isfile(f)
+    )
 
 
 def abrir_fuente(fuente=None):
-    fuente = FUENTE if fuente is None else fuente
+    fuente = str(FUENTE if fuente is None else fuente)
 
+    # Si es dígito -> webcam local; si es URL (rtsp://, http://, etc.) -> cámara IP / seguridad
     if fuente.isdigit():
         indice = int(fuente)
 
@@ -184,7 +243,11 @@ def abrir_fuente(fuente=None):
 
         return cv2.VideoCapture(indice)
 
-    return cv2.VideoCapture(fuente)
+    # Fuente remota (RTSP, HTTP MJPEG, etc.) — cámaras de seguridad
+    cap = cv2.VideoCapture(fuente)
+    # Intentar estabilizar la conexión de red
+    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    return cap
 
 
 def ocultar_credenciales(fuente):
@@ -196,20 +259,86 @@ def ocultar_credenciales(fuente):
 
 
 # ----------------------------------------------------------------------
-# Configuración según la actividad del punto
-# Se actualiza cada 30 segundos
+# Qué punto vigilar y con qué configuración
+# Se actualiza cada INTERVALO_CONFIG_S segundos (2 por defecto). El panel manda: el punto ACTIVO es el que se evalúa.
 # ----------------------------------------------------------------------
+def elegir_punto():
+    """Devuelve (id, nombre) del punto a vigilar, o (None, None) si no hay ninguno activo."""
+    if PUNTO_FIJO:
+        return int(PUNTO_FIJO), None
+
+    res = requests.get(
+        f"{API_URL}/puntos-control/ia/seleccion",
+        headers={"x-api-key": API_KEY},
+        timeout=5,
+    )
+    res.raise_for_status()
+    puntos = res.json().get("puntos", [])
+
+    if not puntos:
+        return None, None
+
+    if len(puntos) > 1:
+        nombres = ", ".join(p.get("nombre", str(p["id"])) for p in puntos)
+        print(
+            f"Aviso: hay {len(puntos)} puntos activos ({nombres}). "
+            "Este detector vigila solo el primero; desactiva los demas o usa un detector por camara."
+        )
+
+    return puntos[0]["id"], puntos[0].get("nombre")
+
+
+def pausar_evaluacion(motivo):
+    with lock:
+        configuracion_actual["cargada"] = False
+        configuracion_actual["clases"] = {}
+        configuracion_actual["epp_manual"] = []
+        configuracion_actual["camara_url"] = ""
+        estado_actual["puntoControlId"] = punto_actual["id"]
+        estado_actual["puntoControlNombre"] = punto_actual["nombre"]
+    print(f"Evaluacion pausada: {motivo}")
+
+
 def actualizar_configuracion_periodicamente():
+    ultimo_motivo_pausa = None
+
     while not detener.is_set():
         try:
+            pid, nombre = elegir_punto()
+
+            if pid is None:
+                with lock:
+                    punto_actual["id"] = None
+                    punto_actual["nombre"] = None
+                if ultimo_motivo_pausa != "sin_activo":
+                    pausar_evaluacion("ningun punto de control esta activo en el panel")
+                    ultimo_motivo_pausa = "sin_activo"
+                detener.wait(INTERVALO_CONFIG_S)
+                continue
+
             res = requests.get(
-                f"{API_URL}/puntos-control/{PUNTO_CONTROL_ID}/ia-config",
+                f"{API_URL}/puntos-control/{pid}/ia-config",
                 headers={"x-api-key": API_KEY},
                 timeout=5,
             )
 
             res.raise_for_status()
             config = res.json()
+
+            nombre = nombre or config.get("nombrePunto")
+
+            # Si el punto fue desactivado en el panel, no se evalua
+            if config.get("activo") is False:
+                with lock:
+                    punto_actual["id"] = pid
+                    punto_actual["nombre"] = nombre
+                if ultimo_motivo_pausa != f"inactivo_{pid}":
+                    pausar_evaluacion(f"el punto de control {pid} esta desactivado en el panel")
+                    ultimo_motivo_pausa = f"inactivo_{pid}"
+                detener.wait(INTERVALO_CONFIG_S)
+                continue
+
+            ultimo_motivo_pausa = None
 
             # Clases que el backend indica que debe comprobar la IA
             clases = {
@@ -221,17 +350,36 @@ def actualizar_configuracion_periodicamente():
             camara_url = (config.get("camaraUrl") or "").strip()
 
             with lock:
+                cambio_punto = punto_actual["id"] != pid
+                cambio_config = (
+                    configuracion_actual["clases"] != clases
+                    or configuracion_actual["epp_manual"] != manuales
+                    or configuracion_actual["camara_url"] != camara_url
+                    or not configuracion_actual["cargada"]
+                )
+                punto_actual["id"] = pid
+                punto_actual["nombre"] = nombre
                 configuracion_actual["cargada"] = True
                 configuracion_actual["clases"] = clases
                 configuracion_actual["epp_manual"] = manuales
                 configuracion_actual["camara_url"] = camara_url
+                estado_actual["puntoControlId"] = pid
+                estado_actual["puntoControlNombre"] = nombre
+                if cambio_punto or cambio_config:
+                    estado_actual["faltantes"] = []
+                    estado_actual["resultado"] = "SIN_EVALUACION"
 
-            print(
-                f"Configuracion actualizada: {clases} "
-                f"(manuales: {manuales}) "
-                f"[origen: {config.get('origen', '?')}, "
-                f"camara: {ocultar_credenciales(camara_url) or 'del .env'}]"
-            )
+            if cambio_punto:
+                print(f"Punto de control vigilado: {nombre or pid} (id {pid})")
+
+            if cambio_punto or cambio_config:
+                print(
+                    f"Configuracion actualizada: {clases} "
+                    f"(manuales: {manuales}) "
+                    f"[punto: {nombre or pid}, "
+                    f"origen: {config.get('origen', '?')}, "
+                    f"camara: {ocultar_credenciales(camara_url) or 'del .env'}]"
+                )
 
         except Exception as e:
             # Si falla la consulta, se pausa la evaluación.
@@ -246,21 +394,41 @@ def actualizar_configuracion_periodicamente():
                 f"Evaluacion pausada: {e}"
             )
 
-        detener.wait(30)
+        detener.wait(INTERVALO_CONFIG_S)
 
 
 # ----------------------------------------------------------------------
 # Análisis por persona y dibujo
 # ----------------------------------------------------------------------
 def clases_presencia(clases):
-    """{nombreBD: clase de presencia real del modelo} solo para los EPP que el modelo puede ver puestos."""
-    nombres = {str(n).lower(): str(n) for n in model.names.values()}
-    res = {}
-    for clase_no, epp in clases.items():
-        p = PRESENCIA.get(clase_no)
-        if p and p.lower() in nombres:
-            res[epp] = nombres[p.lower()]
-    return res
+    requiere = set(clases.values()) if clases else set()
+    presente_map = {nombreBD: set() for nombreBD in requiere}
+    ausente_map = {nombreBD: set() for nombreBD in requiere}
+
+    for clase_yolo, nombreBD in (clases or {}).items():
+        if nombreBD not in requiere:
+            continue
+        clase_lower = str(clase_yolo).strip().lower()
+        info = EPP_MODELO.get(clase_lower)
+        if info:
+            _, tipo = info
+            if tipo == "presente":
+                presente_map[nombreBD].add(clase_lower)
+            else:
+                ausente_map[nombreBD].add(clase_lower)
+        else:
+            presente_map[nombreBD].add(clase_lower)
+
+    for nombreBD in requiere:
+        nombre_lower = str(nombreBD).strip().lower()
+        for clase_modelo, (epp_esp, tipo) in EPP_MODELO.items():
+            if epp_esp == nombre_lower:
+                if tipo == "presente":
+                    presente_map[nombreBD].add(clase_modelo)
+                else:
+                    ausente_map[nombreBD].add(clase_modelo)
+
+    return requiere, presente_map, ausente_map
 
 
 def nueva_persona(box):
@@ -280,56 +448,48 @@ def persona_que_contiene(personas, box):
     )
 
 
-def analizar(resultado, clases):
-    """
-    Devuelve personas con:
-      faltantes     EPP con caja NO-<EPP> dentro de la persona (infraccion).
-      presentes     EPP vistos puestos (caja de presencia dentro de la persona).
-      sin_verificar EPP que el modelo puede ver puesto, pero no se vio ni puesto ni ausente.
-    Una persona solo esta "completa" si no falta nada Y no queda nada sin verificar.
-    """
-    presencia = clases_presencia(clases)               # nombreBD -> clase de presencia
-    inverso = {v: k for k, v in presencia.items()}     # clase de presencia -> nombreBD
-
+def analizar(resultado, requiere, presente_map, ausente_map):
     personas = []
-    infracciones = []
-    puestos = []
+    todas_presentes = set().union(*presente_map.values()) if presente_map else set()
+    todas_ausentes = set().union(*ausente_map.values()) if ausente_map else set()
 
     for box, cls in zip(
         resultado.boxes.xyxy.tolist(),
         resultado.boxes.cls.tolist(),
     ):
-        nombre = model.names[int(cls)]
+        nombre_lower = str(model.names[int(cls)]).strip().lower()
 
-        if nombre.lower() == "person":
+        if nombre_lower == "person":
             personas.append(nueva_persona(box))
-        elif nombre in clases:
-            infracciones.append((box, clases[nombre]))
-        elif nombre in inverso:
-            puestos.append((box, inverso[nombre]))
-
-    for box, epp in infracciones:
-        dueno = persona_que_contiene(personas, box)
-        if dueno is None:
-            # Infraccion sin persona completa: se conserva para revision
-            dueno = nueva_persona(box)
-            personas.append(dueno)
-        dueno["faltantes"].add(epp)
-
-    for box, epp in puestos:
-        dueno = persona_que_contiene(personas, box)
-        if dueno is not None:
-            dueno["presentes"].add(epp)
+        elif nombre_lower in CLASES_IGNORE:
+            continue
+        elif nombre_lower in todas_presentes:
+            for nombreBD, clases_pres in presente_map.items():
+                if nombre_lower in clases_pres:
+                    dueno = persona_que_contiene(personas, box)
+                    if dueno is None:
+                        dueno = nueva_persona(box)
+                        personas.append(dueno)
+                    dueno["presentes"].add(nombreBD)
+                    break
+        elif nombre_lower in todas_ausentes:
+            for nombreBD, clases_aus in ausente_map.items():
+                if nombre_lower in clases_aus:
+                    dueno = persona_que_contiene(personas, box)
+                    if dueno is None:
+                        dueno = nueva_persona(box)
+                        personas.append(dueno)
+                    dueno["faltantes"].add(nombreBD)
+                    break
 
     for p in personas:
         p["sin_verificar"] = {
             epp
-            for epp in presencia
+            for epp in requiere
             if epp not in p["faltantes"] and epp not in p["presentes"]
         }
 
     return personas
-
 
 def dibujar(imagen, personas, evaluable, manuales, cargada):
     for p in personas:
@@ -350,6 +510,10 @@ def dibujar(imagen, personas, evaluable, manuales, cargada):
             texto = "Falta: " + ", ".join(
                 sorted(p["faltantes"])
             )
+            if p.get("sin_verificar"):
+                texto += " | No se ve: " + ", ".join(
+                    sorted(p["sin_verificar"])
+                )
 
         elif p.get("sin_verificar"):
             color = AMBAR
@@ -509,6 +673,7 @@ def procesar_video():
     fps_contador = 0
     tiempo_inicio = time.time()
     ultimo_latido = 0.0
+    punto_en_uso = None
 
     while not detener.is_set():
         # Fuente deseada: la del panel si existe y no fue rechazada; si no, la del .env
@@ -520,6 +685,15 @@ def procesar_video():
 
         deseada = url_panel if (url_panel and url_panel != fuente_rechazada) else FUENTE
 
+        # Valor basura en el panel (por ejemplo "dwqd"): no se intenta abrir, se usa la fuente del .env
+        if deseada != FUENTE and not fuente_valida(deseada):
+            print(
+                f"Camara del panel no valida ({ocultar_credenciales(deseada)}); "
+                "se usa la fuente del .env"
+            )
+            fuente_rechazada = deseada
+            deseada = FUENTE
+
         if deseada != fuente_en_uso:
             print(f"Cambiando fuente de video a: {ocultar_credenciales(deseada)}")
             cap.release()
@@ -528,22 +702,30 @@ def procesar_video():
             cap = abrir_fuente(fuente_en_uso)
             continue
 
-        ok, frame = cap.read()
+        ok, frame = cap.read() if cap.isOpened() else (False, None)
 
         if not ok:
             fallos_fuente += 1
+
+            # Camara del panel que no responde tras 3 intentos rapidos: se vuelve de inmediato al .env
+            if fuente_en_uso != FUENTE and fallos_fuente >= 3:
+                print(
+                    f"La camara del panel no responde ({ocultar_credenciales(fuente_en_uso)}); "
+                    "se usa la fuente del .env"
+                )
+                fuente_rechazada = fuente_en_uso
+                cap.release()
+                fuente_en_uso = FUENTE
+                fallos_fuente = 0
+                cap = abrir_fuente(fuente_en_uso)
+                continue
+
             print(
                 "Sin senal de la fuente de video "
-                f"({ocultar_credenciales(fuente_en_uso)}), reintentando en 2 s..."
+                f"({ocultar_credenciales(fuente_en_uso)}), reintentando..."
             )
-
-            # Si la URL del panel no abre tras varios intentos, se vuelve a la del .env
-            if fallos_fuente >= 5 and fuente_en_uso != FUENTE:
-                print("La camara del panel no responde; se usa la fuente del .env")
-                fuente_rechazada = fuente_en_uso
-
             cap.release()
-            time.sleep(2)
+            time.sleep(0.5 if fallos_fuente <= 3 else 2)
             cap = abrir_fuente(fuente_en_uso)
             continue
 
@@ -551,9 +733,23 @@ def procesar_video():
 
         ahora = time.time()
 
-        if ahora - ultimo_latido >= 10:
+        with lock:
+            pid = punto_actual["id"]
+            firma_config = (
+                pid,
+                tuple(sorted(configuracion_actual["clases"].items())),
+                tuple(nombre_manual(m) for m in configuracion_actual["epp_manual"]),
+            )
+
+        # Si el panel cambio el punto o la actividad/EPP, se empieza de cero sin arrastrar votos
+        if firma_config != punto_en_uso:
+            episodio = EpisodioPunto()
+            punto_en_uso = firma_config
+
+        if pid is not None and ahora - ultimo_latido >= 10:
             threading.Thread(
                 target=enviar_latido,
+                args=(pid,),
                 daemon=True,
             ).start()
 
@@ -581,9 +777,13 @@ def procesar_video():
             )
 
         # Solo se evalúa cuando ya se recibió la configuración real.
-        evaluable = cargada and bool(clases)
+        evaluable = cargada
 
-        personas = analizar(resultado, clases)
+        requiere, presente_map, ausente_map = (
+            clases_presencia(clases) if cargada else (set(), {}, {})
+        )
+
+        personas = analizar(resultado, requiere, presente_map, ausente_map)
         imagen = resultado.orig_img.copy()
 
         dibujar(
@@ -621,10 +821,10 @@ def procesar_video():
             episodio.procesar(None, ahora)
             decision = None
 
-        if decision is not None:
+        if decision is not None and pid is not None:
             threading.Thread(
                 target=reportar,
-                args=(imagen.copy(), sorted(decision)),
+                args=(imagen.copy(), sorted(decision), pid),
                 daemon=True,
             ).start()
 
@@ -738,6 +938,8 @@ def obtener_estado():
 # Inicio
 # ----------------------------------------------------------------------
 if __name__ == "__main__":
+    print(f"Modelo cargado: {MODELO_PATH} -> clases: {model.names}")
+
     hilo_video = threading.Thread(
         target=procesar_video,
         daemon=True,

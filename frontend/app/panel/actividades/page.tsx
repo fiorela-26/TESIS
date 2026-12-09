@@ -24,7 +24,14 @@ interface Actividad {
   id: number;
   nombre: string;
   descripcion?: string | null;
+  trabajadorId?: number | null;
   requisitos: Requisito[];
+}
+interface Trabajador {
+  id: number;
+  nombre: string;
+  rol: string;
+  activo: boolean;
 }
 interface PuntoControl {
   id: number;
@@ -175,6 +182,7 @@ function ModalActividad({
   catalogo,
   plantillas,
   puntos,
+  trabajadores,
   onCerrar,
   onGuardado,
   onRecargar,
@@ -183,6 +191,7 @@ function ModalActividad({
   catalogo: EppCatalogo[];
   plantillas: Plantilla[];
   puntos: PuntoControl[];
+  trabajadores: Trabajador[];
   onCerrar: () => void;
   onGuardado: (nombre: string) => void;
   onRecargar: () => Promise<void>;
@@ -192,6 +201,7 @@ function ModalActividad({
   const [pestana, setPestana] = useState<"plantillas" | "personalizada" | "sugerir">("plantillas");
   const [nombre, setNombre] = useState(actividad?.nombre ?? "");
   const [descripcion, setDescripcion] = useState(actividad?.descripcion ?? "");
+  const [trabajadorId, setTrabajadorId] = useState(actividad?.trabajadorId ? String(actividad.trabajadorId) : "");
   const [seleccion, setSeleccion] = useState<Set<string>>(
     new Set(actividad ? actividad.requisitos.map((r) => r.nombreEpp) : base),
   );
@@ -263,7 +273,7 @@ function ModalActividad({
       if (actividad) {
         await api(`/actividades/${actividad.id}`, {
           method: "PATCH",
-          body: JSON.stringify({ nombre, descripcion }),
+          body: JSON.stringify({ nombre, descripcion, trabajadorId: trabajadorId ? Number(trabajadorId) : null }),
         });
         await api(`/actividades/${actividad.id}/requisitos`, {
           method: "POST",
@@ -272,7 +282,7 @@ function ModalActividad({
       } else {
         await api("/actividades", {
           method: "POST",
-          body: JSON.stringify({ nombre, descripcion, requisitos }),
+          body: JSON.stringify({ nombre, descripcion, requisitos, trabajadorId: trabajadorId ? Number(trabajadorId) : null }),
         });
       }
       onGuardado(nombre.trim());
@@ -442,6 +452,27 @@ function ModalActividad({
                   onChange={(e) => setDescripcion(e.target.value)}
                 />
               </div>
+              <div>
+                <label htmlFor="act-trabajador" className="mb-1.5 block text-xs font-semibold text-gray-700">
+                  Trabajador responsable <span className="font-normal text-gray-400">(opcional)</span>
+                </label>
+                <select
+                  id="act-trabajador"
+                  className={entrada}
+                  value={trabajadorId}
+                  onChange={(e) => setTrabajadorId(e.target.value)}
+                >
+                  <option value="">Sin responsable</option>
+                  {trabajadores.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.nombre}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-xs text-gray-500">
+                  Recibe en su panel las papeletas automáticas de EPP de los puntos de control con esta actividad.
+                </p>
+              </div>
             </div>
           </Seccion>
 
@@ -552,6 +583,7 @@ export default function ActividadesPage() {
   const [puntos, setPuntos] = useState<PuntoControl[]>([]);
   const [catalogo, setCatalogo] = useState<EppCatalogo[]>([]);
   const [plantillas, setPlantillas] = useState<Plantilla[]>([]);
+  const [trabajadores, setTrabajadores] = useState<Trabajador[]>([]);
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("TODAS");
@@ -576,6 +608,9 @@ export default function ActividadesPage() {
 
   useEffect(() => {
     cargar();
+    api<Trabajador[]>("/usuarios")
+      .then((u) => setTrabajadores(u.filter((x) => x.rol === "TRABAJADOR" && x.activo)))
+      .catch(() => setTrabajadores([]));
     Promise.all([api<EppCatalogo[]>("/actividades/catalogo"), api<Plantilla[]>("/actividades/plantillas")])
       .then(([c, p]) => {
         setCatalogo(c);
@@ -607,6 +642,7 @@ export default function ActividadesPage() {
 
   const etiquetaDe = (clave: string) => catalogo.find((e) => e.nombreEpp === clave)?.etiqueta ?? clave;
   const puntosDe = (id: number) => puntos.filter((p) => p.actividadId === id);
+  const responsableDe = (id?: number | null) => (id ? trabajadores.find((t) => t.id === id)?.nombre ?? null : null);
 
   /* Indicadores */
   const puntosSinActividad = puntos.filter((p) => !p.actividadId);
@@ -829,6 +865,11 @@ export default function ActividadesPage() {
                       {act.nombre}
                     </button>
                     {act.descripcion && <p className="mt-0.5 truncate text-xs text-gray-500">{act.descripcion}</p>}
+                    <p className="mt-0.5 truncate text-[11px] text-gray-400">
+                      {responsableDe(act.trabajadorId)
+                        ? `Responsable: ${responsableDe(act.trabajadorId)}`
+                        : "Sin trabajador responsable"}
+                    </p>
                   </div>
 
                   {/* EPP */}
@@ -920,6 +961,7 @@ export default function ActividadesPage() {
           catalogo={catalogo}
           plantillas={plantillas}
           puntos={puntos}
+          trabajadores={trabajadores}
           onCerrar={() => setModal(null)}
           onGuardado={async (nombre) => {
             setModal(null);

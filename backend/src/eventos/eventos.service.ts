@@ -17,6 +17,16 @@ export class EventosService {
     private mqtt: MqttService,
   ) { }
 
+  // Límites de papeletas automáticas de EPP por actividad y día
+  private readonly LIMITE_VERDES_POR_DIA = 2;
+  private readonly LIMITE_ROJOS_POR_DIA = 3;
+
+  /* Guarda solo la ruta (/uploads/...) y no el host: así la foto se ve igual en PC, celular y nube */
+  private rutaFoto(url?: string | null): string | undefined {
+    if (!url) return undefined;
+    return url.replace(/^https?:\/\/[^/]+/i, '');
+  }
+
   private borrarFotoFisica(fotoUrl?: string | null) {
     if (!fotoUrl) return;
     try {
@@ -35,6 +45,80 @@ export class EventosService {
     }
   }
 
+  /**
+   * Crea una papeleta de EPP automática vinculada al trabajador de la actividad,
+   * respetando límites diarios para no llenar la tabla.
+   * No lanza excepción si no se puede crear (no interrumpe el flujo del evento).
+   */
+  private async crearPapeletaEPP(
+    punto: any,
+    resultado: 'CONFORME' | 'INFRACCION',
+    eppFaltantes: string[],
+  ) {
+    try {
+      if (!punto.actividad || !punto.actividad.trabajadorId) return;
+
+      const hoyInicio = new Date();
+      hoyInicio.setHours(0, 0, 0, 0);
+      const hoyFin = new Date();
+      hoyFin.setHours(23, 59, 59, 999);
+
+      // Contar papeletas de EPP ya creadas hoy para esta actividad
+      const yaExistentes = await this.prisma.papeleta.count({
+        where: {
+          actividadId: punto.actividad.id,
+          trabajadorId: punto.actividad.trabajadorId,
+          tarea: { startsWith: 'EPP:' },
+          fechaSolicitud: { gte: hoyInicio, lte: hoyFin },
+        },
+      });
+
+      const yaVerdes = await this.prisma.papeleta.count({
+        where: {
+          actividadId: punto.actividad.id,
+          trabajadorId: punto.actividad.trabajadorId,
+          tarea: { startsWith: 'EPP:VERDE' },
+          fechaSolicitud: { gte: hoyInicio, lte: hoyFin },
+        },
+      });
+
+      const yaRojos = await this.prisma.papeleta.count({
+        where: {
+          actividadId: punto.actividad.id,
+          trabajadorId: punto.actividad.trabajadorId,
+          tarea: { startsWith: 'EPP:ROJO' },
+          fechaSolicitud: { gte: hoyInicio, lte: hoyFin },
+        },
+      });
+
+      if (yaExistentes >= this.LIMITE_VERDES_POR_DIA + this.LIMITE_ROJOS_POR_DIA) return;
+
+      const esRojo = resultado === 'INFRACCION';
+      if (esRojo && yaRojos >= this.LIMITE_ROJOS_POR_DIA) return;
+      if (!esRojo && yaVerdes >= this.LIMITE_VERDES_POR_DIA) return;
+
+      const prefijo = esRojo ? 'EPP:ROJO' : 'EPP:VERDE';
+      const eppTexto = eppFaltantes.length > 0
+        ? `Falta: ${eppFaltantes.join(', ')}`
+        : 'EPP completo';
+
+      await this.prisma.papeleta.create({
+        data: {
+          trabajadorId: punto.actividad.trabajadorId,
+          tarea: `${prefijo}: ${punto.actividad.nombre}`,
+          destino: punto.nombre,
+          horaEstimadaRetorno: new Date(Date.now() + 24 * 60 * 60 * 1000),
+          estado: 'PENDIENTE',
+          motivoRechazo: eppTexto, // se reusa para guardar detalle de EPP
+          actividadId: punto.actividad.id,
+          asignadaPorId: null,
+        },
+      });
+    } catch (err) {
+      console.error('No se pudo crear papeleta automática de EPP:', err);
+    }
+  }
+
   async registrar(data: {
     puntoControlId: number;
     eppFaltantes?: string[];
@@ -45,12 +129,27 @@ export class EventosService {
       where: { id: Number(data.puntoControlId) },
       include: {
         actividad: {
-          include: { requisitos: true },
+          select: {
+            id: true,
+            nombre: true,
+            descripcion: true,
+            trabajadorId: true,
+            requisitos: {
+              select: { nombreEpp: true, esRequerido: true, esDetectableIA: true },
+            },
+          },
         },
       },
     });
 
     if (!punto) throw new NotFoundException('Punto de control no encontrado');
+
+    // Un punto desactivado en el panel no registra eventos
+    if (!punto.activo) {
+      throw new ForbiddenException('El punto de control está desactivado');
+    }
+
+    const fotoUrl = this.rutaFoto(data.fotoUrl);
 
     let faltantesReales: string[] = [];
     const faltantesNoEvaluados: string[] = [];
@@ -101,14 +200,14 @@ export class EventosService {
 
       if (eventoReciente) {
         // Limpiamos la imagen física anterior si se subió una nueva captura
-        if (data.fotoUrl && eventoReciente.fotoUrl && data.fotoUrl !== eventoReciente.fotoUrl) {
+        if (fotoUrl && eventoReciente.fotoUrl && fotoUrl !== eventoReciente.fotoUrl) {
           this.borrarFotoFisica(eventoReciente.fotoUrl);
         }
 
         const eventoActualizado = await this.prisma.eventoEpp.update({
           where: { id: eventoReciente.id },
           data: {
-            fotoUrl: data.fotoUrl || eventoReciente.fotoUrl,
+            fotoUrl: fotoUrl || eventoReciente.fotoUrl,
             fechaHora: new Date(),
           },
         });
@@ -152,7 +251,7 @@ export class EventosService {
           faltantesNoEvaluados.length > 0
             ? `Revisión manual requerida (IA no detecta): ${faltantesNoEvaluados.join(', ')}`
             : null,
-        fotoUrl: data.fotoUrl,
+        fotoUrl,
       },
     });
 
@@ -169,11 +268,14 @@ export class EventosService {
       );
     }
 
+    // 6. Generar papeleta automática de EPP para el trabajador (sin romper si falla)
+    await this.crearPapeletaEPP(punto, resultado, faltantesReales);
+
     return evento;
   }
 
-  listar(actor: UsuarioAuth, resultado?: string) {
-    return this.prisma.eventoEpp.findMany({
+  async listar(actor: UsuarioAuth, resultado?: string) {
+    const eventos = await this.prisma.eventoEpp.findMany({
       where: {
         ...(actor.rol === 'SUPERVISOR'
           ? { puntoControl: { obraId: actor.obraId ?? -1 } }
@@ -189,6 +291,12 @@ export class EventosService {
       orderBy: { fechaHora: 'desc' },
       take: 50,
     });
+
+    // Eventos antiguos pueden traer el host guardado (ej. http://backend:3000): se entrega solo la ruta
+    return eventos.map((e) => ({
+      ...e,
+      fotoUrl: e.fotoUrl ? this.rutaFoto(e.fotoUrl) : e.fotoUrl,
+    }));
   }
 
   async cambiarEstado(
