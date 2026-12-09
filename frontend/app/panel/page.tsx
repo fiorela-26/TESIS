@@ -1,18 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { api, leerSesion } from "@/lib/api";
 
-const VERDE_LIMA = "#65A30D";
-const VERDE_LIMA_CLARO = "#84CC16";
-const CARBON_VERDE = "#0A1410";
-const PANEL_ELEV = "#101E18";
-const ROJO = "#D94343";
+const MapaSelector = dynamic(() => import("@/components/MapaSelector"), { ssr: false });
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 
-const BORDE = "rgba(101,163,13,0.18)";
-const BORDE_SUAVE = "rgba(255,255,255,0.06)";
-const SOMBRA_PANEL = "0 1px 2px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.03)";
+const NARANJA = "#c97b32";
+const CARBON = "#252f3a";
+const ROJO = "#c65b56";
+const VERDE = "#648675";
+const SEGUNDOS_SIN_SENAL = 15;
+
+type EstadoAlerta = "PENDIENTE" | "ATENDIDA" | "FALSO_POSITIVO";
 
 interface EventoEpp {
   id: number;
@@ -20,87 +22,133 @@ interface EventoEpp {
   eppFaltantes: string[];
   fotoUrl: string | null;
   fechaHora: string;
+  estado?: EstadoAlerta;
   puntoControl: { id: number; nombre: string; obraId: number };
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
-
-function StatCard({ label, valor }: { label: string; valor: string | number }) {
-  return (
-    <div
-      className="relative overflow-hidden rounded-xl border p-5"
-      style={{
-        background: PANEL_ELEV,
-        borderColor: BORDE,
-        boxShadow: SOMBRA_PANEL,
-      }}
-    >
-      {/* Barra superior verde lima */}
-      <span
-        className="absolute left-0 top-0 h-[2px] w-12"
-        style={{ background: VERDE_LIMA }}
-      />
-      <p
-        className="text-[10px] uppercase tracking-widest"
-        style={{ color: VERDE_LIMA, fontFamily: "var(--font-geist-mono), monospace" }}
-      >
-        {label}
-      </p>
-      <p
-        className="mt-3 text-4xl font-semibold tracking-tight text-white"
-        style={{ fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "-0.02em" }}
-      >
-        {valor}
-      </p>
-    </div>
-  );
+interface PuntoControl {
+  id: number;
+  nombre: string;
+  ubicacion: string | null;
+  latitud?: number | null;
+  longitud?: number | null;
+  estadoDetector?: string;
+  estadoCamara?: string;
+  ultimoLatido?: string | null;
 }
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+/* Un detector está en línea si su último latido es reciente. Si el endpoint no envía el latido, usa el estado guardado. */
+function estaEnLinea(p: PuntoControl): boolean {
+  if (p.ultimoLatido) {
+    return (Date.now() - new Date(p.ultimoLatido).getTime()) / 1000 < SEGUNDOS_SIN_SENAL;
+  }
+  return p.estadoDetector === "DISPONIBLE";
+}
+
+const hora = (iso: string) =>
+  new Date(iso).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+
+/* ───────────── Piezas pequeñas ───────────── */
+
+function Tarjeta({
+  titulo,
+  subtitulo,
+  accion,
+  children,
+  className = "",
+}: {
+  titulo: string;
+  subtitulo?: string;
+  accion?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <div
-      className={`rounded-xl border p-6 ${className}`}
-      style={{
-        background: PANEL_ELEV,
-        borderColor: BORDE_SUAVE,
-        boxShadow: SOMBRA_PANEL,
-      }}
-    >
+    <section className={`rounded-lg border border-gray-200 bg-white shadow-sm ${className}`}>
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-100 px-4 py-4 sm:gap-4 sm:px-6">
+        <div className="min-w-0">
+          <h2 className="text-base font-bold text-gray-900">{titulo}</h2>
+          {subtitulo && <p className="mt-0.5 text-xs text-gray-500">{subtitulo}</p>}
+        </div>
+        {accion}
+      </header>
       {children}
+    </section>
+  );
+}
+
+function GraficoHoras({ infracciones }: { infracciones: EventoEpp[] }) {
+  const porHora = Array.from(
+    { length: 24 },
+    (_, h) => infracciones.filter((e) => new Date(e.fechaHora).getHours() === h).length,
+  );
+  const max = Math.max(...porHora, 1);
+  const pico = porHora.indexOf(Math.max(...porHora));
+  const hayDatos = infracciones.length > 0;
+
+  return (
+    <div className="px-6 pb-5 pt-4">
+      <div className="mb-3 flex items-baseline justify-between text-xs text-gray-500">
+        <span>{hayDatos ? `${infracciones.length} en total` : "Sin infracciones hoy"}</span>
+        {hayDatos && (
+          <span>
+            Hora pico: <strong className="text-gray-800">{String(pico).padStart(2, "0")}:00</strong> ({max})
+          </span>
+        )}
+      </div>
+
+      <div className="flex h-28 items-end gap-1" role="img" aria-label="Infracciones por hora del día">
+        {porHora.map((n, h) => (
+          <div
+            key={h}
+            title={`${String(h).padStart(2, "0")}:00 · ${n} infracción${n === 1 ? "" : "es"}`}
+            className="flex-1 rounded-sm"
+            style={{
+              height: n ? `${Math.max((n / max) * 100, 6)}%` : "3px",
+              background: n === 0 ? "#e5e7eb" : h === pico ? ROJO : `${ROJO}73`,
+            }}
+          />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between text-[11px] text-gray-400">
+        <span>00h</span>
+        <span>06h</span>
+        <span>12h</span>
+        <span>18h</span>
+        <span>23h</span>
+      </div>
     </div>
   );
 }
 
-function SectionHeader({ title, action }: { title: string; action?: { href: string; label: string } }) {
-  return (
-    <div className="mb-4 flex items-center justify-between">
-      <h2 className="text-sm font-semibold tracking-tight text-white">{title}</h2>
-      {action && (
-        <Link
-          href={action.href}
-          className="text-[11px] underline decoration-dotted"
-          style={{ color: VERDE_LIMA }}
-        >
-          {action.label}
-        </Link>
-      )}
-    </div>
-  );
-}
+/* ───────────── Página ───────────── */
 
 export default function PanelPage() {
   const [eventos, setEventos] = useState<EventoEpp[]>([]);
+  const [puntos, setPuntos] = useState<PuntoControl[]>([]);
   const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const nombre = leerSesion()?.usuario.nombre;
+  const [error, setError] = useState(false);
+  const [ahora, setAhora] = useState<Date | null>(null);
+  const [nombre, setNombre] = useState<string | undefined>();
+
+  useEffect(() => {
+    setNombre(leerSesion()?.usuario.nombre);
+  }, []);
 
   const cargar = useCallback(async () => {
     try {
-      setEventos(await api<EventoEpp[]>("/eventos-epp"));
-      setError(null);
+      const [eventosData, puntosData] = await Promise.all([
+        api<EventoEpp[]>("/eventos-epp"),
+        api<PuntoControl[]>("/puntos-control"),
+      ]);
+      setEventos(eventosData);
+      setPuntos(puntosData);
+      setError(false);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudieron cargar los datos");
+      console.error(e);
+      setError(true);
     } finally {
+      setAhora(new Date());
       setCargando(false);
     }
   }, []);
@@ -111,209 +159,301 @@ export default function PanelPage() {
     return () => clearInterval(timer);
   }, [cargar]);
 
-  const infracciones = eventos.filter((e) => e.resultado === "INFRACCION");
+  /* Todo se calcula sobre HOY, para que las etiquetas digan la verdad */
   const hoy = new Date().toDateString();
-  const infraccionesHoy = infracciones.filter(
-    (e) => new Date(e.fechaHora).toDateString() === hoy,
-  );
+  const eventosHoy = eventos.filter((e) => new Date(e.fechaHora).toDateString() === hoy);
+  const infraccionesHoy = eventosHoy.filter((e) => e.resultado === "INFRACCION");
+  const conformesHoy = eventosHoy.length - infraccionesHoy.length;
+  const pendientesHoy = infraccionesHoy.filter((e) => !e.estado || e.estado === "PENDIENTE");
+  const cumplimiento = eventosHoy.length ? Math.round((conformesHoy / eventosHoy.length) * 100) : null;
 
-  const sinCasco = infracciones.filter((e) => e.eppFaltantes.includes("casco")).length;
-  const sinChaleco = infracciones.filter((e) => e.eppFaltantes.includes("chaleco")).length;
-
-  const porPunto = new Map<string, number>();
-  for (const e of infracciones) {
-    porPunto.set(e.puntoControl.nombre, (porPunto.get(e.puntoControl.nombre) ?? 0) + 1);
-  }
-  const puntos = [...porPunto.entries()].sort((a, b) => b[1] - a[1]);
-
-  const ultimo = infracciones[0];
+  const enLinea = puntos.filter(estaEnLinea).length;
   const recientes = eventos.slice(0, 5);
+  const puntoTieneInfraccion = (id: number) => infraccionesHoy.some((e) => e.puntoControl.id === id);
+
+  const primerNombre = nombre?.split(" ")[0];
+  const fechaLarga = (ahora ?? new Date()).toLocaleDateString("es-PE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* BREADCRUMBS */}
-      <div
-        className="flex items-center gap-2 text-[10px]"
-        style={{ color: "rgba(101,163,13,0.7)", fontFamily: "var(--font-geist-mono), monospace" }}
-      >
-        <span>PANEL</span>
-        <span>/</span>
-        <span style={{ color: VERDE_LIMA }}>INICIO</span>
-      </div>
-
-      {/* TOPBAR */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-[#f4f5f6] p-4 sm:p-8 lg:p-12">
+      {/* Encabezado */}
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-white">Inicio</h1>
-          <p className="mt-1 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
-            {nombre ? `Bienvenido, ${nombre}. ` : "Bienvenido. "}
-            Resumen calculado con los últimos 100 eventos.
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+            {primerNombre ? `Hola, ${primerNombre}` : "Inicio"}
+          </h1>
+          <p className="mt-1.5 text-sm text-gray-500">
+            <span className="first-letter:uppercase">{fechaLarga}</span>. Así va la seguridad en tus obras hoy.
           </p>
         </div>
 
-        <div
-          className="flex flex-wrap items-center gap-2 text-[10px]"
-          style={{ fontFamily: "var(--font-geist-mono), monospace" }}
-        >
-          {["cámara activa", "mqtt ok", "norma g.050"].map((label) => (
+        <div className="flex flex-col items-start gap-1.5 md:items-end">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
+              puntos.length === 0
+                ? "border-gray-200 bg-white text-gray-500"
+                : enLinea > 0
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-red-200 bg-red-50 text-red-700"
+            }`}
+          >
             <span
-              key={label}
-              className="flex items-center gap-1.5 rounded-full border px-2.5 py-1"
-              style={{
-                borderColor: BORDE,
-                background: "rgba(101,163,13,0.08)",
-                color: VERDE_LIMA_CLARO,
-              }}
-            >
-              <span className="h-1 w-1 rounded-full" style={{ background: VERDE_LIMA_CLARO }} />
-              {label}
+              className={`h-2 w-2 rounded-full ${
+                puntos.length === 0 ? "bg-gray-400" : enLinea > 0 ? "bg-emerald-500" : "bg-red-500"
+              }`}
+            />
+            {puntos.length === 0
+              ? "Sin puntos de control"
+              : enLinea > 0
+                ? `${enLinea} de ${puntos.length} cámaras en línea`
+                : "Sin señal de los detectores"}
+          </span>
+          {ahora && (
+            <span className="text-xs text-gray-400">
+              Actualizado {ahora.toLocaleTimeString("es-PE", { hour12: false })}
             </span>
-          ))}
+          )}
         </div>
       </div>
 
       {error && (
-        <div
-          className="rounded-lg border p-3 text-sm"
-          style={{ borderColor: `${ROJO}55`, background: `${ROJO}15`, color: "#FF8A8A" }}
-        >
-          {error}
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          No se pudo actualizar la información. Se reintentará automáticamente.
         </div>
       )}
 
       {cargando ? (
-        <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>Cargando...</p>
+        <div className="space-y-6" aria-busy>
+          <div className="h-[184px] animate-pulse rounded-lg bg-gray-200" />
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="h-80 animate-pulse rounded-lg bg-gray-200" />
+            <div className="h-80 animate-pulse rounded-lg bg-gray-200" />
+          </div>
+        </div>
       ) : (
         <>
-          {/* KPIs */}
-          <div className="grid gap-4 md:grid-cols-4">
-            <StatCard label="Infracciones hoy" valor={infraccionesHoy.length} />
-            <StatCard label="Últimos 100 eventos" valor={infracciones.length} />
-            <StatCard label="Sin casco" valor={sinCasco} />
-            <StatCard label="Sin chaleco" valor={sinChaleco} />
+          {/* Indicadores del día */}
+          <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm md:grid-cols-5">
+            <div className="p-6 text-white" style={{ background: CARBON }}>
+              <p className="text-[10px] font-bold tracking-widest text-[#8997a2]">CUMPLIMIENTO HOY</p>
+              <p className="mt-4 text-4xl font-bold">{cumplimiento === null ? "—" : `${cumplimiento}%`}</p>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-[#84cc16]" style={{ width: `${cumplimiento ?? 0}%` }} />
+              </div>
+              <p className="mt-2 text-xs text-[#8997a2]">
+                {eventosHoy.length ? `${conformesHoy} de ${eventosHoy.length} accesos conformes` : "Aún no hay accesos hoy"}
+              </p>
+            </div>
+
+            <div className="border-b border-gray-200 p-6 md:border-b-0 md:border-r">
+              <p className="text-[10px] font-bold tracking-widest text-gray-500">ACCESOS VERIFICADOS</p>
+              <p className="mt-4 text-3xl font-bold text-gray-900">{eventosHoy.length}</p>
+              <p className="mt-2 text-xs text-gray-500">Registrados hoy</p>
+            </div>
+
+            <div className="border-b border-gray-200 p-6 md:border-b-0 md:border-r">
+              <p className="text-[10px] font-bold tracking-widest text-gray-500">CONFORMES</p>
+              <p className="mt-4 text-3xl font-bold text-gray-900">{conformesHoy}</p>
+              <p className="mt-2 text-xs text-gray-500">Con EPP completo</p>
+            </div>
+
+            <div className="relative border-b border-gray-200 p-6 md:border-b-0 md:border-r">
+              <div className="absolute inset-x-0 bottom-0 h-1" style={{ background: ROJO }} />
+              <p className="text-[10px] font-bold tracking-widest" style={{ color: ROJO }}>
+                OBSERVACIONES
+              </p>
+              <p className="mt-4 text-3xl font-bold text-gray-900">{String(infraccionesHoy.length).padStart(2, "0")}</p>
+              <p className="mt-2 text-xs text-gray-500">
+                {pendientesHoy.length > 0 ? `${pendientesHoy.length} sin atender` : "Todas atendidas"}
+              </p>
+            </div>
+
+            <div className="p-6">
+              <p className="text-[10px] font-bold tracking-widest text-gray-500">CÁMARAS EN LÍNEA</p>
+              <p className="mt-4 text-3xl font-bold text-gray-900">
+                {String(enLinea).padStart(2, "0")}
+                <span className="text-lg text-gray-400">/{String(puntos.length).padStart(2, "0")}</span>
+              </p>
+              <p className="mt-2 text-xs text-gray-500">Con señal reciente</p>
+            </div>
           </div>
 
-          {/* Última infracción + por punto */}
-          <div className="grid gap-4 md:grid-cols-5">
-            <Card className="md:col-span-3">
-              <SectionHeader title="Última infracción" />
-              {ultimo ? (
-                <div className="flex gap-4">
-                  {ultimo.fotoUrl && (
-                    <img
-                      src={`${API_URL}${ultimo.fotoUrl}`}
-                      alt="Última infracción"
-                      className="h-24 w-32 rounded-md border object-cover"
-                      style={{ borderColor: "rgba(255,255,255,0.08)" }}
-                    />
-                  )}
-                  <div className="flex flex-col justify-center text-sm">
-                    <p className="font-medium text-white">{ultimo.puntoControl.nombre}</p>
-                    <p
-                      className="mt-1 text-[11px]"
-                      style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-geist-mono), monospace" }}
-                    >
-                      {new Date(ultimo.fechaHora).toLocaleString("es-PE")}
-                    </p>
-                    <div className="mt-2 flex items-center gap-2">
-                      <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>Falta:</span>
-                      {ultimo.eppFaltantes.map((e) => (
-                        <span
-                          key={e}
-                          className="rounded-full border px-2 py-0.5 text-[10px]"
-                          style={{ borderColor: `${ROJO}66`, background: `${ROJO}15`, color: "#FF8A8A" }}
+          {/* Fila principal */}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="min-w-0 space-y-6">
+              <Tarjeta titulo="Infracciones por hora" subtitulo="Distribución de las observaciones de hoy">
+                <GraficoHoras infracciones={infraccionesHoy} />
+              </Tarjeta>
+
+              <Tarjeta
+                titulo="Actividad de EPP"
+                subtitulo="Últimos registros"
+                accion={
+                  <Link href="/panel/eventos" className="text-xs font-semibold hover:underline" style={{ color: NARANJA }}>
+                    Ver todos
+                  </Link>
+                }
+              >
+                {recientes.length === 0 ? (
+                  <p className="p-8 text-center text-sm text-gray-500">No hay actividad reciente.</p>
+                ) : (
+                  <ul>
+                    {recientes.map((e) => {
+                      const inf = e.resultado === "INFRACCION";
+                      return (
+                        <li
+                          key={e.id}
+                          className="flex flex-wrap items-center gap-3 border-b border-gray-100 px-4 py-3.5 last:border-b-0 hover:bg-gray-50 sm:flex-nowrap sm:gap-4 sm:px-6"
                         >
-                          {e}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
-                  Aún no hay infracciones.
-                </p>
-              )}
-            </Card>
+                          {inf && e.fotoUrl ? (
+                            <img
+                              src={`${API_URL}${e.fotoUrl}`}
+                              alt="Evidencia"
+                              className="h-11 w-14 shrink-0 rounded-md border border-gray-200 object-cover sm:w-16"
+                            />
+                          ) : (
+                            <div className="h-11 w-1 shrink-0 rounded-full" style={{ background: inf ? ROJO : VERDE }} />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-gray-800">
+                              {inf ? `Falta: ${e.eppFaltantes.join(", ")}` : "EPP requerido detectado"}
+                            </p>
+                            <p className="mt-0.5 truncate text-xs text-gray-500">{e.puntoControl.nombre}</p>
+                          </div>
+                          <div className="ml-auto flex shrink-0 items-center gap-2">
+                            <span className="font-mono text-xs text-gray-500">{hora(e.fechaHora)}</span>
+                            <span
+                              className="inline-flex items-center justify-center gap-1.5 rounded px-2 py-1 text-[10px] font-bold sm:w-[104px]"
+                              style={
+                                inf
+                                  ? { background: "#f8eeee", color: "#a04440" }
+                                  : { background: "#edf3f0", color: "#496e5d" }
+                              }
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full" style={{ background: inf ? ROJO : VERDE }} />
+                              {inf ? "OBSERVACIÓN" : "CONFORME"}
+                            </span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </Tarjeta>
+            </div>
 
-            <Card className="md:col-span-2">
-              <SectionHeader title="Infracciones por punto" />
-              {puntos.length === 0 ? (
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>Sin datos todavía.</p>
-              ) : (
-                <ul className="space-y-2">
-                  {puntos.map(([nombrePunto, total]) => (
-                    <li
-                      key={nombrePunto}
-                      className="flex items-center justify-between border-b pb-2 text-sm"
-                      style={{ borderColor: "rgba(255,255,255,0.06)" }}
-                    >
-                      <span className="text-white/85">{nombrePunto}</span>
-                      <strong
-                        className="text-base"
-                        style={{ color: VERDE_LIMA_CLARO, fontFamily: "var(--font-geist-mono), monospace" }}
-                      >
-                        {total}
-                      </strong>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
-          </div>
-
-          {/* Eventos recientes */}
-          <Card>
-            <SectionHeader
-              title="Eventos recientes"
-              action={{ href: "/panel/eventos", label: "Ver todos" }}
-            />
-            {recientes.length === 0 ? (
-              <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>Aún no hay eventos.</p>
-            ) : (
-              <ul>
-                {recientes.map((e) => (
-                  <li
-                    key={e.id}
-                    className="grid grid-cols-12 items-center gap-4 border-t py-3 text-sm"
-                    style={{ borderColor: "rgba(255,255,255,0.06)" }}
+            <div className="min-w-0 space-y-6">
+              {/* Lo accionable */}
+              <section
+                className="rounded-lg border bg-white p-6 shadow-sm"
+                style={{ borderColor: pendientesHoy.length ? `${ROJO}66` : "#e5e7eb" }}
+              >
+                <p className="text-sm font-semibold text-gray-500">Requieren atención</p>
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span
+                    className="text-5xl font-bold"
+                    style={{ color: pendientesHoy.length ? ROJO : VERDE }}
                   >
-                    <span
-                      className="col-span-4 text-[11px]"
-                      style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-geist-mono), monospace" }}
-                    >
-                      {new Date(e.fechaHora).toLocaleString("es-PE")}
-                    </span>
-                    <span className="col-span-4 text-white/85">{e.puntoControl.nombre}</span>
-                    <span className="col-span-4 flex items-center gap-2">
-                      {e.eppFaltantes.length > 0 ? (
-                        e.eppFaltantes.map((f) => (
-                          <span
-                            key={f}
-                            className="rounded-full border px-2 py-0.5 text-[10px]"
-                            style={{ borderColor: `${ROJO}66`, background: `${ROJO}15`, color: "#FF8A8A" }}
-                          >
-                            {f}
-                          </span>
-                        ))
-                      ) : (
-                        <span
-                          className="rounded-full border px-2 py-0.5 text-[10px]"
-                          style={{
-                            borderColor: `${VERDE_LIMA}66`,
-                            background: `${VERDE_LIMA}15`,
-                            color: VERDE_LIMA_CLARO,
-                          }}
-                        >
-                          conforme
+                    {pendientesHoy.length}
+                  </span>
+                  <span className="text-sm text-gray-500">
+                    {pendientesHoy.length === 1 ? "alerta pendiente hoy" : "alertas pendientes hoy"}
+                  </span>
+                </div>
+
+                {pendientesHoy.length > 0 ? (
+                  <ul className="mt-4 space-y-2">
+                    {pendientesHoy.slice(0, 3).map((e) => (
+                      <li key={e.id} className="flex items-center justify-between gap-3 rounded-md bg-[#f8eeee] px-3 py-2 text-sm">
+                        <span className="min-w-0 truncate font-medium text-[#a04440]">
+                          {e.puntoControl.nombre}
+                          <span className="font-normal text-[#a04440]/80"> · falta {e.eppFaltantes.join(", ")}</span>
                         </span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
+                        <span className="font-mono text-xs text-[#a04440]/80">{hora(e.fechaHora)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-3 text-sm text-gray-500">Todo en orden. No hay alertas por atender.</p>
+                )}
+
+                <Link
+                  href="/panel/monitoreo"
+                  className="mt-5 flex h-11 items-center justify-center rounded-md text-sm font-semibold text-white transition-colors hover:brightness-95"
+                  style={{ background: NARANJA }}
+                >
+                  {pendientesHoy.length ? "Atender en monitoreo en vivo" : "Abrir monitoreo en vivo"}
+                </Link>
+              </section>
+
+              {/* Estado de cámaras */}
+              <Tarjeta titulo="Puntos de control" subtitulo={`${enLinea} de ${puntos.length} con señal`}>
+                {puntos.length === 0 ? (
+                  <p className="p-6 text-sm text-gray-500">Aún no hay puntos de control registrados.</p>
+                ) : (
+                  <ul className="max-h-72 overflow-y-auto">
+                    {puntos.map((p) => {
+                      const on = estaEnLinea(p);
+                      return (
+                        <li
+                          key={p.id}
+                          className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3 last:border-b-0 sm:flex-nowrap sm:gap-3 sm:px-6"
+                        >
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <span className={`h-2 w-2 shrink-0 rounded-full ${on ? "bg-emerald-500" : "bg-gray-300"}`} />
+                            <span className="truncate text-sm font-medium text-gray-800">{p.nombre}</span>
+                          </span>
+                          <span className="flex flex-wrap items-center justify-end gap-2 text-xs">
+                            {puntoTieneInfraccion(p.id) && (
+                              <span className="rounded px-1.5 py-0.5 font-semibold" style={{ background: "#f8eeee", color: "#a04440" }}>
+                                Infracción
+                              </span>
+                            )}
+                            <span className={on ? "text-emerald-600" : "text-gray-400"}>{on ? "En línea" : "Sin señal"}</span>
+                            {p.estadoCamara && (
+                              <span className={p.estadoCamara === "CONECTADA" ? "text-emerald-600" : "text-gray-400"}>
+                                {p.estadoCamara}
+                              </span>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </Tarjeta>
+            </div>
+          </div>
+
+          {/* Mapa, ahora como apoyo y no como protagonista */}
+          <Tarjeta
+            titulo="Ubicación de puntos de control"
+            accion={
+              <span className="rounded border border-gray-200 bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">
+                {puntos.filter((p) => puntoTieneInfraccion(p.id)).length} con infracciones hoy
+              </span>
+            }
+          >
+            <div className="p-4">
+              <div className="relative z-0 h-[340px] w-full overflow-hidden rounded-lg border border-slate-300">
+                <MapaSelector
+                  puntos={puntos.map((p) => ({
+                    id: p.id,
+                    nombre: p.nombre,
+                    latitud: p.latitud || 0,
+                    longitud: p.longitud || 0,
+                    tieneInfraccion: puntoTieneInfraccion(p.id),
+                  }))}
+                  onChange={() => {}}
+                  readOnly={true}
+                />
+              </div>
+            </div>
+          </Tarjeta>
         </>
       )}
     </div>

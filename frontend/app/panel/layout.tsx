@@ -3,44 +3,62 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { leerSesion, cerrarSesion, type Rol, type Sesion } from "@/lib/api";
+import { leerSesion, cerrarSesion, rutaInicial, type Rol, type Sesion } from "@/lib/api";
+import ChatBubble from "@/components/ChatBubble";
+import Header from "@/components/Header";
 
-const VERDE_LIMA = "#65A30D";
-const VERDE_LIMA_CLARO = "#84CC16";
-const CARBON_VERDE = "#0A1410";
-const PANEL_VERDE = "#0F1A14";
+/* Misma paleta del Inicio */
+const NARANJA = "#c97b32";
+const CARBON = "#252f3a";
 
-const ETIQUETA: Record<Rol, string> = {
-  SUPERADMIN: "Superadministrador",
-  SUPERVISOR: "Supervisor SST",
-  TRABAJADOR: "Trabajador",
-};
-
-const MENU: Record<Rol, { href: string; texto: string }[]> = {
+const MENU: Record<Rol, { href: string; texto: string; corto?: string }[]> = {
   SUPERADMIN: [
     { href: "/panel", texto: "Inicio" },
+    { href: "/panel/seguimiento", texto: "Seguimiento" },
+    { href: "/panel/monitoreo", texto: "Monitoreo en vivo" },
     { href: "/panel/obras", texto: "Obras" },
     { href: "/panel/puntos-control", texto: "Puntos de control" },
+    { href: "/panel/actividades", texto: "Actividades y EPP" },
     { href: "/panel/usuarios", texto: "Usuarios" },
     { href: "/panel/papeletas", texto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Condiciones inseguras" },
+    { href: "/panel/charlas", texto: "Charlas de seguridad" },
     { href: "/panel/eventos", texto: "Eventos de EPP" },
-    { href: "/panel/chatbot", texto: "Chatbot SST" },
   ],
   SUPERVISOR: [
     { href: "/panel", texto: "Inicio" },
+    { href: "/panel/seguimiento", texto: "Seguimiento" },
+    { href: "/panel/monitoreo", texto: "Monitoreo en vivo" },
+    { href: "/panel/obras", texto: "Obras" },
     { href: "/panel/eventos", texto: "Eventos de EPP" },
     { href: "/panel/papeletas", texto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Condiciones inseguras" },
+    { href: "/panel/charlas", texto: "Charlas de seguridad" },
     { href: "/panel/usuarios", texto: "Trabajadores" },
-    { href: "/panel/chatbot", texto: "Chatbot SST" },
+
   ],
-  TRABAJADOR: [{ href: "/panel/papeletas", texto: "Mis papeletas" }],
+  TRABAJADOR: [
+    { href: "/panel/mi-dia", texto: "Mi día", corto: "Mi día" },
+    { href: "/panel/papeletas", texto: "Mis papeletas", corto: "Papeletas" },
+    { href: "/panel/reportes", texto: "Reportar condición", corto: "Reportar" },
+  ],
 };
+
+const ETIQUETA_ROL: Record<Rol, string> = {
+  SUPERADMIN: "Superadministrador",
+  SUPERVISOR: "Supervisor",
+  TRABAJADOR: "Trabajador",
+};
+
+const esActivo = (href: string, pathname: string) =>
+  href === "/panel" ? pathname === "/panel" : pathname.startsWith(href);
 
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [sesion, setSesion] = useState<Sesion | null>(null);
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [autorizado, setAutorizado] = useState(false);
 
   useEffect(() => {
     const actual = leerSesion();
@@ -48,10 +66,26 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
       router.replace("/login");
       return;
     }
+
+    const menuPermitido = MENU[actual.usuario.rol] || [];
+
+    // 👇 NUEVO: Permitir siempre el acceso a /panel/perfil
+    const tienePermiso =
+      pathname.startsWith("/panel/perfil") ||
+      menuPermitido.some((item) => esActivo(item.href, pathname));
+
+    if (!tienePermiso) {
+  
+      router.replace(rutaInicial(actual.usuario.rol));
+      return;
+    }
+
     setSesion(actual);
+    setAutorizado(true);
   }, [pathname, router]);
 
-  if (!sesion) return null;
+  if (!sesion || !autorizado) return null;
+
   const { usuario } = sesion;
 
   function salir() {
@@ -59,72 +93,68 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     router.replace("/");
   }
 
+  const textoObra =
+    usuario.rol === "SUPERADMIN" ? "Todas las obras" : usuario.obraId ? "Obra asignada" : "Sin obra asignada";
+
   return (
-    <div className="flex min-h-screen">
-      {/* ===== MOBILE HEADER ===== */}
+    <div className="flex min-h-screen bg-[#f4f5f6] font-sans text-[#1f2932]">
+      {/* HEADER MÓVIL */}
       <header
-        className="fixed inset-x-0 top-0 z-30 flex items-center justify-between border-b px-4 py-3 md:hidden"
-        style={{ background: CARBON_VERDE, borderColor: "rgba(255,255,255,0.08)" }}
+        className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-[#3a4651] px-4 pt-[env(safe-area-inset-top)] text-white md:hidden"
+        style={{ background: CARBON }}
       >
-        <span className="flex items-center gap-2 text-sm font-semibold text-white">
-          <span className="relative inline-block h-4 w-4">
-            <span className="absolute left-0 top-0 h-1 w-1 border-l-2 border-t-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute right-0 top-0 h-1 w-1 border-r-2 border-t-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute bottom-0 left-0 h-1 w-1 border-b-2 border-l-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute bottom-0 right-0 h-1 w-1 border-b-2 border-r-2" style={{ borderColor: VERDE_LIMA }} />
-          </span>
-          SystemSafety <span style={{ color: VERDE_LIMA }}>AI</span>
-        </span>
+        <span className="text-sm font-bold tracking-tight">SystemSafety</span>
         <button
           onClick={() => setMenuAbierto(true)}
-          className="rounded-md border border-white/20 px-3 py-1 text-xs text-white"
+          className="rounded-md border border-[#465460] px-3 py-1.5 text-xs font-semibold text-[#edf1f4] hover:bg-[#2d3943]"
         >
           Menú
         </button>
       </header>
 
-      {menuAbierto && (
-        <div
-          className="fixed inset-0 z-30 bg-black/60 md:hidden"
-          onClick={() => setMenuAbierto(false)}
-        />
-      )}
+      {menuAbierto && <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setMenuAbierto(false)} />}
 
-      {/* ===== SIDEBAR ===== */}
+      {/* SIDEBAR */}
       <aside
-        className={`${menuAbierto ? "flex" : "hidden"
-          } fixed inset-y-0 left-0 z-40 w-64 flex-col border-r p-5 md:static md:flex md:w-64`}
-        style={{ background: CARBON_VERDE, borderColor: "rgba(255,255,255,0.08)" }}
+        className={`${menuAbierto ? "flex" : "hidden"} fixed inset-y-0 left-0 z-40 w-[250px] flex-col text-[#edf1f4] md:sticky md:top-0 md:flex md:h-screen md:shrink-0`}
+        style={{ background: CARBON }}
       >
-        {/* Logo */}
-        <div className="mb-8 flex items-center gap-2 text-base font-semibold text-white">
-          <span className="relative inline-block h-5 w-5">
-            <span className="absolute left-0 top-0 h-1.5 w-1.5 border-l-2 border-t-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute right-0 top-0 h-1.5 w-1.5 border-r-2 border-t-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute bottom-0 left-0 h-1.5 w-1.5 border-b-2 border-l-2" style={{ borderColor: VERDE_LIMA }} />
-            <span className="absolute bottom-0 right-0 h-1.5 w-1.5 border-b-2 border-r-2" style={{ borderColor: VERDE_LIMA }} />
-          </span>
-          SystemSafety <span style={{ color: VERDE_LIMA }}>AI</span>
+        {/* Marca */}
+        <div className="flex h-[86px] shrink-0 items-center gap-3 border-b border-[#3a4651] px-5">
+          <div
+            className="flex h-[38px] w-[34px] items-center justify-center border-[1.5px] border-[#c97b32]"
+            style={{ clipPath: "polygon(50% 0, 94% 18%, 88% 73%, 50% 100%, 12% 73%, 6% 18%)" }}
+          >
+            <div className="h-3 w-3 rounded-full border border-[#c97b32]" />
+          </div>
+          <div>
+            <strong className="block text-sm font-bold tracking-tight">SystemSafety</strong>
+            <span className="block text-[10px] font-bold tracking-widest text-[#aab3bb]">GESTIÓN SST</span>
+          </div>
         </div>
 
-        {/* Nav */}
-        <nav className="flex-1 space-y-1">
+        {/* Contexto de la obra */}
+        <div className="mx-3 mt-4 shrink-0 border-l-2 bg-[#2b3640] p-3" style={{ borderColor: NARANJA }}>
+          <span className="mb-1 block text-[10px] font-bold tracking-widest text-[#99a4ad]">CONTEXTO</span>
+          <strong className="text-[13px] font-semibold">{textoObra}</strong>
+          <span className="mt-0.5 block text-[11px] text-[#aab3bb]">SystemSafety AI</span>
+        </div>
+
+        {/* Navegación */}
+        <nav className="mt-5 flex-1 space-y-0.5 overflow-y-auto px-2">
+          <span className="block px-3 pb-2 text-[10px] font-bold tracking-widest text-[#8e99a3]">MENÚ PRINCIPAL</span>
           {MENU[usuario.rol].map((item) => {
-            const activo =
-              item.href === "/panel"
-                ? pathname === "/panel"
-                : pathname.startsWith(item.href);
+            const activo = esActivo(item.href, pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuAbierto(false)}
-                className="relative block rounded-md px-3 py-2 text-sm transition-colors"
-                style={{
-                  background: activo ? `${VERDE_LIMA}14` : "transparent",
-                  color: activo ? VERDE_LIMA_CLARO : "rgba(255,255,255,0.6)",
-                  borderLeft: activo ? `2px solid ${VERDE_LIMA}` : "2px solid transparent",
-                }}
+                aria-current={activo ? "page" : undefined}
+                className={`relative flex h-11 items-center rounded px-3 text-[13px] transition-colors ${activo
+                  ? "bg-[#36424d] font-semibold text-white before:absolute before:left-0 before:h-[22px] before:w-[3px] before:bg-[#c97b32]"
+                  : "text-[#bec6cd] hover:bg-[#2d3943] hover:text-white"
+                  }`}
               >
                 {item.texto}
               </Link>
@@ -132,43 +162,72 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        {/* Footer del sidebar */}
-        <div className="space-y-3 border-t pt-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-          <div>
-            <p className="text-sm font-medium text-white">{usuario.nombre}</p>
-            <p
-              className="text-[10px] uppercase tracking-wider"
-              style={{ color: VERDE_LIMA, fontFamily: "var(--font-geist-mono), monospace" }}
-            >
-              {ETIQUETA[usuario.rol]}
-            </p>
+        {/* Pie con el usuario */}
+        <div className="flex min-h-[76px] shrink-0 items-center justify-between gap-2 border-t border-[#3a4651] px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#465460] text-xs font-bold text-white">
+              {usuario.nombre.charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <strong className="block truncate text-[12px] font-semibold">{usuario.nombre}</strong>
+              <span className="block text-[11px] text-[#99a4ad]">{ETIQUETA_ROL[usuario.rol]}</span>
+            </div>
           </div>
-
           <button
             onClick={salir}
-            className="w-full rounded-md border px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"
-            style={{ borderColor: "rgba(255,255,255,0.15)" }}
+            className="shrink-0 rounded p-2 text-[#99a4ad] transition-colors hover:bg-[#2d3943] hover:text-[#e08a85]"
+            title="Cerrar sesión"
+            aria-label="Cerrar sesión"
           >
-            Cerrar sesión
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
+            </svg>
           </button>
-
-          <div
-            className="flex items-center gap-2 pt-2 text-[10px]"
-            style={{ color: "rgba(255,255,255,0.35)", fontFamily: "var(--font-geist-mono), monospace" }}
-          >
-            <span className="h-1 w-1 rounded-full" style={{ background: VERDE_LIMA_CLARO }} />
-            sistema operativo
-          </div>
         </div>
       </aside>
 
-      {/* ===== MAIN ===== */}
-      <main
-        className="min-w-0 flex-1 overflow-x-hidden p-6 pt-20 md:p-8 md:pt-8"
-        style={{ background: "#0A1410" }}
-      >
-        {children}
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* HEADER NUEVO (Solo visible en escritorio) */}
+        <div className="hidden md:block">
+          <Header />
+        </div>
+
+        {/* CONTENIDO */}
+        <main className="flex-1 overflow-y-auto pt-14 md:pt-0">
+          {children}
+        </main>
+      </div>
+
+      {/* BARRA INFERIOR (solo trabajador, solo celular) */}
+      {usuario.rol === "TRABAJADOR" && (
+        <nav
+          className="fixed inset-x-0 bottom-0 z-30 flex border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+          aria-label="Navegación principal"
+        >
+          {MENU.TRABAJADOR.map((item) => {
+            const activo = esActivo(item.href, pathname);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={activo ? "page" : undefined}
+                className={`flex h-14 flex-1 items-center justify-center text-xs font-semibold ${activo ? "text-[#c97b32]" : "text-gray-500"}`}
+                style={activo ? { boxShadow: "inset 0 3px 0 #c97b32" } : undefined}
+              >
+                {item.corto ?? item.texto}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+
+      {/* BURBUJA FLOTANTE DE COVI */}
+      <ChatBubble elevado={usuario.rol === "TRABAJADOR"} />
     </div>
   );
 }
